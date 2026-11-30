@@ -206,14 +206,43 @@ Release builds check EAS Update for a newer JavaScript bundle at launch, downloa
 
 An update reaches only builds with the same runtime version. `runtimeVersion` uses the `fingerprint` policy, a hash of the native project: adding a native package, changing a config plugin or permission, editing `modules/` or upgrading the SDK changes it, and those changes need a new store build. JavaScript, content and asset changes can ship as an update. Check with `bunx expo-updates runtimeversion:resolve --platform ios` before and after a change.
 
-Publish from an up-to-date `main`:
+`fingerprint.config.js` lists Expo's default skips plus `package.json` scripts and `.gitignore`, so edits to those don't cut builds off from updates. Setting `sourceSkips` replaces the defaults: keep them in the list. Changing this file changes the runtime version.
+
+Updates follow App Review Guideline 2.5.2: fixes and tuning, not new features or a changed purpose. A save written by an updated bundle must still load in the store build's bundle if the update is rolled back, so an update must not raise the save's minimum reader version.
+
+`EXPO_PUBLIC_BILLING_VALIDATION` is inlined into the bundle, so every update must be published with its environment. The workflows and the `update:*` scripts set it.
+
+## Releases
+
+Expo Workflows (`.eas/workflows/`) build, submit and publish for iOS. The options considered are in [the release pipeline research](docs/release-pipeline-research.md).
+
+| Workflow | Starts on | Does |
+|---|---|---|
+| `preview.yml` | merge to `main`, except changes only to docs, Markdown or `.github/` | With a matching `sandbox` build, publishes an update to `preview`. Otherwise builds `sandbox` and uploads it to TestFlight. |
+| `store-release.yml` | a `v*.*.*` tag | Checks that the tag matches `version` in `app.json`, builds `production` and uploads it to App Store Connect. |
+| `production-update.yml` | by hand | Typechecks, lints and tests, requires a matching `production` build, then publishes to 10% of players and to everyone, with an approval before each step. |
+
+Nothing reaches players from a merge. Sandbox and production builds share one App Store Connect app, and a sandbox build listens on the `preview` channel: **only attach the build made by `store-release.yml` to an App Review submission.** Its build number is on the Expo run.
+
+### Ship a store release
+
+1. Apple closes a version to new uploads once it is approved. After each approval, bump `version` in `app.json` in a PR before merging other native changes.
+2. Tag the merged commit on `main`, for example `git tag v1.0.1 origin/main`, and push the tag.
+3. In App Store Connect, attach that build, write What's New and submit it for review.
+
+### Fix the released version over the air
+
+`main` may hold unreleased features, so don't update players from it. Branch from the released tag, cherry-pick only the fix, push the branch and run:
 
 ```sh
-bun run update:production --message "Fix the tap boost sheet"
-bun run update:preview --message "Try the new market chart"
+bunx eas-cli@latest workflow:run .eas/workflows/production-update.yml --ref hotfix/tap-boost -F message="Fix the tap boost sheet"
 ```
 
-The scripts pass `--environment`, because `EXPO_PUBLIC_BILLING_VALIDATION` is inlined into the bundle: an update published without the production environment would ship without the purchase configuration. Roll back with `bunx eas-cli@latest update:rollback`. Updates follow App Review Guideline 2.5.2: fixes and tuning, not new features or a changed purpose. A save written by an updated bundle must still load in the store build's bundle if the update is rolled back, so an update must not raise the save's minimum reader version.
+Always pass `--ref`: without it, Expo uploads your local folder, including uncommitted changes. Approve each step on the run's page in the Expo dashboard. Merge the same fix to `main` through a PR.
+
+To stop at 10%, reject the second approval and run `bunx eas-cli@latest update:revert-update-rollout`. After a full rollout, use `bunx eas-cli@latest update:rollback`.
+
+Version 1.0.0 (build 3) predates this pipeline, and its runtime version differs from `main`. Fix it from a branch off `933cbf4` with `bun install --frozen-lockfile` and `bun run update:production --message "..."`, which publishes to every player at once unless you add `--rollout-percentage 10`.
 
 ## Branding and app identity
 

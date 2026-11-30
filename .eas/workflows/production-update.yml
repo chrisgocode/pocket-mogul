@@ -1,0 +1,86 @@
+name: Production update
+
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        type: string
+        required: true
+        description: What this update fixes
+
+concurrency:
+  group: production-update
+  cancel_in_progress: false
+
+defaults:
+  tools:
+    bun: '1.4.3'
+
+jobs:
+  verify:
+    name: Typecheck, lint and test
+    steps:
+      - uses: eas/checkout
+      - uses: eas/install_node_modules
+      - name: Typecheck
+        run: bun run typecheck
+      - name: Lint
+        run: bun run lint
+      - name: Test
+        run: bun run test
+
+  fingerprint:
+    name: Fingerprint
+    type: fingerprint
+    environment: production
+
+  find_build:
+    name: Find a matching production build
+    type: get-build
+    needs: [fingerprint]
+    params:
+      platform: ios
+      profile: production
+      channel: production
+      distribution: store
+      fingerprint_hash: ${{ needs.fingerprint.outputs.ios_fingerprint_hash }}
+
+  no_matching_build:
+    name: Stop without a matching build
+    needs: [find_build]
+    if: ${{ !needs.find_build.outputs.build_id }}
+    steps:
+      - name: Explain
+        run: |
+          echo "No production build has this fingerprint. Start from the released tag, or ship a store release."
+          exit 1
+
+  approve_start:
+    name: Publish to 10% of players?
+    type: require-approval
+    needs: [verify, find_build]
+    if: ${{ needs.find_build.outputs.build_id }}
+
+  publish:
+    name: Publish to 10% of players
+    type: update
+    needs: [approve_start]
+    environment: production
+    params:
+      platform: ios
+      channel: production
+      message: ${{ inputs.message }}
+      rollout_percentage: 10
+
+  approve_everyone:
+    name: Roll out to every player?
+    type: require-approval
+    needs: [publish]
+
+  complete:
+    name: Roll out to every player
+    type: update-rollout
+    needs: [publish, approve_everyone]
+    params:
+      update_group_id: ${{ needs.publish.outputs.first_update_group_id }}
+      rollout_percentage: 100

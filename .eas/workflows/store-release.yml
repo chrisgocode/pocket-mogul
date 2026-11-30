@@ -1,0 +1,40 @@
+name: Store release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+concurrency:
+  group: store-release
+  queue: max
+
+jobs:
+  verify_version:
+    name: Check the tag against app.json
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: eas/checkout
+      - name: Compare versions
+        run: |
+          VERSION="v$(node -p "require('./app.json').expo.version")"
+          if [ "$TAG" != "$VERSION" ]; then
+            echo "Tag $TAG does not match app.json version $VERSION"
+            exit 1
+          fi
+
+  build:
+    name: Build production
+    type: build
+    needs: [verify_version]
+    params:
+      platform: ios
+      profile: production
+
+  submit:
+    name: Upload to App Store Connect
+    type: submit
+    needs: [build]
+    params:
+      build_id: ${{ needs.build.outputs.build_id }}
+      profile: production
