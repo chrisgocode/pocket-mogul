@@ -81,9 +81,14 @@ export const size = {
   sheetHandleWidth: 40,
   sheetHandleHeight: 4,
   progressBar: 6,
+  loadingBar: 8,
+  splashIcon: 200,
+  splashContentWidth: 240,
   buttonDepth: 4,
   walletStage: 190,
 } as const;
+
+export const splashContentTop = size.splashIcon / 2 + spacing.xxl;
 
 export const motion = {
   tapPopMs: 650,

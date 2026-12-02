@@ -1,10 +1,12 @@
 import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useHideSplashScreen } from '@/ui/effects/useHideSplashScreen';
 import { AppText } from '@/ui/Typography';
 import { colors, spacing } from '@/ui/tokens';
 
 export function ContentErrorScreen({ issues }: { issues: readonly string[] }) {
+  useHideSplashScreen();
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.content}>

@@ -29,6 +29,15 @@
     "plugins": [
       "expo-router",
       "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./src/features/startup/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#16171D"
+        }
+      ],
       "expo-sqlite",
       [
         "react-native-google-mobile-ads",

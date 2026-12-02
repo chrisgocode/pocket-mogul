@@ -139,6 +139,7 @@ type TestHooks = Partial<
     | 'taxEntitlement'
     | 'billing'
     | 'purchasePolicy'
+    | 'onStartupStep'
   >
 > & {
   clock?: FakeClock;

@@ -15,6 +15,9 @@ import { OpeningSaveScreen } from '@/features/startup/OpeningSaveScreen';
 import { RecoveryNoticeSheet } from '@/features/startup/RecoveryNoticeSheet';
 import { NoticeStack } from '@/ui/NoticeStack';
 import { RootStack } from '@/ui/RootStack';
+import { holdSplashScreen } from '@/ui/splashScreen';
+
+holdSplashScreen();
 
 export default function RootLayout() {
   return (
