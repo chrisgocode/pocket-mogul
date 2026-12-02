@@ -9,10 +9,10 @@
     "ios": "expo run:ios",
     "prebuild": "expo prebuild --clean",
     "test": "bun run test:logic && bun run test:screens",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "bun ./node_modules/typescript-native/bin/tsc --noEmit",
     "lint": "oxlint --deny-warnings --ignore-pattern 'lint-rules/fixtures/**'",
     "check": "bun run typecheck && bun run lint && bun run format:check && bun run knip:check && bun run test && bun run doctor",
-    "test:logic": "bun test ./src/domain ./src/content ./src/application ./metro.config.test.ts ./lint-rules/rules.test.ts",
+    "test:logic": "bun test --parallel=2 --no-isolate ./src/domain ./src/content ./src/application ./metro.config.test.ts ./lint-rules/rules.test.ts",
     "test:screens": "jest",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
@@ -71,6 +71,7 @@
     "oxlint-tsgolint": "7.0.2005",
     "sharp": "^0.35.5",
     "typescript": "~6.0.3",
+    "typescript-native": "npm:typescript@~7.0.2",
     "uploadthing": "^7.7.4"
   },
   "engines": {
