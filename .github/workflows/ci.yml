@@ -14,13 +14,18 @@ concurrency:
 
 jobs:
   checks:
-    name: ${{ matrix.check }}
+    name: ${{ matrix.check }}${{ matrix.shard && format(' {0}/2', matrix.shard) || '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        check: [typecheck, lint, format:check, knip:check, test:logic, test:screens, doctor]
+        check: [typecheck, lint, format:check, knip:check, test:logic, doctor]
+        include:
+          - check: test:screens
+            shard: 1
+          - check: test:screens
+            shard: 2
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -45,11 +50,18 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: node_modules/.cache/jest
-          key: jest-${{ runner.os }}-${{ hashFiles('bun.lock', 'jest.config.js') }}-${{ github.sha }}
-          restore-keys: jest-${{ runner.os }}-${{ hashFiles('bun.lock', 'jest.config.js') }}-
+          key: jest-${{ matrix.shard }}-${{ runner.os }}-${{ hashFiles('bun.lock', 'jest.config.js') }}-${{ github.sha }}
+          restore-keys: jest-${{ matrix.shard }}-${{ runner.os }}-${{ hashFiles('bun.lock', 'jest.config.js') }}-
 
       - name: Run ${{ matrix.check }}
+        if: ${{ !matrix.shard }}
         run: bun run ${{ matrix.check }}
+
+      - name: Run ${{ matrix.check }} shard ${{ matrix.shard }} of 2
+        if: ${{ matrix.shard }}
+        run: bun run ${{ matrix.check }} --shard="$SHARD/2"
+        env:
+          SHARD: ${{ matrix.shard }}
 
   bundle:
     name: Bundle ${{ matrix.platform }}
