@@ -14,13 +14,18 @@ concurrency:
 
 jobs:
   checks:
-    name: ${{ matrix.check }}
+    name: ${{ matrix.check }}${{ matrix.shard && format(' {0}/2', matrix.shard) || '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        check: [typecheck, lint, format:check, knip:check, test:logic, test:screens]
+        check: [typecheck, lint, format:check, knip:check, test:logic, doctor]
+        include:
+          - check: test:screens
+            shard: 1
+          - check: test:screens
+            shard: 2
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -39,14 +44,33 @@ jobs:
 
       - name: Install
         run: bun install --frozen-lockfile
+
+      - name: Restore Jest transform cache
+        if: ${{ matrix.check == 'test:screens' }}
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/jest
+          key: jest-${{ matrix.shard }}-${{ runner.os }}-${{ hashFiles('bun.lock', 'jest.config.js') }}-${{ github.sha }}
+          restore-keys: jest-${{ matrix.shard }}-${{ runner.os }}-${{ hashFiles('bun.lock', 'jest.config.js') }}-
 
       - name: Run ${{ matrix.check }}
+        if: ${{ !matrix.shard }}
         run: bun run ${{ matrix.check }}
 
-  expo:
-    name: Expo doctor and bundles
+      - name: Run ${{ matrix.check }} shard ${{ matrix.shard }} of 2
+        if: ${{ matrix.shard }}
+        run: bun run ${{ matrix.check }} --shard="$SHARD/2"
+        env:
+          SHARD: ${{ matrix.shard }}
+
+  bundle:
+    name: Bundle ${{ matrix.platform }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [ios, android]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -66,11 +90,17 @@ jobs:
       - name: Install
         run: bun install --frozen-lockfile
 
-      - name: Expo doctor
-        run: bun run doctor
+      - name: Restore Metro cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /tmp/metro-cache
+          key: metro-${{ matrix.platform }}-${{ runner.os }}-${{ hashFiles('bun.lock', 'app.json') }}-${{ github.sha }}
+          restore-keys: metro-${{ matrix.platform }}-${{ runner.os }}-${{ hashFiles('bun.lock', 'app.json') }}-
 
-      - name: Bundle iOS and Android
-        run: bunx expo export --platform ios --platform android --output-dir "$RUNNER_TEMP/export"
+      - name: Bundle ${{ matrix.platform }}
+        run: bunx expo export --platform "$PLATFORM" --output-dir "$RUNNER_TEMP/export"
+        env:
+          PLATFORM: ${{ matrix.platform }}
 
   workflow-security:
     name: Workflow security
@@ -90,7 +120,7 @@ jobs:
   check:
     name: Check
     if: ${{ always() }}
-    needs: [checks, expo, workflow-security]
+    needs: [checks, bundle, workflow-security]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
