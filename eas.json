@@ -11,7 +11,10 @@
     "sandbox": {
       "extends": "production",
       "environment": "preview",
-      "channel": "preview"
+      "channel": "preview",
+      "env": {
+        "APP_VERSION_TRACK": "next-patch"
+      }
     },
     "production": {
       "environment": "production",

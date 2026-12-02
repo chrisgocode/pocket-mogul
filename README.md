@@ -206,14 +206,56 @@ Release builds check EAS Update for a newer JavaScript bundle at launch, downloa
 
 An update reaches only builds with the same runtime version. `runtimeVersion` uses the `fingerprint` policy, a hash of the native project: adding a native package, changing a config plugin or permission, editing `modules/` or upgrading the SDK changes it, and those changes need a new store build. JavaScript, content and asset changes can ship as an update. Check with `bunx expo-updates runtimeversion:resolve --platform ios` before and after a change.
 
-Publish from an up-to-date `main`:
+`fingerprint.config.js` lists Expo's default skips plus `package.json` scripts and `.gitignore`, so edits to those don't cut builds off from updates. Setting `sourceSkips` replaces the defaults: keep them in the list. Changing this file changes the runtime version.
 
-```sh
-bun run update:production --message "Fix the tap boost sheet"
-bun run update:preview --message "Try the new market chart"
+Updates follow App Review Guideline 2.5.2: fixes and tuning, not new features or a changed purpose. A save written by an updated bundle must still load in the store build's bundle if the update is rolled back, so an update must not raise the save's minimum reader version.
+
+`EXPO_PUBLIC_BILLING_VALIDATION` is inlined into the bundle, so every update must be published with its environment. The workflows and the `update:*` scripts set it.
+
+## Releases
+
+Releases are automated with [release-please](https://github.com/googleapis/release-please) and Expo Workflows (`.eas/workflows/`), for iOS. The options considered are in [the release pipeline research](docs/release-pipeline-research.md).
+
+```text
+merge a PR to main
+  release.yml (GitHub Actions)    opens or updates the "release x.y.z" PR
+  preview.yml (Expo)              sandbox build with this fingerprint exists?
+                                    yes: publish update to preview
+                                    no:  build sandbox, upload to TestFlight
+
+merge the release PR
+  release.yml                     tags vx.y.z, creates the GitHub release,
+                                  runs store-release.yml on Expo
+  store-release.yml               tag matches app.json version, or fail
+                                  build production, upload to App Store Connect
 ```
 
-The scripts pass `--environment`, because `EXPO_PUBLIC_BILLING_VALIDATION` is inlined into the bundle: an update published without the production environment would ship without the purchase configuration. Roll back with `bunx eas-cli@latest update:rollback`. Updates follow App Review Guideline 2.5.2: fixes and tuning, not new features or a changed purpose. A save written by an updated bundle must still load in the store build's bundle if the update is rolled back, so an update must not raise the save's minimum reader version.
+- **Version:** release-please picks the next version from the commits since the last release (`feat` raises the minor version, `fix` and `perf` the patch, a `!` or `BREAKING CHANGE` the major) and writes it to `app.json`, `package.json` and `CHANGELOG.md`. PR titles must follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), because the squashed commit takes the title.
+- **Sandbox builds** set `APP_VERSION_TRACK` in `eas.json`, so `app.config.ts` gives them the patch after `app.json`'s version. They land in a version Apple hasn't closed, even after the last release is approved. The fingerprint ignores versions, so this doesn't change it.
+- **App Review:** you still submit by hand. In App Store Connect, attach the build from the Store release run (its build number is on the Expo run page), paste What's New and submit. **Never attach a sandbox build:** it listens on the `preview` channel.
+- Nothing reaches players from a merge, and production updates start only by hand (below).
+- **If the store release didn't start** (for example, Expo was down), run it again: `bunx eas-cli@latest workflow:run .eas/workflows/store-release.yml --ref v1.1.0 -F tag=v1.1.0`.
+
+Secrets in GitHub (Settings → Secrets and variables → Actions):
+
+| Secret | What | Why |
+|---|---|---|
+| `RELEASE_PLEASE_TOKEN` | Fine-grained personal access token for this repo only: Contents, Pull requests and Issues set to read and write | Release PRs opened with the built-in token don't run CI, so `Check` would never pass |
+| `EXPO_TOKEN` | Expo robot access token with the Developer role | Starts the store release on Expo |
+
+### Fix the released version over the air
+
+`main` may hold unreleased features, so don't update players from it. Branch from the released tag, cherry-pick only the fix, push the branch and run:
+
+```sh
+bunx eas-cli@latest workflow:run .eas/workflows/production-update.yml --ref hotfix/tap-boost -F message="Fix the tap boost sheet"
+```
+
+Always pass `--ref`: without it, Expo uploads your local folder, including uncommitted changes. Approve each step on the run's page in the Expo dashboard. Merge the same fix to `main` through a PR.
+
+To stop at 10%, reject the second approval and run `bunx eas-cli@latest update:revert-update-rollout`. After a full rollout, use `bunx eas-cli@latest update:rollback`.
+
+Version 1.0.0 (build 3) predates this pipeline, and its runtime version differs from `main`. Fix it from a branch off `933cbf4` with `bun install --frozen-lockfile` and `bun run update:production --message "..."`, which publishes to every player at once unless you add `--rollout-percentage 10`.
 
 ## Branding and app identity
 

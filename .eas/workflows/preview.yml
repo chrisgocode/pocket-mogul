@@ -1,0 +1,58 @@
+name: Preview
+
+on:
+  push:
+    branches: ['main']
+    paths:
+      - '**'
+      - '!docs/**'
+      - '!**/*.md'
+      - '!.github/**'
+
+concurrency:
+  group: preview
+  cancel_in_progress: false
+
+jobs:
+  fingerprint:
+    name: Fingerprint
+    type: fingerprint
+    environment: preview
+
+  find_build:
+    name: Find a matching sandbox build
+    type: get-build
+    needs: [fingerprint]
+    params:
+      platform: ios
+      profile: sandbox
+      channel: preview
+      distribution: store
+      fingerprint_hash: ${{ needs.fingerprint.outputs.ios_fingerprint_hash }}
+
+  build:
+    name: Build sandbox
+    type: build
+    needs: [find_build]
+    if: ${{ !needs.find_build.outputs.build_id }}
+    params:
+      platform: ios
+      profile: sandbox
+
+  submit:
+    name: Upload to TestFlight
+    type: submit
+    needs: [build]
+    params:
+      build_id: ${{ needs.build.outputs.build_id }}
+      profile: sandbox
+
+  update:
+    name: Publish preview update
+    type: update
+    needs: [find_build]
+    if: ${{ needs.find_build.outputs.build_id }}
+    environment: preview
+    params:
+      platform: ios
+      channel: preview
