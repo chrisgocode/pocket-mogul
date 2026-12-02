@@ -9,7 +9,7 @@ Expo has renamed its services: "EAS" Build, Update, Submit and Workflows are now
 **Recommendation: Option A, Expo Workflows**, set up as three workflows:
 
 1. **Merge to `main`**: Expo Workflows fingerprints the project. If the native layer changed, it builds a `sandbox` binary and uploads it to TestFlight internal testers. If not, it publishes an OTA update to the `preview` channel with `environment: preview`. Players never receive anything automatically.
-2. **Store release**: pushing a `v*.*.*` tag builds `production` with a fresh build number and uploads it to App Store Connect. The owner still writes the release notes and submits it for App Review by hand.
+2. **Store release**: [release-please](https://github.com/googleapis/release-please) keeps a release PR open with the next version and changelog. Merging it tags the release, and a GitHub Action starts the Expo store release, which builds `production` and uploads it to App Store Connect. The owner still writes the release notes and submits it for App Review by hand.
 3. **Production hotfix OTA**: started by hand (`eas workflow:run`). A `get-build` job confirms that a production binary with the same fingerprint exists, an approval step follows, the update goes to 10% of players, then a second approval rolls it out to everyone.
 
 This keeps the two decisions the owner cares about (what reaches players, and what goes to App Review) manual. CI handles the mechanics. Expo documents and maintains the pieces: the fingerprint, `get-build`, `update`, `testflight`, `require-approval` and `update-rollout` jobs ([pre-packaged jobs](https://docs.expo.dev/eas/workflows/pre-packaged-jobs.md)). Option C (GitHub's free macOS runners with `eas build --local`) is the fallback if Expo Build credits become the constraint. This repository is public, so standard GitHub-hosted runners cost nothing ([GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)).
@@ -157,7 +157,7 @@ No. The reasons:
 
 ### Option A: Expo Workflows (recommended)
 
-**How it works.** Three files under `.eas/workflows/`, triggered by pushes and tags through the Expo GitHub app, or run by hand. GitHub Actions keeps doing what it does today (the `Check` job).
+**How it works.** Three files under `.eas/workflows/`: `preview.yml` runs on pushes through the Expo GitHub app, `store-release.yml` is started by the release-please Action, and `production-update.yml` is run by hand. GitHub Actions keeps doing what it does today (the `Check` job).
 
 The files, which all pass `eas workflow:validate` but had not run when this was written:
 
@@ -170,6 +170,10 @@ Differences from the original sketches:
 - TestFlight uploads use the `submit` job. A `testflight` job with a changelog or groups waits up to 30 minutes for Apple to process the build, and `internal_groups` must not name groups with automatic distribution ([TestFlight job](https://docs.expo.dev/eas/workflows/pre-packaged-jobs.md)).
 - Preview runs wait for each other instead of cancelling, so a merge can't abandon a build or upload ([concurrency](https://docs.expo.dev/eas/workflows/syntax.md)).
 - A store release fails if its tag doesn't match `version` in `app.json`.
+- **Release-please (added 2026-12-02, at the owner's request):**
+  - The `expo` release type updates the changelog, `package.json` and `app.json` `version`. It would also rewrite `ios.buildNumber` and `android.versionCode`, but only if they were set, and here Expo stores them remotely ([expo strategy](https://github.com/googleapis/release-please/blob/main/src/strategies/expo.ts), [app.json updater](https://github.com/googleapis/release-please/blob/main/src/updaters/expo/app-json.ts)).
+  - The store release starts from a GitHub Action with `eas workflow:run --ref <tag>`, not from a tag trigger. Release PRs and tags created with the built-in `GITHUB_TOKEN` "will not trigger future GitHub actions workflows", so release-please uses a personal access token ([release-please-action README](https://github.com/googleapis/release-please-action)). Starting Expo explicitly doesn't depend on whether the Expo GitHub app sees a tag that a token created.
+  - Sandbox builds take the next patch version (`APP_VERSION_TRACK` in `eas.json`, read by `app.config.ts`), so their TestFlight uploads never land in a version Apple has closed after approval. The variable sits in the build profile's `env` and not in the Expo environment, because Expo's built-in `EAS_BUILD_PROFILE` "is not available when evaluating app.config.js locally" ([environment variables usage](https://docs.expo.dev/eas/environment-variables/usage.md)). Measured: neither this variable nor a release's version bump changes the fingerprint.
 - A production update runs the typecheck, lint and tests, because hotfix branches don't pass through `main`. It fails, instead of skipping, when no production build matches. It can't tell whether that build was released.
 - Add Android jobs once the Play listing exists. Google Play requires the first `.aab` upload to be manual ([tutorial](https://docs.expo.dev/tutorial/cicd/production.md)).
 
@@ -183,7 +187,7 @@ Differences from the original sketches:
 
 1. Install the Expo GitHub app and connect `chrisgocode/pocket-mogul` to the Expo project ([automating EAS CLI](https://docs.expo.dev/eas/workflows/automating-eas-cli.md)).
 2. Choose an Expo plan.
-3. Add a GitHub tag ruleset for `v*`, because pushing such a tag starts a store build.
+3. Add the `RELEASE_PLEASE_TOKEN` and `EXPO_TOKEN` GitHub secrets (README, "Releases").
 
 Already in place on 2026-11-30: signing and submit credentials, the billing variable in both environments, and the `Team (Expo)` internal TestFlight group.
 

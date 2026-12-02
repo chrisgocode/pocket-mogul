@@ -1,8 +1,12 @@
 name: Store release
 
 on:
-  push:
-    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        type: string
+        required: true
+        description: The release tag, for example v1.1.0
 
 concurrency:
   group: store-release
@@ -12,7 +16,7 @@ jobs:
   verify_version:
     name: Check the tag against app.json
     env:
-      TAG: ${{ github.ref_name }}
+      TAG: ${{ inputs.tag }}
     steps:
       - uses: eas/checkout
       - name: Compare versions

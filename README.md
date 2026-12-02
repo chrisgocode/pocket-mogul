@@ -214,21 +214,34 @@ Updates follow App Review Guideline 2.5.2: fixes and tuning, not new features or
 
 ## Releases
 
-Expo Workflows (`.eas/workflows/`) build, submit and publish for iOS. The options considered are in [the release pipeline research](docs/release-pipeline-research.md).
+Releases are automated with [release-please](https://github.com/googleapis/release-please) and Expo Workflows (`.eas/workflows/`), for iOS. The options considered are in [the release pipeline research](docs/release-pipeline-research.md).
 
-| Workflow | Starts on | Does |
+```text
+merge a PR to main
+  release.yml (GitHub Actions)    opens or updates the "release x.y.z" PR
+  preview.yml (Expo)              sandbox build with this fingerprint exists?
+                                    yes: publish update to preview
+                                    no:  build sandbox, upload to TestFlight
+
+merge the release PR
+  release.yml                     tags vx.y.z, creates the GitHub release,
+                                  runs store-release.yml on Expo
+  store-release.yml               tag matches app.json version, or fail
+                                  build production, upload to App Store Connect
+```
+
+- **Version:** release-please picks the next version from the commits since the last release (`feat` raises the minor version, `fix` and `perf` the patch, a `!` or `BREAKING CHANGE` the major) and writes it to `app.json`, `package.json` and `CHANGELOG.md`. PR titles must follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), because the squashed commit takes the title.
+- **Sandbox builds** set `APP_VERSION_TRACK` in `eas.json`, so `app.config.ts` gives them the patch after `app.json`'s version. They land in a version Apple hasn't closed, even after the last release is approved. The fingerprint ignores versions, so this doesn't change it.
+- **App Review:** you still submit by hand. In App Store Connect, attach the build from the Store release run (its build number is on the Expo run page), paste What's New and submit. **Never attach a sandbox build:** it listens on the `preview` channel.
+- Nothing reaches players from a merge, and production updates start only by hand (below).
+- **If the store release didn't start** (for example, Expo was down), run it again: `bunx eas-cli@latest workflow:run .eas/workflows/store-release.yml --ref v1.1.0 -F tag=v1.1.0`.
+
+Secrets in GitHub (Settings → Secrets and variables → Actions):
+
+| Secret | What | Why |
 |---|---|---|
-| `preview.yml` | merge to `main`, except changes only to docs, Markdown or `.github/` | With a matching `sandbox` build, publishes an update to `preview`. Otherwise builds `sandbox` and uploads it to TestFlight. |
-| `store-release.yml` | a `v*.*.*` tag | Checks that the tag matches `version` in `app.json`, builds `production` and uploads it to App Store Connect. |
-| `production-update.yml` | by hand | Typechecks, lints and tests, requires a matching `production` build, then publishes to 10% of players and to everyone, with an approval before each step. |
-
-Nothing reaches players from a merge. Sandbox and production builds share one App Store Connect app, and a sandbox build listens on the `preview` channel: **only attach the build made by `store-release.yml` to an App Review submission.** Its build number is on the Expo run.
-
-### Ship a store release
-
-1. Apple closes a version to new uploads once it is approved. After each approval, bump `version` in `app.json` in a PR before merging other native changes.
-2. Tag the merged commit on `main`, for example `git tag v1.0.1 origin/main`, and push the tag.
-3. In App Store Connect, attach that build, write What's New and submit it for review.
+| `RELEASE_PLEASE_TOKEN` | Fine-grained personal access token for this repo only: Contents, Pull requests and Issues set to read and write | Release PRs opened with the built-in token don't run CI, so `Check` would never pass |
+| `EXPO_TOKEN` | Expo robot access token with the Developer role | Starts the store release on Expo |
 
 ### Fix the released version over the air
 
