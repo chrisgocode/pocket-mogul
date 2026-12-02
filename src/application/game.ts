@@ -41,7 +41,10 @@ export type GamePorts = {
   telemetry?: TelemetryPort;
   saveFormat?: SaveFormat;
   taxEntitlement?: TaxEntitlementPort;
+  onStartupStep?: (step: StartupStep) => void;
 };
+
+export type StartupStep = 'database' | 'save' | 'purchases' | 'earnings';
 
 export type GameSnapshot = {
   readonly state: GameState;
@@ -175,11 +178,17 @@ function bufferedTaps(ports: GamePorts, core: Committer) {
   });
 }
 
+async function recoveredPurchases(ports: GamePorts, core: Committer): Promise<GamePurchases> {
+  const purchases = purchaseDelivery(ports, core);
+  ports.onStartupStep?.('purchases');
+  await purchases.recover();
+  return purchases;
+}
+
 async function startGame(ports: GamePorts, opened: Opened): Promise<Game> {
   const core = committer(ports, opened);
   await core.backUp({ revision: opened.state.revision, wallMs: ports.clock.wallMs() });
-  const purchases = purchaseDelivery(ports, core);
-  await purchases.recover();
+  const purchases = await recoveredPurchases(ports, core);
   const { offline, restoreTaxExemption } = await beginOffline(ports, core);
   const { dispatch, tap, flushTaps } = bufferedTaps(ports, core);
   const { boost, activatePendingGrant } = rewardedBoost(ports, { core, flushTaps });
@@ -217,6 +226,7 @@ async function startGame(ports: GamePorts, opened: Opened): Promise<Game> {
 }
 
 export async function createGame(ports: GamePorts): Promise<OpenedGame> {
+  ports.onStartupStep?.('save');
   const opened = await openSave({
     store: ports.store,
     wallMs: ports.clock.wallMs(),
@@ -250,6 +260,7 @@ async function restoreEntitlement(ports: GamePorts, core: Committer): Promise<Co
 }
 
 async function beginOffline(ports: GamePorts, core: Committer) {
+  ports.onStartupStep?.('earnings');
   const restoreTaxExemption = () => restoreEntitlement(ports, core);
   await restoreTaxExemption();
   const offline = offlineSettlement(ports, core);

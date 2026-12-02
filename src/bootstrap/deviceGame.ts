@@ -13,6 +13,8 @@ import { googleMobileAds } from '@/infrastructure/googleMobileAds';
 import { localTelemetrySink } from '@/infrastructure/localTelemetrySink';
 import { openSqlSaveStore } from '@/infrastructure/sqlSaveStore';
 
+import { reachStartupStep } from './startupProgress';
+
 const SAVE_DATABASE_NAME = 'pocket-mogul.db';
 const DEVELOPMENT_TELEMETRY_EVENTS_KEPT = 500;
 
@@ -23,6 +25,7 @@ const developmentTelemetry = __DEV__
 let deviceGame: Promise<OpenedGame> | undefined;
 
 async function startDeviceGame(): Promise<OpenedGame> {
+  reachStartupStep('database');
   const driver = await openExpoSqliteDriver(SAVE_DATABASE_NAME);
   const { validation, ...billing } = deviceBilling();
   const opened = await createGame({
@@ -33,6 +36,7 @@ async function startDeviceGame(): Promise<OpenedGame> {
     ...billing,
     pastContent: getPastContent(),
     createId: randomUUID,
+    onStartupStep: reachStartupStep,
     ...(developmentTelemetry === undefined ? {} : { telemetry: developmentTelemetry }),
   });
   if (opened.status === 'ready' && validation !== undefined)
