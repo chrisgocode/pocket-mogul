@@ -1,5 +1,5 @@
-import { useEffect, useMemo } from 'react';
-import { Animated, Easing } from 'react-native';
+import { useEffect } from 'react';
+import { Animated, Easing, useAnimatedValue } from 'react-native';
 
 const CATCH_UP_MS = 350;
 const CREEP_MS = 6000;
@@ -7,7 +7,7 @@ const CREEP_MS = 6000;
 export type ProgressSpan = { from: number; to: number; still: boolean };
 
 export function useCreepingProgress({ from, to, still }: ProgressSpan): Animated.Value {
-  const progress = useMemo(() => new Animated.Value(0), []);
+  const progress = useAnimatedValue(from, { useNativeDriver: true });
   useEffect(() => {
     if (still) {
       progress.setValue(to);

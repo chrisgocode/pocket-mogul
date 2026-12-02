@@ -5,10 +5,13 @@ import { StyleSheet, View } from 'react-native';
 import type { StartupStep } from '@/application/game';
 import { readStartupStep, subscribeToStartupStep } from '@/bootstrap/startupProgress';
 import { LoadingBar } from '@/ui/LoadingBar';
+import { useHideSplashScreen } from '@/ui/effects/useHideSplashScreen';
 import { AppText } from '@/ui/Typography';
 import { colors, size, spacing, splashContentTop } from '@/ui/tokens';
 
 import splashIcon from './splash-icon.png';
+
+const SLOW_OPENING_MS = 400;
 
 const STEPS: Record<StartupStep, { caption: string; from: number; to: number }> = {
   database: { caption: 'Opening the vault', from: 0.05, to: 0.25 },
@@ -18,6 +21,7 @@ const STEPS: Record<StartupStep, { caption: string; from: number; to: number }> 
 };
 
 export function OpeningSaveScreen() {
+  useHideSplashScreen(SLOW_OPENING_MS);
   const step = STEPS[useSyncExternalStore(subscribeToStartupStep, readStartupStep)];
   return (
     <View style={styles.screen}>

@@ -15,7 +15,8 @@ export function RootStack() {
         contentStyle: { backgroundColor: colors.background },
       }}
     >
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="index" options={{ headerShown: false }} />
+      <Stack.Screen name="(tabs)" options={{ headerShown: false, animation: 'none' }} />
       <Stack.Screen name="goals" options={{ title: 'Goals', presentation: 'modal' }} />
       <Stack.Screen name="rich-list" options={{ title: 'Rich List', presentation: 'modal' }} />
       <Stack.Screen name="collection" options={{ title: 'Collection', presentation: 'modal' }} />
