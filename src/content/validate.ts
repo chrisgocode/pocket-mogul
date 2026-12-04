@@ -30,7 +30,7 @@ export class ContentValidationError extends Error {
 
 export type ContentCheck = { ok: true; content: Content } | { ok: false; issues: string[] };
 
-function checkContent(input: unknown): ContentCheck {
+export function checkContent(input: unknown): ContentCheck {
   const parsed = contentSchema.safeParse(input);
   if (!parsed.success) {
     return {
