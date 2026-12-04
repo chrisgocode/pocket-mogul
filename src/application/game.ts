@@ -25,6 +25,7 @@ import { commitReset } from './resetSave';
 import { rewardedBoost } from './rewardedBoost';
 import type { TapBoost } from './tapBoost';
 import { SAVE_FORMAT, type SaveFormat } from './saveFormat';
+import { settlementGate } from './settlementGate';
 import { isTapBoosted, type TapBoostAd } from './tapBoostView';
 import { gameTelemetry, type TelemetryPort } from './telemetry';
 
@@ -169,13 +170,16 @@ function playLifecycle(ports: GamePorts, game: Omit<Parameters<typeof lifecycle>
 }
 
 function bufferedTaps(ports: GamePorts, core: Committer) {
-  return gameTaps({
+  const gate = settlementGate();
+  const taps = gameTaps({
     ...core,
+    settling: gate.pending,
     clock: ports.clock,
     windowMs: ports.content.economy.time.tapBatchMaxMs,
     createId: ports.createId,
     queueIdle: () => core.queue.run(() => Promise.resolve()),
   });
+  return { ...taps, gate };
 }
 
 async function recoveredPurchases(ports: GamePorts, core: Committer): Promise<GamePurchases> {
@@ -190,7 +194,7 @@ async function startGame(ports: GamePorts, opened: Opened): Promise<Game> {
   await core.backUp({ revision: opened.state.revision, wallMs: ports.clock.wallMs() });
   const purchases = await recoveredPurchases(ports, core);
   const { offline, restoreTaxExemption } = await beginOffline(ports, core);
-  const { dispatch, tap, flushTaps } = bufferedTaps(ports, core);
+  const { dispatch, tap, flushTaps, gate } = bufferedTaps(ports, core);
   const { boost, activatePendingGrant } = rewardedBoost(ports, { core, flushTaps });
   await activatePendingGrant();
   const { ads, onWarmResume } = adsAroundPlay(ports, { core, boost, offline });
@@ -217,6 +221,7 @@ async function startGame(ports: GamePorts, opened: Opened): Promise<Game> {
       boost,
       ads,
       checkpoint,
+      gate,
       onWarmResume: async (awayMs) => {
         await purchases.recover();
         await onWarmResume(awayMs);
