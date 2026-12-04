@@ -251,6 +251,7 @@ export const saveDocumentSchema = z.looseObject({
       ]),
     )
     .default({}),
+  listedPayoutRemainders: z.record(z.string(), z.number().int().nonnegative()).default({}),
   shareholderPayouts: z
     .array(z.object({ businessId: z.string(), paidCents: nonNegativeMoneyText }))
     .default([]),

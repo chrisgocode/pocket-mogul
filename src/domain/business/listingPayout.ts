@@ -4,22 +4,22 @@ import { TOTAL_SHARES } from './listingState';
 import type { OwnedBusiness } from './owned';
 
 const PERCENT = 100n;
-const DENOMINATOR = PERCENT * TOTAL_SHARES;
 
 export function splitListedPayout(business: OwnedBusiness, settled: bigint) {
   const { listing } = business;
   if (listing.status === 'private') return undefined;
-  const payout = settled * BigInt(business.payoutPercent);
-  const cash = payout * listing.sharesHeld;
-  const outside = payout * (TOTAL_SHARES - listing.sharesHeld);
-  const toCashCents = cash / DENOMINATOR;
-  const toOutsideCents = outside / DENOMINATOR;
+  const payout = settled * BigInt(business.payoutPercent) + BigInt(business.payoutRemainder);
+  const payoutCents = payout / PERCENT;
+  const owned = payoutCents * listing.sharesHeld + BigInt(listing.payoutShareRemainder);
+  const toCashCents = owned / TOTAL_SHARES;
   return {
     toCashCents,
-    toOutsideCents,
+    toOutsideCents: payoutCents - toCashCents,
     business: {
       ...business,
-      treasuryCents: moneyCents(business.treasuryCents + settled - toCashCents - toOutsideCents),
+      treasuryCents: moneyCents(business.treasuryCents + settled - payoutCents),
+      payoutRemainder: Number(payout % PERCENT),
+      listing: { ...listing, payoutShareRemainder: Number(owned % TOTAL_SHARES) },
     },
   };
 }

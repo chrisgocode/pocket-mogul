@@ -190,3 +190,49 @@ describe('listing reader safety', () => {
     expect((await session.restart()).game.getSnapshot().state.minReaderVersion).toBe(4);
   });
 });
+
+type ListedSession = Awaited<ReturnType<typeof startTestGameFrom>>;
+
+async function listedKiosk(): Promise<ListedSession> {
+  const session = await startTestGameFrom(regional);
+  await session.game.dispatch({
+    id: 'ipo',
+    command: { type: 'GoPublic', businessId: 'coffee_kiosk', floatPercent: 30, ticker: 'BEAN' },
+  });
+  return session;
+}
+
+async function advance(session: ListedSession, stepMs: number): Promise<void> {
+  session.clock.advance(stepMs);
+  await session.game.dispatch({
+    id: `step-${session.clock.wallMs()}`,
+    command: { type: 'AdvanceTime' },
+  });
+}
+
+const advanceSeconds = (session: ListedSession, seconds: number) =>
+  Array.from({ length: seconds }).reduce<Promise<void>>(
+    (previous) => previous.then(() => advance(session, 1_000)),
+    Promise.resolve(),
+  );
+
+function payouts(session: ListedSession) {
+  const { state } = session.game.getSnapshot();
+  return {
+    cash: state.cashCents,
+    outside: state.shareholderPayouts,
+    treasury: state.businesses[0]?.treasuryCents,
+  };
+}
+
+describe('listed payouts over split advances (§12)', () => {
+  it('pays the same for sixty one-second advances, across a restart, as for one long advance', async () => {
+    const long = await listedKiosk();
+    await advance(long, 60_000);
+    const split = await listedKiosk();
+    await advanceSeconds(split, 30);
+    const restarted = await split.restart();
+    await advanceSeconds(restarted, 30);
+    expect(payouts(restarted)).toEqual(payouts(long));
+  });
+});
