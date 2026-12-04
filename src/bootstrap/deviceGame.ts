@@ -6,7 +6,7 @@ import { installBillingValidationDriver } from './billingValidation';
 import { randomUUID } from 'expo-crypto';
 
 import { createGame, type OpenedGame } from '@/application/game';
-import { getContent, getPastContent } from '@/content';
+import { getContent } from '@/content';
 import { deviceClock } from '@/infrastructure/deviceClock';
 import { openExpoSqliteDriver } from '@/infrastructure/expoSqliteDriver';
 import { googleMobileAds } from '@/infrastructure/googleMobileAds';
@@ -34,7 +34,6 @@ async function startDeviceGame(): Promise<OpenedGame> {
     content: getContent(),
     ads: googleMobileAds(),
     ...billing,
-    pastContent: getPastContent(),
     createId: randomUUID,
     onStartupStep: reachStartupStep,
     ...(developmentTelemetry === undefined ? {} : { telemetry: developmentTelemetry }),

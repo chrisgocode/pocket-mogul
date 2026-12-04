@@ -1,7 +1,7 @@
 import { economyV2 } from './economy-v2';
 import { economyV1 } from './economy-v1';
 import type { Content } from './schema';
-import { findContentIssues, validateContent } from './validate';
+import { checkContent, ContentValidationError, validateContent } from './validate';
 
 export * from './schema';
 export type { Incident } from './riskSchema';
@@ -12,11 +12,11 @@ export { ContentValidationError, findContentIssues, validateContent } from './va
 const bundledContentByEconomyVersion = { 1: economyV1, 2: economyV2 } as const;
 export const CURRENT_ECONOMY_VERSION = 2;
 
-let cached: Content | undefined;
+const currentContent = checkContent(bundledContentByEconomyVersion[CURRENT_ECONOMY_VERSION]);
 
 export function getContent(): Content {
-  cached ??= validateContent(bundledContentByEconomyVersion[CURRENT_ECONOMY_VERSION]);
-  return cached;
+  if (!currentContent.ok) throw new ContentValidationError(currentContent.issues);
+  return currentContent.content;
 }
 
 let cachedPast: readonly Content[] | undefined;
@@ -30,6 +30,6 @@ export function getPastContent(): readonly Content[] {
 
 export const FICTIONAL_NOTICE = 'All companies and coins are fictional.';
 
-export const STARTUP_CONTENT_ISSUES: readonly string[] = findContentIssues(
-  bundledContentByEconomyVersion[CURRENT_ECONOMY_VERSION],
-);
+export const STARTUP_CONTENT_ISSUES: readonly string[] = currentContent.ok
+  ? []
+  : currentContent.issues;

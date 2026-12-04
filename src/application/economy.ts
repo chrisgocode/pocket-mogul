@@ -96,6 +96,7 @@ const bundled = (versions: EconomyVersions) => [
 ];
 
 export function contentAt(versions: EconomyVersions, economyVersion: number): Content {
+  if (versions.content.economyVersion === economyVersion) return versions.content;
   return (
     bundled(versions).find((content) => content.economyVersion === economyVersion) ??
     versions.content
@@ -103,8 +104,9 @@ export function contentAt(versions: EconomyVersions, economyVersion: number): Co
 }
 
 export function supportsEconomy(versions: EconomyVersions) {
-  const supported = new Set(bundled(versions).map((content) => content.economyVersion));
-  return (economyVersion: number) => supported.has(economyVersion);
+  return (economyVersion: number) =>
+    versions.content.economyVersion === economyVersion ||
+    bundled(versions).some((content) => content.economyVersion === economyVersion);
 }
 
 function stockShockBps(stock: Stock, content: Content): number {
