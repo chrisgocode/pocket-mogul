@@ -33,7 +33,7 @@ import {
   spaceActions,
 } from './mechanicActions';
 import type { VendingActions } from './vendingFormat';
-import { useBusinessCommand } from './useBusinessCommand';
+import { useBusinessCommand, useSingleBusinessCommand } from './useBusinessCommand';
 
 const BACK_OPTIONS = backLinkOptions({ href: '/businesses', label: 'Businesses' });
 
@@ -41,13 +41,15 @@ function treasuryActions(
   detail: Extract<BusinessDetailView, { status: 'owned' }>,
   handlers: {
     run: ReturnType<typeof useBusinessCommand>;
+    runOnce: ReturnType<typeof useSingleBusinessCommand>;
     review: (action: BusinessAction) => void;
   },
 ): TreasuryActions {
   const businessId = detail.business.id;
   return {
     setPayout: (payoutPercent) => handlers.run({ type: 'SetPayout', businessId, payoutPercent }),
-    deposit: (amountCents) => handlers.run({ type: 'DepositToTreasury', businessId, amountCents }),
+    deposit: (amountCents) =>
+      handlers.runOnce({ type: 'DepositToTreasury', businessId, amountCents }),
     withdrawAll: (amountCents) =>
       handlers.review({ kind: 'withdraw', business: detail.business, amountCents }),
   };
@@ -136,6 +138,7 @@ export function BusinessDetailScreen() {
   const detail = selectBusinessDetail(useGameSnapshot(), { businessId, content: getContent() });
   const { confirmation, review, close, confirm } = useGameAction(businessActionCommand);
   const run = useBusinessCommand();
+  const runOnce = useSingleBusinessCommand();
   const buy = useQuickBuy();
   return (
     <Screen tone="businesses" focusSection={section}>
@@ -150,7 +153,7 @@ export function BusinessDetailScreen() {
           run={{
             onInsurance: (change) => run({ type: 'SetInsurance', businessId, ...change }),
             onPriceLevel: (priceLevel) => run({ type: 'SetPriceLevel', businessId, priceLevel }),
-            treasury: treasuryActions(detail, { run, review }),
+            treasury: treasuryActions(detail, { run, runOnce, review }),
             flagship: flagshipActions(detail, { run, review }),
           }}
         />

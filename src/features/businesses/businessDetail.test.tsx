@@ -206,3 +206,19 @@ describe('Businesses catalog', () => {
     expect(await findLine('Profit', '$100.00/day')).toBeOnTheScreen();
   });
 });
+
+describe('Depositing to the treasury', () => {
+  it('deposits once when the deposit button is pressed twice while it saves', async () => {
+    const session = await openVending('80');
+    await showTab('Run');
+    await fireEvent.press(screen.getByRole('button', { name: '▸ Daily figures' }));
+    const deposit = screen.getByRole('button', { name: 'Deposit half your cash · $40.00' });
+    const release = session.holdSaves();
+    await fireEvent.press(deposit);
+    await fireEvent.press(deposit);
+    release();
+    expect(await findLine('Treasury', '$40.00')).toBeOnTheScreen();
+    await session.game.flushTaps();
+    expect(session.game.getSnapshot().state.businesses[0]?.treasuryCents).toBe(dollars('40'));
+  });
+});
