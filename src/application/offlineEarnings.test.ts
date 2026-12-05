@@ -222,3 +222,26 @@ describe('leaving the app', () => {
     expect<bigint>(state.cashCents).toBe(dollars('21.50'));
   });
 });
+
+describe('acting the moment the app comes back', () => {
+  it('a tap before the absence settles still leaves the time away credited', async () => {
+    const session = await startTestGameFrom(withVending, calm);
+    await session.game.pause();
+    session.clock.advance(10 * HOUR_MS);
+    const resumed = session.game.resume();
+    session.game.tap();
+    await Promise.all([session.game.flushTaps(), resumed]);
+    expect<bigint>(cash(session)).toBe(dollars('2401'));
+    expect(summary(session)).toMatchObject({ status: 'pending' });
+  });
+
+  it('a checkpoint before the absence settles still leaves the time away credited', async () => {
+    const session = await startTestGameFrom(withVending, calm);
+    await session.game.pause();
+    session.clock.advance(10 * HOUR_MS);
+    const resumed = session.game.resume();
+    await Promise.all([session.game.checkpoint(), resumed]);
+    expect<bigint>(cash(session)).toBe(dollars('2400'));
+    expect(summary(session)).toMatchObject({ status: 'pending' });
+  });
+});

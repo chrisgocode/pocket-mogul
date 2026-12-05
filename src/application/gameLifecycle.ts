@@ -3,6 +3,7 @@ import type { CommandOutcome } from '@/domain/commands';
 import type { AutomaticAds } from './automaticAds';
 import type { Committer } from './game';
 import type { ForegroundLoops } from './foregroundLoops';
+import type { SettlementGate } from './settlementGate';
 import type { TapBoost } from './tapBoost';
 
 type Lifecycle = {
@@ -10,6 +11,7 @@ type Lifecycle = {
   boost: TapBoost;
   checkpoint: () => Promise<CommandOutcome>;
   loops: ForegroundLoops;
+  gate: SettlementGate;
   ads: AutomaticAds;
   onWarmResume: (awayMs: number) => Promise<unknown>;
 };
@@ -32,6 +34,7 @@ export function lifecycle(game: Lifecycle) {
         leftDuringAd = false;
         return;
       }
+      const release = game.gate.hold();
       const awayMs = game.ads.returned();
       core.time.resume();
       core.boostTime.uncover('background');
@@ -39,6 +42,7 @@ export function lifecycle(game: Lifecycle) {
       try {
         await game.onWarmResume(awayMs);
       } finally {
+        release();
         game.ads.back();
       }
     },

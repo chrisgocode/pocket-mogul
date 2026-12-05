@@ -4,6 +4,7 @@ import type { BoostTime } from './boostTime';
 import type { GameSnapshot } from './game';
 import type { Clock } from './ports';
 import type { SnapshotStore } from './snapshotStore';
+import { afterSettling } from './settlementGate';
 import { tapBatcher, type TapBatch } from './tapBatcher';
 import { isTapBoosted } from './tapBoostView';
 
@@ -40,23 +41,27 @@ export function gameTaps(options: {
   run: TapRun;
   queueIdle: () => Promise<void>;
   boostTime: Pick<BoostTime, 'unsavedMs'>;
+  settling: () => Promise<void> | undefined;
 }) {
   const { snapshots, run } = options;
   const taps = tapBatcher({
     clock: options.clock,
     windowMs: options.windowMs,
     send: (batch) =>
-      run(
-        { id: `tap-${options.createId()}`, command: { type: 'TapBatch', ...batch } },
-        { settled: settledTaps(batch) },
+      afterSettling(options.settling(), () =>
+        run(
+          { id: `tap-${options.createId()}`, command: { type: 'TapBatch', ...batch } },
+          { settled: settledTaps(batch) },
+        ),
       ),
   });
   return {
-    dispatch: async (envelope: CommandEnvelope) => {
-      const issuedAtWallMs = options.clock.wallMs();
-      if (envelope.command.type !== 'TapBatch') await taps.close();
-      return run(envelope, { issuedAtWallMs });
-    },
+    dispatch: (envelope: CommandEnvelope) =>
+      afterSettling(options.settling(), async () => {
+        const issuedAtWallMs = options.clock.wallMs();
+        if (envelope.command.type !== 'TapBatch') await taps.close();
+        return run(envelope, { issuedAtWallMs });
+      }),
     tap: () => {
       const boosted = boostedNow(snapshots.get(), options.boostTime);
       taps.add(boosted);
