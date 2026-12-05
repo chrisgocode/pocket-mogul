@@ -29,6 +29,7 @@ const listed: GameState = {
         status: 'listed',
         ticker: 'BEAN',
         sharesHeld: units('800000'),
+        payoutShareRemainder: 0,
       },
     }),
   ],

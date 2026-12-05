@@ -53,6 +53,7 @@ function listed(
     status: 'listed' as const,
     ticker: order.ticker,
     sharesHeld,
+    payoutShareRemainder: 0,
   };
   const updated = changed(state, {
     ...owned,

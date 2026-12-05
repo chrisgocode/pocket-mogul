@@ -18,6 +18,7 @@ export type Listing =
       readonly status: 'listed';
       readonly ticker: string;
       readonly sharesHeld: QuantityMicrounits;
+      readonly payoutShareRemainder: number;
     };
 
 export type ShareholderPayout = {
