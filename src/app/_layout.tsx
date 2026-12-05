@@ -19,6 +19,8 @@ import { holdSplashScreen } from '@/ui/splashScreen';
 
 holdSplashScreen();
 
+export { StartupErrorScreen as ErrorBoundary } from '@/features/startup/StartupErrorScreen';
+
 export default function RootLayout() {
   return (
     <SafeAreaProvider>
