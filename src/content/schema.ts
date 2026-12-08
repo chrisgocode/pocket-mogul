@@ -283,6 +283,7 @@ export const contentSchema = z.object({
   properties: z.array(propertySchema).min(1),
   goals: z.array(goalSchema).min(1),
   ranks: z.array(rankSchema).default([]),
+  reviewPromptClaimedGoals: z.array(positiveInt).default([]),
   moguls: z.array(mogulSchema).default([]),
   briefing: briefingSchema.default(NO_BRIEFING_CONTENT),
   adRewards: adRewardSchema.default(NO_AD_REWARD_CONTENT),

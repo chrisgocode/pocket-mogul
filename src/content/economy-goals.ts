@@ -151,6 +151,8 @@ export const goals: GoalInput[] = [
   ...milestoneGoals,
 ];
 
+export const reviewPromptClaimedGoals = [5, 15, 30];
+
 export const ranks: z.input<typeof rankSchema>[] = [
   { id: 'hustler', title: 'Hustler', threshold: 0n },
   { id: 'operator', title: 'Operator', threshold: dollars('10,000') },
