@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.1.1](https://github.com/chrisgocode/pocket-mogul/compare/v1.1.0...v1.1.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* deposit to a treasury once when the button is double tapped ([#212](https://github.com/chrisgocode/pocket-mogul/issues/212)) ([a1d4966](https://github.com/chrisgocode/pocket-mogul/commit/a1d4966112c61109bbca01d95e66366a72d491d4))
+* keep offline earnings when the player acts right after returning ([#211](https://github.com/chrisgocode/pocket-mogul/issues/211)) ([c53cdd9](https://github.com/chrisgocode/pocket-mogul/commit/c53cdd9b37f70cee2cd364e33b20865917f6ab20))
+* pay listed businesses the same however time is split ([#213](https://github.com/chrisgocode/pocket-mogul/issues/213)) ([8870e11](https://github.com/chrisgocode/pocket-mogul/commit/8870e114844e3612ca1a5507125d5675ffbf91cb))
+* show an error screen when the save fails to open ([#214](https://github.com/chrisgocode/pocket-mogul/issues/214)) ([8f3473b](https://github.com/chrisgocode/pocket-mogul/commit/8f3473b794dc5fa5fcb9619a0000d97b7077588d))
+
+
+### Performance Improvements
+
+* stop linking Reanimated, Worklets and Gesture Handler ([#208](https://github.com/chrisgocode/pocket-mogul/issues/208)) ([c12eeca](https://github.com/chrisgocode/pocket-mogul/commit/c12eeca725a3650593ee6b902e03d11471b1febb))
+* turn on the React Compiler ([#207](https://github.com/chrisgocode/pocket-mogul/issues/207)) ([101d28e](https://github.com/chrisgocode/pocket-mogul/commit/101d28e2d88dbbbfbbc54b7d25c4571ec2560aba))
+* validate the economy once at launch ([#209](https://github.com/chrisgocode/pocket-mogul/issues/209)) ([b5e3e36](https://github.com/chrisgocode/pocket-mogul/commit/b5e3e3610b6a17dcbd00bc4cd1faa1f6da0b9bf2))
+
 ## [1.1.0](https://github.com/chrisgocode/pocket-mogul/compare/v1.0.0...v1.1.0) (2026-12-02)
 
 
