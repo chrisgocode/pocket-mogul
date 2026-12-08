@@ -9,6 +9,7 @@ import { AppText } from '@/ui/Typography';
 
 import { PreferencesSection } from './PreferencesSection';
 import { PurchasesSection } from './PurchasesSection';
+import { RateAppSection } from './RateAppSection';
 import { ReportAdSection } from './ReportAdSection';
 import { ResetSaveSection } from './ResetSaveSection';
 
@@ -18,6 +19,7 @@ export function SettingsScreen() {
       <PreferencesSection />
       <PurchasesSection />
       <ResetSaveSection />
+      <RateAppSection />
       <ReportAdSection />
       <Section title="About">
         <Card>

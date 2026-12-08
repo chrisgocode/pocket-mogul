@@ -1,6 +1,7 @@
 import { CURRENT_ECONOMY_VERSION } from '@/content';
 import { impactAsync } from 'expo-haptics';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { Linking } from 'react-native';
 
 import type { OpenedGame } from '@/application/game';
 import { startTestGameFrom, type TestGame } from '@/application/testGame';
@@ -81,5 +82,16 @@ describe('Settings', () => {
       });
     });
     expect(screen.getByLabelText('Cash $1,234.56')).toBeOnTheScreen();
+  });
+});
+
+describe('rating the game', () => {
+  it('opens the App Store review page from Settings', async () => {
+    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    await renderRouter('src/app', { initialUrl: '/settings' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Rate Pocket Fortune' }));
+    expect(openURL).toHaveBeenCalledWith(
+      'https://apps.apple.com/app/id6832775876?action=write-review',
+    );
   });
 });
