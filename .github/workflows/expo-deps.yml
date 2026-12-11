@@ -1,0 +1,97 @@
+name: Expo dependencies
+
+on:
+  schedule:
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: expo-deps
+  cancel-in-progress: false
+
+jobs:
+  match-sdk:
+    name: Match packages to the Expo SDK
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Fingerprint before
+        id: before
+        run: echo "hash=$(bunx expo-updates fingerprint:generate --platform ios | jq -r .hash)" >> "$GITHUB_OUTPUT"
+
+      - name: Update Expo-managed packages
+        id: fix
+        run: |
+          if bunx expo install --fix; then
+            echo "result=clean" >> "$GITHUB_OUTPUT"
+          else
+            echo "result=errored" >> "$GITHUB_OUTPUT"
+            echo "::warning::expo install --fix exited with an error. It does this when a package suggests a config plugin it cannot add to app.config.ts. doctor:deps decides whether every package was installed."
+          fi
+
+      - name: Check every package matches the SDK
+        run: bun run doctor:deps
+
+      - name: Summarize the change
+        id: summary
+        env:
+          BEFORE: ${{ steps.before.outputs.hash }}
+          FIX_RESULT: ${{ steps.fix.outputs.result }}
+        run: |
+          after=$(bunx expo-updates fingerprint:generate --platform ios | jq -r .hash)
+          {
+            echo 'body<<EOF'
+            echo 'Expo published patch releases of packages it manages. This PR moves them to the versions the installed SDK expects (`bunx expo install --fix`), and `bun run doctor:deps` passes.'
+            echo
+            echo '```diff'
+            git diff --unified=0 package.json | grep -E '^[-+] ' || true
+            echo '```'
+            echo
+            if [ "$after" = "$BEFORE" ]; then
+              echo "**iOS fingerprint unchanged** (\`${after:0:8}\`): JavaScript only. Safe to merge any time; OTA updates keep reaching current builds."
+            else
+              echo "**iOS fingerprint changed** (\`${BEFORE:0:8}\` → \`${after:0:8}\`): native code changed. After merging, OTA updates stop reaching current builds until the next store release, so merge this when you are about to cut one."
+            fi
+            if [ "$FIX_RESULT" = "errored" ]; then
+              echo
+              echo '`expo install --fix` exited with an error, but every package now matches the SDK. It usually means a package suggested a config plugin that it cannot add to `app.config.ts`; the run log names it.'
+            fi
+            echo
+            echo "Opened by the [Expo dependencies workflow]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the pull request
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          branch: chore/expo-patches
+          delete-branch: true
+          add-paths: |
+            package.json
+            bun.lock
+          commit-message: 'chore: update Expo packages to match the SDK'
+          title: 'chore: update Expo packages to match the SDK'
+          body: ${{ steps.summary.outputs.body }}
