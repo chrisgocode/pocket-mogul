@@ -14,7 +14,7 @@ import { collection } from './economy-collection';
 import { adRewards } from './economy-ad-rewards';
 import { purchases } from './economy-purchases';
 import { briefing } from './economy-briefing';
-import { goals, ranks } from './economy-goals';
+import { goals, ranks, reviewPromptClaimedGoals } from './economy-goals';
 import { moguls } from './economy-rich-list';
 import { businessSynergies } from './economy-synergies';
 import { withMechanics } from './mechanicUpgrade';
@@ -38,6 +38,7 @@ export const economyV2 = {
   collection,
   goals,
   ranks,
+  reviewPromptClaimedGoals,
   moguls,
   briefing,
   adRewards,
