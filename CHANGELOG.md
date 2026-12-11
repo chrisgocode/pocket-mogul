@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0](https://github.com/chrisgocode/pocket-mogul/compare/v1.1.1...v1.2.0) (2026-12-11)
+
+
+### Features
+
+* ask for an App Store rating after claiming the 5th, 15th and 30th goal reward ([#216](https://github.com/chrisgocode/pocket-mogul/issues/216)) ([7c46398](https://github.com/chrisgocode/pocket-mogul/commit/7c46398acee3d369792954a1b11f82c277057add))
+* rate Pocket Fortune from Settings ([#215](https://github.com/chrisgocode/pocket-mogul/issues/215)) ([d54eabd](https://github.com/chrisgocode/pocket-mogul/commit/d54eabd3808d3e29f6f53a11471a1b52b26dc8a8))
+
 ## [1.1.1](https://github.com/chrisgocode/pocket-mogul/compare/v1.1.0...v1.1.1) (2026-12-05)
 
 
