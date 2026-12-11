@@ -86,6 +86,7 @@ bun run start     # start Metro for an installed dev build
 
 ```bash
 bun run check         # typecheck + lint + format check + knip + all tests + expo-doctor
+bun run doctor:deps   # do the Expo-managed packages match the installed SDK? (expo install --check)
 bun run test          # both suites below
 bun run test:logic    # bun test: src/domain, src/content, src/application (*.test.ts)
 bun run test:screens  # Jest + jest-expo: screen tests (*.test.tsx)
@@ -110,11 +111,19 @@ Screen tests have a 15-second timeout in `jest.config.js`. The first router rend
 | Job | What it checks |
 |---|---|
 | typecheck, lint, format:check, knip:check, test:logic, test:screens | The same scripts as `bun run check`, one runner each |
-| Expo doctor and bundles | `expo-doctor`, and the iOS and Android JavaScript bundles build |
+| Expo doctor and bundles | `expo-doctor` without its SDK version check, and the iOS and Android JavaScript bundles build |
 | Workflow security | zizmor audits the workflows; actions are pinned to commit SHAs |
 | Check | Passes only when every job above passes. Branch protection should require this one |
 
 Native iOS and Android builds aren't in CI yet. They run on the owner's Mac for now.
+
+### Expo patch updates
+
+Expo publishes patch releases of the packages it manages (`expo`, `react-native`, `expo-*` and others) between SDKs. `bun run doctor` skips the check that the installed versions match the SDK (`EXPO_DOCTOR_SKIP_DEPENDENCY_VERSION_CHECK=1`), so a new Expo patch doesn't turn every pull request red overnight.
+
+`.github/workflows/expo-deps.yml` does that check instead. Every morning, and on demand from the Actions tab, it runs `bunx expo install --fix` and `bun run doctor:deps`. When anything changed it opens or updates one pull request on the `chore/expo-patches` branch, pushed with `RELEASE_PLEASE_TOKEN` so CI runs on it. The pull request says whether the iOS fingerprint changed.
+
+Most of these patches touch native code (`react-native`, `react-native-screens`). Merging one changes the fingerprint, so OTA updates stop reaching the builds players have until the next store release. Merge it when you're about to cut a release.
 
 ## Layout
 
