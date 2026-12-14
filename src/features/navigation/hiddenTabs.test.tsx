@@ -49,4 +49,15 @@ describe('hidden tabs', () => {
     expect(selectBusinesses).toHaveBeenCalled();
     expect(screen.getByLabelText(CASH_AFTER_TAPS)).toBeOnTheScreen();
   });
+
+  it('keep the open tab live behind a sheet', async () => {
+    await renderRouter('src/app', { initialUrl: '/portfolio' });
+    await fireEvent.press(screen.getByLabelText('Goals'));
+    expect(screen).toHavePathname('/goals');
+
+    await tapAndWait();
+    expect(
+      screen.getByLabelText(CASH_AFTER_TAPS, { includeHiddenElements: true }),
+    ).toBeOnTheScreen();
+  });
 });

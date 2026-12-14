@@ -18,9 +18,12 @@ export default function TabsLayout() {
   const leftHome = useHomeBreak();
   return (
     <Tabs
-      screenLayout={({ children }) => <FrozenWhenHidden>{children}</FrozenWhenHidden>}
+      screenLayout={({ route, children }) => (
+        <FrozenWhenHidden tab={route.name}>{children}</FrozenWhenHidden>
+      )}
       screenOptions={{
         headerShown: false,
+        sceneStyle: { backgroundColor: colors.background },
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.textMuted,
         tabBarLabelStyle: type.micro,
