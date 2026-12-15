@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/chrisgocode/pocket-mogul/compare/v1.2.0...v1.2.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* keep the current screen showing behind sheets instead of white ([#221](https://github.com/chrisgocode/pocket-mogul/issues/221)) ([6bd9ff7](https://github.com/chrisgocode/pocket-mogul/commit/6bd9ff7e087646d968bcc6c3ceb3e6a3888e7d54))
+
 ## [1.2.0](https://github.com/chrisgocode/pocket-mogul/compare/v1.1.1...v1.2.0) (2026-12-11)
 
 
