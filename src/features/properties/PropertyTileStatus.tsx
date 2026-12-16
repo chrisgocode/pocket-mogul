@@ -16,7 +16,7 @@ export function PropertyTileStatus({ listing }: { listing: PropertyListing }) {
     );
   if (listing.status === 'available')
     return (
-      <AppText variant="caption" muted>
+      <AppText variant="label" style={styles.rented}>
         {rate}
       </AppText>
     );

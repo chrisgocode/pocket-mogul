@@ -5,6 +5,7 @@ import { getContent } from '@/content';
 import { ActionSheet } from '@/features/game/ActionSheet';
 import { useGameSnapshot } from '@/features/game/GameContext';
 import { useGameAction } from '@/features/game/useGameAction';
+import { CityBanner } from '@/ui/CityBanner';
 import { Screen } from '@/ui/Screen';
 
 import { propertyActionCommand, propertyActionSheetText } from './propertyAction';
@@ -22,6 +23,7 @@ export function PropertiesScreen() {
     });
   return (
     <Screen tone="properties">
+      <CityBanner title="Properties" />
       <PropertySummary />
       <PropertyRegister
         listings={view.listings}

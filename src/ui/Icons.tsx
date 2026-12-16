@@ -24,14 +24,16 @@ export type IconName =
   | 'back'
   | 'upgrade'
   | 'lock'
+  | 'search'
   | 'activity'
   | 'check'
   | 'warning';
 
 const PATHS: Record<IconName, string> = {
-  home: 'M13 2 L5 14 H11 L10 22 L19 9 H13 Z',
-  businesses: 'M4 9 H20 V20 H4 Z M8 9 V6 A1 1 0 0 1 9 5 H15 A1 1 0 0 1 16 6 V9 M4 13 H20',
-  markets: 'M4 19 L9 13 L13 16 L20 7 M15 7 H20 V12',
+  home: 'M4 6L18 3V7M5 7H19Q21 7 21 9V19Q21 21 19 21H5Q3 21 3 19V8Q3 6 5 6 M21 11H17A3 3 0 0 0 17 17H21M17 14H17.2',
+  businesses:
+    'M4 11V21H20V11 M3 9L5 3H19L21 9 Q21 14 15 11 Q12 14 9 11 Q3 14 3 9 Z M9 21V16H15V21 M9 11L10 3 M15 11L14 3',
+  markets: 'M3 3V21H21 M6 15L11 10L14 13L21 5M16 5H21V10',
   properties: 'M5 20 V5 H14 V20 M14 10 H19 V20 M3 20 H21 M8 8 H11 M8 12 H11 M8 16 H11',
   portfolio: 'M12 4 A8 8 0 1 0 20 12 H12 Z M15 3.5 A8 8 0 0 1 20.5 9 H15 Z',
   goals:
@@ -50,6 +52,7 @@ const PATHS: Record<IconName, string> = {
   back: 'M15 5 L8 12 L15 19',
   upgrade: 'M12 19 V6 M6 12 L12 6 L18 12',
   lock: 'M6 11 H18 V21 H6 Z M8 11 V8 A4 4 0 0 1 16 8 V11',
+  search: 'M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10 M16 16L22 22',
   activity: 'M12 4 A8 8 0 1 0 12 20 A8 8 0 1 0 12 4 M12 8 V12 L15 14',
   check: 'M5 12 L10 17 L19 7',
   warning: 'M12 5 V13 M12 18 V18.5',

@@ -33,6 +33,8 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'space-between',
     columnGap: spacing.md,
+    alignItems: 'baseline',
+    rowGap: spacing.xs,
   },
   label: { flexShrink: 1 },
 });

@@ -35,6 +35,17 @@ describe('Markets', () => {
     expect(screen.getAllByRole('button', { name: /this market hour$/ })).toHaveLength(6);
   });
 
+  it('clears a ticker search without changing the selected market or sort', async () => {
+    await open('/markets');
+    await fireEvent.press(screen.getByRole('tab', { name: 'Crypto' }));
+    await fireEvent.press(screen.getByRole('tab', { name: 'Price' }));
+    await fireEvent.changeText(screen.getByLabelText('Search markets'), 'wag');
+    expect(screen.getAllByRole('button', { name: /this market hour$/ })).toHaveLength(1);
+    await fireEvent.press(screen.getByRole('button', { name: 'Clear search' }));
+    expect(screen.getAllByRole('button', { name: /this market hour$/ })).toHaveLength(6);
+    expect(screen.getByRole('tab', { name: 'Price', selected: true })).toBeOnTheScreen();
+  });
+
   it('explains market news with its duration', async () => {
     await open('/markets');
     await fireEvent.press(screen.getByRole('button', { name: '▸ Market news' }));

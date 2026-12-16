@@ -1,7 +1,8 @@
-import { StyleSheet } from 'react-native';
-import Svg, { Polyline } from 'react-native-svg';
+import { useId } from 'react';
 
-import { trendColors, type Trend } from './tokens';
+import Svg, { Polygon, Polyline, Defs, LinearGradient, Stop, Path } from 'react-native-svg';
+
+import { colors, trendColors, type Trend } from './tokens';
 
 export type LinePoint = { readonly x: number; readonly y: number };
 export type LineTrend = Trend;
@@ -22,18 +23,20 @@ function drawable(points: readonly LinePoint[]): readonly LinePoint[] {
     : points;
 }
 
-export function LineChart({
-  points,
-  trend,
-  summary,
-}: {
+type ChartProps = {
   points: readonly LinePoint[];
   trend: LineTrend;
   summary: string;
-}) {
-  const coordinates = drawable(points)
+};
+function plot(points: readonly LinePoint[]) {
+  return drawable(points)
     .map((point) => `${point.x * VIEW_SIZE},${(1 - point.y) * VIEW_SIZE}`)
     .join(' ');
+}
+export function LineChart({ points, trend, summary }: ChartProps) {
+  const fill = useId();
+  const color = trendColors[trend];
+  const coordinates = plot(points);
   return (
     <Svg
       width="100%"
@@ -43,12 +46,24 @@ export function LineChart({
       accessible
       accessibilityRole="image"
       accessibilityLabel={summary}
-      style={styles.chart}
     >
+      <Defs>
+        <LinearGradient id={fill} x1="0" y1="0" x2="0" y2="100%">
+          <Stop offset="0" stopColor={color} stopOpacity={0.32} />
+          <Stop offset="1" stopColor={color} stopOpacity={0} />
+        </LinearGradient>
+      </Defs>
+      <Path
+        d="M0 0H100 M0 50H100 M0 100H100"
+        stroke={colors.border}
+        strokeDasharray="2 2"
+        vectorEffect="non-scaling-stroke"
+      />
+      <Polygon points={`0,100 ${coordinates} 100,100`} fill={`url(#${fill})`} />
       <Polyline
         points={coordinates}
         fill="none"
-        stroke={trendColors[trend]}
+        stroke={color}
         strokeWidth={STROKE_WIDTH}
         strokeLinejoin="round"
         vectorEffect="non-scaling-stroke"
@@ -56,7 +71,3 @@ export function LineChart({
     </Svg>
   );
 }
-
-const styles = StyleSheet.create({
-  chart: { alignSelf: 'stretch' },
-});

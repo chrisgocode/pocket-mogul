@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: colors.background,
-    paddingHorizontal: spacing.md,
+    backgroundColor: colors.surface,
+    paddingHorizontal: spacing.lg,
   },
 });

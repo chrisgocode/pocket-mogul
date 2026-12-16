@@ -31,7 +31,6 @@ export function PropertyRegister({
           <PropertyTile
             key={listing.property.id}
             listing={listing}
-            index={listings.indexOf(listing)}
             onBuy={onBuy}
             onManage={onManage}
           />

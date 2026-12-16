@@ -4,10 +4,19 @@ import { Badge, type BadgeTone } from './Badge';
 import { Icon, type IconName } from './Icons';
 import { usePressedStyle } from './pressFeedback';
 import { AppText } from './Typography';
-import { colors, radius, size, spacing } from './tokens';
+import { colors, radius, sectionColors, size, spacing } from './tokens';
 
 export type RoundButtonBadge = { tone: BadgeTone; text?: string; icon?: IconName };
 
+const TINT: Partial<Record<IconName, string>> = {
+  boost: sectionColors.markets,
+  briefcase: sectionColors.businesses,
+  daily: sectionColors.profile,
+  richList: sectionColors.earn,
+  alerts: sectionColors.properties,
+  collection: sectionColors.markets,
+  store: sectionColors.businesses,
+};
 export function RoundButton({
   icon,
   label,
@@ -32,14 +41,14 @@ export function RoundButton({
       style={({ pressed }) => [styles.button, dimmed && styles.dimmed, pressed && pressedStyle]}
     >
       <View style={styles.disc}>
-        <Icon name={icon} color={colors.text} size={size.iconMedium} />
+        <Icon name={icon} color={TINT[icon] ?? colors.text} size={size.tabIcon} />
         {badge === undefined ? null : (
           <View style={styles.badge}>
             <Badge tone={badge.tone} text={badge.text} icon={badge.icon} />
           </View>
         )}
       </View>
-      <AppText variant="micro" muted numberOfLines={1}>
+      <AppText variant="micro" style={styles.label} numberOfLines={1} adjustsFontSizeToFit>
         {label}
       </AppText>
     </Pressable>
@@ -50,14 +59,23 @@ const BADGE_OFFSET = -4;
 
 const styles = StyleSheet.create({
   button: { width: size.railWidth, alignItems: 'center', gap: spacing.xs },
-  dimmed: { opacity: 0.5 },
+  dimmed: { opacity: 0.88 },
+  label: {
+    paddingHorizontal: spacing.xs,
+    backgroundColor: colors.glass,
+    borderRadius: radius.sm,
+    overflow: 'hidden',
+    textShadowColor: colors.background,
+    textShadowRadius: 4,
+    textShadowOffset: { width: 0, height: 1 },
+  },
   disc: {
     width: size.railButton,
     height: size.railButton,
-    borderRadius: radius.pill,
+    borderRadius: radius.lg,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.surface,
+    backgroundColor: colors.glass,
     borderWidth: 1,
     borderColor: colors.border,
     borderBottomWidth: 3,

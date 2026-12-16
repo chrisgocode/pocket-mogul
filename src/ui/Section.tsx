@@ -23,11 +23,11 @@ export function Section({
       onLayout={(event) => register?.(id ?? title.toLowerCase(), event.nativeEvent.layout.y)}
     >
       <View style={styles.heading}>
-        <AppText variant="label" muted accessibilityRole="header">
+        <AppText variant="title" accessibilityRole="header">
           {title}
         </AppText>
         {note === undefined ? null : (
-          <AppText variant="caption" muted numberOfLines={2}>
+          <AppText variant="caption" muted>
             {note}
           </AppText>
         )}
@@ -38,6 +38,6 @@ export function Section({
 }
 
 const styles = StyleSheet.create({
-  section: { gap: spacing.sm },
+  section: { gap: spacing.md },
   heading: { gap: 2, paddingHorizontal: spacing.xs },
 });

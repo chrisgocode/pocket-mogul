@@ -27,7 +27,13 @@ export function AssetOverview({ detail }: { detail: ListedAsset }) {
         </AppText>
       </View>
       <View style={styles.price}>
-        <AppText variant="display" accessibilityLabel={`Price, ${price}`}>
+        <AppText
+          variant="display"
+          style={styles.value}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          accessibilityLabel={`Price, ${price}`}
+        >
           {formatPriceCompact(detail.price)}
         </AppText>
         <AppText
@@ -47,5 +53,6 @@ const styles = StyleSheet.create({
   hero: { gap: spacing.sm },
   identity: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   subtitle: { flex: 1 },
+  value: { flexShrink: 1 },
   price: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.md },
 });

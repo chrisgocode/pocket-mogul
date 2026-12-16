@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
   choices: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    backgroundColor: colors.surfaceMuted,
+    backgroundColor: colors.background,
     borderRadius: radius.md,
     padding: spacing.xs,
     marginTop: spacing.xs,

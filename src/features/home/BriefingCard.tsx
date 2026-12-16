@@ -29,7 +29,10 @@ export function BriefingCard() {
           {progress}
         </AppText>
       </View>
-      <ProgressBar fraction={briefing.doneCount / briefing.tasks.length} />
+      <ProgressBar
+        label="Daily briefing progress"
+        fraction={briefing.doneCount / briefing.tasks.length}
+      />
       {briefing.tasks.map((task) => (
         <BriefingTaskRow key={task.id} task={task} />
       ))}

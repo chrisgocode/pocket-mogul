@@ -8,7 +8,7 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#16171D",
+    "backgroundColor": "#0B1228",
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.chrisgocode.pocketfortune",
@@ -35,7 +35,7 @@
           "image": "./src/features/startup/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#16171D"
+          "backgroundColor": "#0B1228"
         }
       ],
       "expo-sqlite",

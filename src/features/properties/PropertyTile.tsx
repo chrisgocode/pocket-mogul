@@ -1,3 +1,4 @@
+import { StyleSheet } from 'react-native';
 import type { PropertyListing } from '@/application/propertiesView';
 import { formatMoneyExact, formatRatePerMinute, moneyCents } from '@/domain/money';
 import { useMoneyFormat } from '@/features/game/useMoneyFormat';
@@ -10,7 +11,6 @@ import { PropertyTileStatus } from './PropertyTileStatus';
 
 type PropertyTileProps = {
   listing: PropertyListing;
-  index: number;
   onBuy: (listing: PropertyListing) => void;
   onManage: (listing: PropertyListing) => void;
 };
@@ -29,7 +29,7 @@ function spokenLabel(listing: PropertyListing): string {
   return `${action}, ${status}, renovation level ${listing.renovationLevel}, value ${formatMoneyExact(listing.valueCents)}, net ${formatRatePerMinute(net, 'full')}, gross ${formatRatePerMinute(gross, 'full')}`;
 }
 
-export function PropertyTile({ listing, index, onBuy, onManage }: PropertyTileProps) {
+export function PropertyTile({ listing, onBuy, onManage }: PropertyTileProps) {
   const format = useMoneyFormat();
   const forSale = listing.status === 'available';
   return (
@@ -40,8 +40,8 @@ export function PropertyTile({ listing, index, onBuy, onManage }: PropertyTilePr
       onPress={() => (forSale ? onBuy(listing) : onManage(listing))}
       badge={listing.status === 'vacant' ? VACANT : undefined}
     >
-      <PropertyArt index={index} />
-      <AppText variant="heading" numberOfLines={1}>
+      <PropertyArt id={listing.property.id} />
+      <AppText variant="heading" style={styles.title}>
         {listing.property.name}
       </AppText>
       <PropertyTileStatus listing={listing} />
@@ -54,3 +54,4 @@ export function PropertyTile({ listing, index, onBuy, onManage }: PropertyTilePr
     </Tile>
   );
 }
+const styles = StyleSheet.create({ title: { textAlign: 'center' } });

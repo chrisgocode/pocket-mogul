@@ -1,5 +1,6 @@
 import type { OwnedPropertyDetail } from '@/application/propertyDetailView';
 import { formatMoneyExact, formatRatePerMinute, moneyCents } from '@/domain/money';
+import { PropertyArt } from '@/ui/PropertyArt';
 import { Card } from '@/ui/Card';
 import { DetailLine } from '@/ui/DetailLine';
 
@@ -7,6 +8,7 @@ export function PropertyIncomeCard({ detail }: { detail: OwnedPropertyDetail }) 
   const { income } = detail;
   return (
     <Card>
+      <PropertyArt id={detail.property.id} />
       <DetailLine label="Status" value={detail.rented ? 'Rented' : 'Vacant'} />
       <DetailLine label="Rent" value={formatRatePerMinute(income.rentCents, 'full')} />
       <DetailLine

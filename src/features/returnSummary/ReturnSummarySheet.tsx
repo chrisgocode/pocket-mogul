@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { formatMoneyExact, moneyCents } from '@/domain/money';
 import { AdRewardButton } from '@/features/adRewards/AdRewardButton';
+import { CityBanner } from '@/ui/CityBanner';
 import { BottomSheet } from '@/ui/BottomSheet';
 import { Button } from '@/ui/Button';
 import { DetailLine } from '@/ui/DetailLine';
@@ -19,9 +20,7 @@ export function ReturnSummarySheet() {
   if (summary === undefined) return null;
   return (
     <BottomSheet visible onRequestClose={dismiss}>
-      <AppText variant="title" accessibilityRole="header">
-        Welcome back
-      </AppText>
+      <CityBanner title="Welcome back" />
       <DetailLine label="Time away" value={summary.awayLabel} />
       <DetailLine label="Credited" value={summary.creditedLabel} />
       {summary.capReached ? (

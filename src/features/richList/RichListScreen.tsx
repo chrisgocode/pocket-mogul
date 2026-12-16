@@ -1,6 +1,7 @@
 import { richListGapText, selectRichList } from '@/application/richListView';
 import { getContent } from '@/content';
 import { useGameSnapshot } from '@/features/game/GameContext';
+import { CityBanner } from '@/ui/CityBanner';
 import { Card } from '@/ui/Card';
 import { EmptyState } from '@/ui/EmptyState';
 import { Screen } from '@/ui/Screen';
@@ -21,8 +22,10 @@ export function RichListScreen() {
     );
   return (
     <Screen>
-      <Card>
+      <CityBanner title="Your rank">
         <AppText variant="display">{`#${view.place} of ${view.size}`}</AppText>
+      </CityBanner>
+      <Card>
         <AppText muted>{richListGapText(view)}</AppText>
         <AppText variant="caption" muted>
           Ranked by peak net worth. Fortunes move every business day.

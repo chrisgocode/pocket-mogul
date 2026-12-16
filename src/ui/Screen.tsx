@@ -25,6 +25,7 @@ export function Screen({
         onContentSizeChange={onContentSizeChange}
         style={styles.scroll}
         contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
         contentInsetAdjustmentBehavior="automatic"
       >
         <ScrollSections register={register}>{children}</ScrollSections>
@@ -36,7 +37,12 @@ export function Screen({
 
 const styles = StyleSheet.create({
   scroll: { flex: 1, backgroundColor: colors.background },
-  content: { padding: spacing.md, paddingBottom: spacing.xxl, gap: spacing.md },
+  content: {
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.xxl,
+    gap: spacing.lg,
+  },
   footer: {
     padding: spacing.md,
     gap: spacing.sm,

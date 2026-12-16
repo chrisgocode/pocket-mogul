@@ -1,10 +1,11 @@
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Tabs } from 'expo-router/js-tabs';
 
 import { useHomeBreak } from '@/features/ads/useHomeBreak';
 import { FrozenWhenHidden } from '@/features/navigation/FrozenWhenHidden';
 import type { IconName } from '@/ui/Icons';
 import { TabIcon } from '@/ui/TabIcon';
-import { colors, sectionColors, type, type SectionTone } from '@/ui/tokens';
+import { colors, sectionColors, size, spacing, type, type SectionTone } from '@/ui/tokens';
 
 const TABS: { name: string; title: string; icon: IconName; tone: SectionTone }[] = [
   { name: 'businesses', title: 'Businesses', icon: 'businesses', tone: 'businesses' },
@@ -15,6 +16,7 @@ const TABS: { name: string; title: string; icon: IconName; tone: SectionTone }[]
 ];
 
 export default function TabsLayout() {
+  const insets = useSafeAreaInsets();
   const leftHome = useHomeBreak();
   return (
     <Tabs
@@ -27,7 +29,13 @@ export default function TabsLayout() {
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.textMuted,
         tabBarLabelStyle: type.micro,
-        tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },
+        tabBarLabelPosition: 'below-icon',
+        tabBarItemStyle: { paddingVertical: spacing.xs },
+        tabBarStyle: {
+          height: size.tabHeight + insets.bottom,
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
+        },
       }}
     >
       {TABS.map((tab) => (

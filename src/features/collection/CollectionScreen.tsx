@@ -7,7 +7,7 @@ import { useGameAction } from '@/features/game/useGameAction';
 import { useMoneyFormat } from '@/features/game/useMoneyFormat';
 import { Screen } from '@/ui/Screen';
 import { Section } from '@/ui/Section';
-import { StatPair } from '@/ui/StatPair';
+import { StatChips } from '@/ui/StatChips';
 
 import { AuctionLotCard } from './AuctionLotCard';
 import { collectionActionCommand, collectionActionSheetText } from './collectionAction';
@@ -24,9 +24,11 @@ export function CollectionScreen() {
   const show = useShowpiece();
   return (
     <Screen tone="profile">
-      <StatPair
-        left={{ label: 'Collection value', value: format.short(view.valueCents) }}
-        right={{ label: 'Pieces', value: `${view.pieces.length} of ${view.pieceCount}` }}
+      <StatChips
+        stats={[
+          { label: 'Collection value', value: format.short(view.valueCents) },
+          { label: 'Pieces', value: `${view.pieces.length} of ${view.pieceCount}` },
+        ]}
       />
       <Section title="Auction house" note={auctionNote(view)}>
         {view.lots.map((lot) => (

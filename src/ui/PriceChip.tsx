@@ -26,23 +26,30 @@ export function PriceChip({
       accessibilityLabel={accessibilityLabel}
     >
       {icon === undefined ? null : <Icon name={icon} color={ink} size={size.iconSmall} />}
-      <AppText variant="micro" numberOfLines={1} style={{ color: ink }}>
+      <AppText
+        variant="label"
+        numberOfLines={2}
+        adjustsFontSizeToFit
+        style={[styles.label, { color: ink }]}
+      >
         {label}
       </AppText>
     </View>
   );
 }
 
-const CHIP_HEIGHT = 24;
+const CHIP_HEIGHT = 32;
 
 const styles = StyleSheet.create({
+  label: { flexShrink: 1, textAlign: 'center' },
   chip: {
-    height: CHIP_HEIGHT,
+    minHeight: CHIP_HEIGHT,
     alignSelf: 'center',
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
-    paddingHorizontal: spacing.sm,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
     borderRadius: radius.pill,
     backgroundColor: colors.surfaceMuted,
   },

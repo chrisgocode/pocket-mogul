@@ -6,6 +6,8 @@ import {
 } from '@/application/marketsView';
 import { FICTIONAL_NOTICE, getContent } from '@/content';
 import { useGameSnapshot } from '@/features/game/GameContext';
+import { CityBanner } from '@/ui/CityBanner';
+import { EmptyState } from '@/ui/EmptyState';
 import { Screen } from '@/ui/Screen';
 import { SegmentedControl } from '@/ui/SegmentedControl';
 import { useSegment } from '@/ui/state/useSegment';
@@ -22,6 +24,7 @@ export function MarketsScreen() {
   const watched = selectWatchedQuotes(snapshot, quotes);
   return (
     <Screen tone="markets">
+      <CityBanner title="Markets" />
       <SegmentedControl
         options={MODES.map((label) => ({ value: label, label }))}
         selected={mode.selected}
@@ -38,7 +41,10 @@ export function MarketsScreen() {
         ? watched.map((quote) => <AssetQuoteRow key={quote.asset.id} quote={quote} />)
         : null}
       {mode.selected === 'Watchlist' && watched.length === 0 ? (
-        <AppText muted>No watched assets</AppText>
+        <EmptyState
+          title="No watched assets"
+          message="Open a stock or coin in Explore to add it to your watchlist."
+        />
       ) : null}
       <AppText variant="caption" muted style={styles.notice}>
         {FICTIONAL_NOTICE}

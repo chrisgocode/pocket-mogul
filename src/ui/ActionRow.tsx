@@ -31,23 +31,23 @@ export function ActionRow({
   return (
     <View style={styles.row}>
       <View style={styles.main} accessible accessibilityLabel={spoken}>
-        <AppText variant="heading" numberOfLines={1}>
-          {title}
-        </AppText>
+        <AppText variant="heading">{title}</AppText>
         <OptionalCaption text={subtitle} />
         <OptionalCaption
           text={benefit}
           trend={benefit?.startsWith('-') === true ? 'loss' : 'gain'}
         />
       </View>
-      <Button
-        size="compact"
-        icon={action.icon ?? 'upgrade'}
-        label={action.label}
-        accessibilityLabel={action.accessibilityLabel}
-        onPress={action.onPress}
-        disabled={action.disabled}
-      />
+      <View style={styles.action}>
+        <Button
+          size="compact"
+          icon={action.icon ?? 'upgrade'}
+          label={action.label}
+          accessibilityLabel={action.accessibilityLabel}
+          onPress={action.onPress}
+          disabled={action.disabled}
+        />
+      </View>
     </View>
   );
 }
@@ -61,5 +61,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors.border,
   },
+  action: { maxWidth: '46%' },
   main: { flex: 1, minWidth: 0, gap: 2 },
 });

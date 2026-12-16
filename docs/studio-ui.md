@@ -2,7 +2,16 @@
 
 The approved Ledger/Studio study is implemented as native Expo screens. The historical HTML reference is preserved at commit `88591bc` on this PR's history; it is not bundled or shipped. Screens use actual engine snapshots, application selectors and existing commands. No sample economy, tax ledger, clock, state fixtures or browser controls enter the app.
 
-## Approved direction
+## Current interface
+
+The five tabs share a night skyline. Earn shows the full scene behind the wallet. The other tabs crop it beside the title or net worth. The artwork and the two Nunito display weights ship with the app. Text uses system fonts while the display weights load and if loading fails.
+
+- Earn keeps rank and the next goal at the top. Cash includes pending taps. The wallet upgrade bar uses the quoted shortfall and rounds down so it only fills when the player can afford the upgrade. The Boost shortcut shows time remaining while a boost is active.
+- Businesses uses illustrated rows for the catalog and owned businesses. Properties keeps a two-column grid and identifies the artwork by property ID so filtering and detail screens show the same building.
+- Markets shows the sort direction. Clearing a search preserves the market and sort order. Price charts retain their text summaries and gains and losses have directional symbols.
+- Profile keeps rank and valuation available across Summary, Holdings and Activity. Summary contains the income figures, Rich List, collection shelf and allocation key.
+
+## Earlier Studio direction
 
 - Businesses / Markets / Earn / Properties / Profile. Earn is the center tab and the initial landing route. Each section uses its Studio accent against charcoal surfaces: teal, lavender, amber, terracotta and blue.
 - A shared cash/cash-flow header replaces repeated cash cards. Cash includes pending taps and elapsed settlement; the cash-flow estimate quotes existing tax-debt recovery with its carried remainder. Filing tax is not ordinary withholding.

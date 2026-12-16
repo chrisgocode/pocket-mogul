@@ -6,9 +6,16 @@ import { useMoneyFormat } from '@/features/game/useMoneyFormat';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
 import { AppText } from '@/ui/Typography';
+import { ProgressBar } from '@/ui/ProgressBar';
 import { spacing } from '@/ui/tokens';
 
 import { WalletMaxed } from './WalletMaxed';
+
+const PERCENT = 100n;
+function savedFraction(upgrade: AvailableWalletUpgrade) {
+  const saved = upgrade.priceCents - upgrade.shortfallCents;
+  return Number((saved * PERCENT) / upgrade.priceCents) / Number(PERCENT);
+}
 
 function spokenPrice(upgrade: AvailableWalletUpgrade): string {
   return upgrade.affordable
@@ -31,27 +38,28 @@ export function WalletUpgradeControl({
     return <WalletMaxed level={upgrade.level} payoutCents={upgrade.payoutCents} />;
   const next = formatMoneyExact(upgrade.nextPayoutCents);
   return (
-    <Card style={styles.dock} highlighted={highlighted}>
-      <View style={styles.text}>
-        <AppText variant="label" muted numberOfLines={1}>
-          Wallet Lv {upgrade.level + 1}
-        </AppText>
-        <AppText variant="heading" numberOfLines={1}>
-          +{format.short(upgrade.nextPayoutCents)} / tap
-        </AppText>
+    <Card highlighted={highlighted}>
+      <View style={styles.dock}>
+        <View style={styles.text}>
+          <AppText variant="heading">Wallet Lv {upgrade.level + 1}</AppText>
+          <AppText variant="label" muted>
+            +{format.short(upgrade.nextPayoutCents)} / tap
+          </AppText>
+        </View>
+        <View style={styles.price}>
+          <Button
+            icon="upgrade"
+            label={`Upgrade · ${format.short(upgrade.priceCents)}`}
+            accessibilityLabel={`Upgrade wallet, ${current} to ${next} per tap, ${spokenPrice(upgrade)}`}
+            onPress={() => onBuy(upgrade)}
+            disabled={!upgrade.affordable}
+          />
+        </View>
       </View>
-      <Button
-        icon="upgrade"
-        label={format.short(upgrade.priceCents)}
-        accessibilityLabel={`Upgrade wallet, ${current} to ${next} per tap, ${spokenPrice(upgrade)}`}
-        onPress={() => onBuy(upgrade)}
-        disabled={!upgrade.affordable}
-      />
+      <ProgressBar label="Saved for wallet upgrade" fraction={savedFraction(upgrade)} />
     </Card>
   );
 }
-
-const DOCK_RADIUS = 18;
 
 const styles = StyleSheet.create({
   dock: {
@@ -59,7 +67,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: spacing.md,
-    borderRadius: DOCK_RADIUS,
   },
-  text: { flexShrink: 1, gap: 2 },
+  price: { maxWidth: '58%' },
+  text: { flex: 1, gap: 2 },
 });

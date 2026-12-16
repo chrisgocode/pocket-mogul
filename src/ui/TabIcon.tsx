@@ -15,7 +15,14 @@ export function TabIcon({
 }) {
   const central = name === 'home';
   return (
-    <View style={[styles.icon, central && styles.central, central && focused && styles.active]}>
+    <View
+      style={[
+        styles.icon,
+        central && styles.central,
+        central && focused && styles.active,
+        !central && focused && styles.selected,
+      ]}
+    >
       <Icon
         name={name}
         color={central ? colors.background : color}
@@ -31,10 +38,16 @@ const styles = StyleSheet.create({
     width: size.tabCentre,
     height: size.tabCentre,
     borderRadius: radius.pill,
-    backgroundColor: colors.textMuted,
+    backgroundColor: colors.highlight,
     marginTop: size.tabCentreLift,
     borderWidth: 4,
     borderColor: colors.background,
   },
-  active: { backgroundColor: sectionColors.earn },
+  active: { backgroundColor: sectionColors.earn, borderColor: colors.goldShadow, borderWidth: 2 },
+  selected: {
+    borderRadius: radius.sm,
+    backgroundColor: colors.surfaceMuted,
+    width: size.railButton,
+    height: size.tabMarkerHeight,
+  },
 });

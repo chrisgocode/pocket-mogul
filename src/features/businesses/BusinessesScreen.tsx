@@ -7,6 +7,7 @@ import { useGameSnapshot } from '@/features/game/GameContext';
 import { useGameAction } from '@/features/game/useGameAction';
 import { TutorialHint } from '@/features/tutorial/TutorialHint';
 import { useTutorial } from '@/features/tutorial/useTutorial';
+import { CityBanner } from '@/ui/CityBanner';
 import { Screen } from '@/ui/Screen';
 
 import { BusinessSummary } from './BusinessSummary';
@@ -44,6 +45,7 @@ export function BusinessesScreen() {
   const highlightedId = useFirstBusinessHighlight(view.tiers);
   return (
     <Screen tone="businesses">
+      <CityBanner title="Businesses" />
       <BusinessSummary />
       <TutorialHint steps={BUSINESS_STEPS} />
       <BusinessBrowser

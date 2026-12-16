@@ -1,3 +1,4 @@
+import { StyleSheet, View } from 'react-native';
 import type { BusinessOffer } from '@/application/businessesView';
 import { selectBusinessTile, type BusinessTileView } from '@/application/businessTileView';
 import { getContent } from '@/content';
@@ -7,7 +8,7 @@ import { BusinessArt } from '@/ui/BusinessArt';
 import { Pips } from '@/ui/Pips';
 import { Tile, type TileBadge } from '@/ui/Tile';
 import { AppText } from '@/ui/Typography';
-import { colors } from '@/ui/tokens';
+import { colors, spacing } from '@/ui/tokens';
 
 import { formatPerDay, STAGE_COUNT } from './businessFormat';
 
@@ -36,18 +37,25 @@ export function OwnedBusinessTile({
     : `Profit ${formatPerDay(offer.profitPerDayCents)}`;
   return (
     <Tile
+      layout="row"
       accessibilityLabel={`${business.name}, ${spoken}, Manage →`}
       onPress={() => onManage(offer)}
       badge={BADGES[tile.notice]}
     >
       <BusinessArt id={business.id} />
-      <AppText variant="heading" numberOfLines={1}>
-        {business.name}
-      </AppText>
-      <Pips total={STAGE_COUNT} filled={tile.stage} />
-      <AppText variant="number" style={{ color: closed ? colors.loss : colors.gain }}>
-        {closed ? 'Closed' : `${format.shortGain(offer.profitPerDayCents)}/d`}
-      </AppText>
+      <View style={styles.copy}>
+        <AppText variant="heading">{business.name}</AppText>
+        <Pips total={STAGE_COUNT} filled={tile.stage} />
+      </View>
+      <View style={styles.price}>
+        <AppText variant="number" style={{ color: closed ? colors.loss : colors.gain }}>
+          {closed ? 'Closed' : `${format.shortGain(offer.profitPerDayCents)}/day`}
+        </AppText>
+      </View>
     </Tile>
   );
 }
+const styles = StyleSheet.create({
+  copy: { flex: 1, gap: spacing.xs },
+  price: { maxWidth: '36%' },
+});

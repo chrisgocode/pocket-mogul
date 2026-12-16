@@ -10,7 +10,7 @@ export type TapBoostText = {
   readonly enabled: boolean;
 };
 
-function formatCountdown(seconds: number): string {
+export function formatCountdown(seconds: number): string {
   const minutes = Math.floor(seconds / SECONDS_PER_MINUTE);
   const rest = String(seconds % SECONDS_PER_MINUTE).padStart(SECONDS_DIGITS, '0');
   return `${minutes}:${rest}`;

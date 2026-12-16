@@ -4,7 +4,7 @@ import { KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, View } f
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useSheetAnimation } from './motion';
-import { colors, radius, spacing } from './tokens';
+import { colors, spacing } from './tokens';
 
 export function KeyboardSheet({
   visible,
@@ -45,9 +45,11 @@ export function KeyboardSheet({
 const styles = StyleSheet.create({
   scrim: { flex: 1, justifyContent: 'flex-end', backgroundColor: colors.scrim },
   sheet: {
-    backgroundColor: colors.surface,
-    borderTopLeftRadius: radius.lg,
-    borderTopRightRadius: radius.lg,
+    backgroundColor: colors.background,
+    borderTopWidth: 1,
+    borderColor: colors.border,
+    borderTopLeftRadius: spacing.xl,
+    borderTopRightRadius: spacing.xl,
     maxHeight: '90%',
   },
   content: { padding: spacing.xl, gap: spacing.md },

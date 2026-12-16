@@ -43,6 +43,7 @@ const styles = StyleSheet.create({
   },
   line: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
   card: {
+    paddingVertical: spacing.md,
     paddingHorizontal: spacing.md,
     borderRadius: radius.lg,
     borderWidth: 1,

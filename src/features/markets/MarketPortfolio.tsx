@@ -6,7 +6,7 @@ import { formatMoneyExact } from '@/domain/money';
 import { cashTrend, formatCashChange } from '@/features/game/priceFormat';
 import { useMoneyFormat } from '@/features/game/useMoneyFormat';
 import { StatChips } from '@/ui/StatChips';
-import { AppText } from '@/ui/Typography';
+import { EmptyState } from '@/ui/EmptyState';
 import { MarketPositionRow } from './MarketPositionRow';
 export function MarketPortfolio({ quotes }: { quotes: readonly AssetQuote[] }) {
   const snapshot = useGameSnapshot();
@@ -35,7 +35,12 @@ export function MarketPortfolio({ quotes }: { quotes: readonly AssetQuote[] }) {
       {held.map((quote) => (
         <MarketPositionRow key={quote.asset.id} quote={quote} />
       ))}
-      {held.length === 0 ? <AppText muted>No market positions</AppText> : null}
+      {held.length === 0 ? (
+        <EmptyState
+          title="No market positions"
+          message="Use Explore to find your first stock or coin."
+        />
+      ) : null}
     </>
   );
 }
