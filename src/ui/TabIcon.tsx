@@ -2,7 +2,7 @@ import type { ColorValue } from 'react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { Icon, type IconName } from './Icons';
-import { colors, radius, sectionColors, size } from './tokens';
+import { colors, radius, size, spacing } from './tokens';
 
 export function TabIcon({
   name,
@@ -18,7 +18,7 @@ export function TabIcon({
     <View
       style={[
         styles.icon,
-        central && styles.central,
+        central && styles.wallet,
         central && focused && styles.active,
         !central && focused && styles.selected,
       ]}
@@ -34,16 +34,20 @@ export function TabIcon({
 
 const styles = StyleSheet.create({
   icon: { alignItems: 'center', justifyContent: 'center' },
-  central: {
-    width: size.tabCentre,
-    height: size.tabCentre,
+  wallet: {
+    width: size.tabWallet,
+    height: size.tabWallet,
     borderRadius: radius.pill,
     backgroundColor: colors.highlight,
-    marginTop: size.tabCentreLift,
-    borderWidth: 4,
-    borderColor: colors.background,
+    marginTop: -spacing.sm,
   },
-  active: { backgroundColor: sectionColors.earn, borderColor: colors.goldShadow, borderWidth: 2 },
+  active: {
+    width: size.tabCentre,
+    height: size.tabCentre,
+    marginTop: size.tabCentreLift,
+    borderWidth: 2,
+    borderColor: colors.goldShadow,
+  },
   selected: {
     borderRadius: radius.sm,
     backgroundColor: colors.surfaceMuted,

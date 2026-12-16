@@ -69,6 +69,7 @@ export const size = {
   railButton: 48,
   railWidth: 58,
   tabCentre: 56,
+  tabWallet: 36,
   tabCentreLift: -32,
   tabMarkerHeight: 30,
   badge: 20,

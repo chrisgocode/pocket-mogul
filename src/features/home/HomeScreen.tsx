@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { flexGrow: 1 },
   scene: { flexGrow: 1 },
-  controls: { paddingHorizontal: spacing.lg, paddingBottom: spacing.lg, gap: spacing.sm },
+  controls: { paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl, gap: spacing.sm },
   stage: {
     flexGrow: 1,
     paddingHorizontal: spacing.sm,
