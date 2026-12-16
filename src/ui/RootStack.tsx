@@ -9,6 +9,7 @@ export function RootStack() {
     <Stack
       screenOptions={{
         animation,
+        statusBarStyle: 'light',
         headerStyle: { backgroundColor: colors.background },
         headerShadowVisible: false,
         headerTintColor: colors.text,

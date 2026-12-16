@@ -32,13 +32,13 @@ export function HudRank() {
         fraction={selectRankProgress(state, content)}
         color={sectionColors.earn}
       >
-        <Icon name="profile" color={colors.text} size={size.iconMedium} />
+        <Icon name="richList" color={colors.highlight} size={size.iconMedium} />
       </ProgressRing>
       <View style={styles.text}>
-        <AppText variant="caption" numberOfLines={1} style={styles.title}>
+        <AppText variant="heading" numberOfLines={1} adjustsFontSizeToFit>
           {title}
         </AppText>
-        <AppText variant="micro" muted numberOfLines={1}>
+        <AppText variant="micro" muted numberOfLines={1} adjustsFontSizeToFit>
           {peak} / {target}
         </AppText>
       </View>
@@ -49,5 +49,4 @@ export function HudRank() {
 const styles = StyleSheet.create({
   rank: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexShrink: 1 },
   text: { flexShrink: 1 },
-  title: { fontWeight: '800' },
 });

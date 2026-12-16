@@ -8,6 +8,7 @@ import { useGameSnapshot } from '@/features/game/GameContext';
 import { RoundButton, type RoundButtonBadge } from '@/ui/RoundButton';
 import { spacing } from '@/ui/tokens';
 
+import { formatCountdown } from './tapBoostText';
 import type { EarnSheetName } from './earnSheet';
 
 const BOOST_RUNNING: RoundButtonBadge = { tone: 'gain', icon: 'check' };
@@ -16,7 +17,8 @@ export function EarnRightRail({ onOpen }: { onOpen: (sheet: EarnSheetName) => vo
   const snapshot = useGameSnapshot();
   const content = getContent();
   const alerts = selectHomeAttention(snapshot, content).length;
-  const boosting = selectTapBoost(snapshot, content).status === 'active';
+  const boost = selectTapBoost(snapshot, content);
+  const boosting = boost.status === 'active';
   const briefcase = selectAdOffer(snapshot, { content, offer: { kind: 'briefcase' } });
   return (
     <View style={styles.rail}>
@@ -29,7 +31,7 @@ export function EarnRightRail({ onOpen }: { onOpen: (sheet: EarnSheetName) => vo
       />
       <RoundButton
         icon="boost"
-        label="Boost"
+        label={boosting ? formatCountdown(boost.remainingSeconds) : 'Boost'}
         accessibilityLabel={boosting ? 'Open Boost, boost running' : 'Open Boost'}
         badge={boosting ? BOOST_RUNNING : undefined}
         onPress={() => onOpen('boost')}

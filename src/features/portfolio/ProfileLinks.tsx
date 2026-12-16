@@ -35,7 +35,7 @@ export function ProfileLinks() {
           style={({ pressed }) => [styles.link, pressed && pressedStyle]}
         >
           <Icon name={link.icon} color={colors.accent} />
-          <AppText variant="micro" muted numberOfLines={1}>
+          <AppText variant="label" numberOfLines={1} adjustsFontSizeToFit>
             {link.text}
           </AppText>
         </Pressable>
@@ -45,19 +45,20 @@ export function ProfileLinks() {
 }
 
 const styles = StyleSheet.create({
-  links: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  links: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
   link: {
-    flexBasis: '30%',
+    flexBasis: '29%',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.xs,
-    paddingVertical: spacing.md,
+    paddingVertical: spacing.sm,
     minHeight: minimumTouchTarget,
     backgroundColor: colors.surface,
-    borderRadius: radius.lg,
+    borderRadius: radius.md,
     borderWidth: 1,
-    borderBottomWidth: 3,
     borderColor: colors.border,
   },
 });

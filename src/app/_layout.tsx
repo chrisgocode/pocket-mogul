@@ -1,6 +1,5 @@
 import { Suspense } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { STARTUP_CONTENT_ISSUES } from '@/content';
 import { AdBreakCard } from '@/features/ads/AdBreakCard';
@@ -13,6 +12,7 @@ import { ReturnSummarySheet } from '@/features/returnSummary/ReturnSummarySheet'
 import { DeviceGameProvider } from '@/features/startup/DeviceGameProvider';
 import { OpeningSaveScreen } from '@/features/startup/OpeningSaveScreen';
 import { RecoveryNoticeSheet } from '@/features/startup/RecoveryNoticeSheet';
+import { AppTheme } from '@/ui/AppTheme';
 import { NoticeStack } from '@/ui/NoticeStack';
 import { RootStack } from '@/ui/RootStack';
 import { holdSplashScreen } from '@/ui/splashScreen';
@@ -23,7 +23,7 @@ export { StartupErrorScreen as ErrorBoundary } from '@/features/startup/StartupE
 
 export default function RootLayout() {
   return (
-    <SafeAreaProvider>
+    <AppTheme>
       <StatusBar style="light" />
       {STARTUP_CONTENT_ISSUES.length > 0 ? (
         <ContentErrorScreen issues={STARTUP_CONTENT_ISSUES} />
@@ -44,6 +44,6 @@ export default function RootLayout() {
           </DeviceGameProvider>
         </Suspense>
       )}
-    </SafeAreaProvider>
+    </AppTheme>
   );
 }

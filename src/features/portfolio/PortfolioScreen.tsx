@@ -27,9 +27,6 @@ export function PortfolioScreen() {
       <WorthCard worth={view.worth} />
       <RankLines />
       <ProfileLinks />
-      <ProfileIncome />
-      <RichListLink />
-      <CollectionShelf />
       <SegmentedControl
         options={VIEWS.map((label) => ({ value: label, label }))}
         selected={segment.selected}
@@ -37,6 +34,9 @@ export function PortfolioScreen() {
       />
       {segment.selected === 'Summary' ? (
         <>
+          <ProfileIncome />
+          <RichListLink />
+          <CollectionShelf />
           <Section title="Allocation">
             <AllocationCard worth={view.worth} />
           </Section>

@@ -32,14 +32,23 @@ describe('Home wallet upgrade', () => {
         name: 'Upgrade wallet, $1.00 to $1.50 per tap, Need $60.00 more',
       }),
     ).toBeDisabled();
+    expect(
+      screen.getByRole('progressbar', { name: 'Saved for wallet upgrade' }),
+    ).toHaveAccessibilityValue({ now: 40 });
     expect(screen.getByText('Wallet Lv 1')).toBeOnTheScreen();
     expect(screen.getByText('+$1.50 / tap')).toBeOnTheScreen();
   });
 
   it('upgrades on one tap and updates all four together (AC03, BUS03)', async () => {
     await openHome(130);
+    expect(
+      screen.getByRole('progressbar', { name: 'Saved for wallet upgrade' }),
+    ).toHaveAccessibilityValue({ now: 100 });
     await fireEvent.press(upgradeControl());
     expect(await screen.findByLabelText('Cash $30.00')).toBeOnTheScreen();
+    expect(
+      screen.getByRole('progressbar', { name: 'Saved for wallet upgrade' }),
+    ).toHaveAccessibilityValue({ now: 20 });
     expect(
       screen.getByRole('button', {
         name: 'Upgrade wallet, $1.50 to $2.00 per tap, Need $115.00 more',

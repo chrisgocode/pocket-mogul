@@ -30,14 +30,16 @@ export function RankLines() {
         <AppText
           variant="caption"
           muted
-          numberOfLines={1}
+          numberOfLines={2}
           style={styles.next}
           accessibilityLabel={`Next rank, ${next}`}
         >
-          {rank.next === undefined ? next : `Next: ${rank.next.title}`}
+          {rank.next === undefined
+            ? next
+            : `Next: ${rank.next.title} at ${formatMoneyCompact(rank.next.thresholdCents)}`}
         </AppText>
       </View>
-      <ProgressBar fraction={selectRankProgress(state, getContent())} />
+      <ProgressBar label="Rank progress" fraction={selectRankProgress(state, getContent())} />
     </Card>
   );
 }
@@ -50,5 +52,5 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   title: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  next: { flexShrink: 1 },
+  next: { flexShrink: 1, textAlign: 'right' },
 });

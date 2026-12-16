@@ -50,7 +50,7 @@ export function Badge({
 const styles = StyleSheet.create({
   badge: {
     minWidth: size.badge,
-    height: size.badge,
+    minHeight: size.badge,
     paddingHorizontal: 4,
     borderRadius: radius.pill,
     alignItems: 'center',

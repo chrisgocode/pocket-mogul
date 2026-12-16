@@ -55,6 +55,8 @@ describe('Home Tap Boost button', () => {
       session.clock.advance(15_000);
     });
     expect(screen.getByText('5x boost · 0:45 left')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.getByText('0:45')).toBeOnTheScreen();
   });
 
   it('is disabled while an ad is showing', async () => {

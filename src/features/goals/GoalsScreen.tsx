@@ -2,6 +2,8 @@ import { selectGoals } from '@/application/goalsView';
 import { getContent } from '@/content';
 import { useGameSnapshot } from '@/features/game/GameContext';
 import { Button } from '@/ui/Button';
+import { CityBanner } from '@/ui/CityBanner';
+import { ProgressBar } from '@/ui/ProgressBar';
 import { Card } from '@/ui/Card';
 import { SegmentedControl } from '@/ui/SegmentedControl';
 import { useSegment } from '@/ui/state/useSegment';
@@ -26,13 +28,14 @@ export function GoalsScreen() {
       (filter.selected === 'Earned' ? goal.status !== 'open' : goal.status === 'open'),
   );
   return (
-    <Screen>
-      <Card>
-        <AppText variant="display">{`${view.reachedCount} of ${view.goals.length} badges`}</AppText>
-        {view.claimableIds.length === 0 ? null : (
-          <Button label={claimAllLabel(view)} onPress={() => claim(view.claimableIds)} />
-        )}
-      </Card>
+    <Screen tone="earn">
+      <CityBanner title="Badges">
+        <AppText variant="title">{`${view.reachedCount} of ${view.goals.length} badges`}</AppText>
+      </CityBanner>
+      <ProgressBar label="Badges earned" fraction={view.reachedCount / view.goals.length} />
+      {view.claimableIds.length === 0 ? null : (
+        <Button label={claimAllLabel(view)} onPress={() => claim(view.claimableIds)} />
+      )}
       <SegmentedControl
         options={FILTERS.map((label) => ({ value: label, label }))}
         selected={filter.selected}

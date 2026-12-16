@@ -51,7 +51,9 @@ export function LogoMark({ logo, size = 40 }: { logo: Logo; size?: number }) {
         height={24}
         rx={(radius.md / size) * 24}
         fill={logo.color}
-        fillOpacity={0.14}
+        fillOpacity={0.24}
+        stroke={logo.color}
+        strokeOpacity={0.48}
       />
       {GLYPH_ART[logo.glyph](logo.color)}
     </Svg>

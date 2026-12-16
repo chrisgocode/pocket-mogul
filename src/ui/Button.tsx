@@ -5,7 +5,7 @@ import { ButtonSurface } from './ButtonSurface';
 import { Icon, type IconName } from './Icons';
 import { useButtonPressedStyle } from './pressFeedback';
 import { AppText } from './Typography';
-import { colors, minimumTouchTarget, size as sizes, spacing } from './tokens';
+import { colors, minimumTouchTarget, radius, size as sizes, spacing } from './tokens';
 
 type ButtonVariant = 'primary' | 'secondary';
 
@@ -14,6 +14,9 @@ const INK: Record<ButtonVariant, string> = {
   secondary: colors.text,
 };
 
+function buttonInk(variant: ButtonVariant, disabled: boolean) {
+  return disabled ? colors.textMuted : INK[variant];
+}
 type ButtonProps = {
   label: string;
   accessibilityLabel?: string;
@@ -36,7 +39,7 @@ export function Button({
   const accent = useAccent();
   const pressedStyle = useButtonPressedStyle();
   const primary = variant === 'primary';
-  const ink = INK[variant];
+  const ink = buttonInk(variant, disabled);
   return (
     <Pressable
       accessibilityRole="button"
@@ -54,20 +57,17 @@ export function Button({
     >
       {primary && !disabled ? <ButtonSurface /> : null}
       {icon === undefined ? null : <Icon name={icon} color={ink} size={sizes.iconSmall} />}
-      <AppText variant="heading" numberOfLines={1} style={{ color: ink }}>
+      <AppText variant="heading" style={[styles.label, { color: ink }]}>
         {label}
       </AppText>
     </Pressable>
   );
 }
 
-const BUTTON_RADIUS = 13;
-const COMPACT_HEIGHT = 36;
-
 const styles = StyleSheet.create({
   button: {
     minHeight: minimumTouchTarget,
-    borderRadius: BUTTON_RADIUS,
+    borderRadius: radius.md,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
     flexDirection: 'row',
@@ -78,10 +78,16 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.buttonLowerEdge,
   },
   compact: {
-    minHeight: COMPACT_HEIGHT,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
   },
-  secondary: { backgroundColor: colors.surfaceMuted },
-  disabled: { opacity: 0.4 },
+  secondary: {
+    backgroundColor: colors.surfaceMuted,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+  },
+  label: { flexShrink: 1, textAlign: 'center' },
+  disabled: { backgroundColor: colors.surfaceMuted, borderBottomColor: colors.transparent },
 });

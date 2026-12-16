@@ -1,8 +1,10 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { TUTORIAL_STEPS } from '@/domain/tutorial';
+import { CashBalance } from '@/features/navigation/CashBalance';
 import { TutorialHint } from '@/features/tutorial/TutorialHint';
 import { AccentProvider } from '@/ui/Accent';
+import { Skyline } from '@/ui/Skyline';
 import { useSegment } from '@/ui/state/useSegment';
 import { colors, spacing } from '@/ui/tokens';
 
@@ -10,7 +12,6 @@ import { EarnLeftRail } from './EarnLeftRail';
 import { EarnRightRail } from './EarnRightRail';
 import { EarnSheets } from './EarnSheets';
 import type { EarnSheetName } from './earnSheet';
-import { PinnedGoalCard } from './PinnedGoalCard';
 import { TapEarnings } from './TapEarnings';
 import { WalletUpgrade } from './WalletUpgrade';
 
@@ -24,14 +25,19 @@ export function HomeScreen() {
         bounces={false}
         contentInsetAdjustmentBehavior="automatic"
       >
-        <PinnedGoalCard />
-        <TutorialHint steps={TUTORIAL_STEPS} />
-        <View style={styles.stage}>
-          <EarnLeftRail onOpen={sheet.select} />
-          <TapEarnings />
-          <EarnRightRail onOpen={sheet.select} />
+        <View style={styles.scene}>
+          <Skyline />
+          <CashBalance featured />
+          <View style={styles.stage}>
+            <EarnLeftRail onOpen={sheet.select} />
+            <TapEarnings />
+            <EarnRightRail onOpen={sheet.select} />
+          </View>
         </View>
-        <WalletUpgrade />
+        <View style={styles.controls}>
+          <TutorialHint steps={TUTORIAL_STEPS} />
+          <WalletUpgrade />
+        </View>
       </ScrollView>
       <EarnSheets open={sheet.selected} onClose={() => sheet.select('none')} />
     </AccentProvider>
@@ -40,6 +46,15 @@ export function HomeScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  content: { flexGrow: 1, padding: spacing.md, gap: spacing.md },
-  stage: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  content: { flexGrow: 1 },
+  scene: { flexGrow: 1 },
+  controls: { paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl, gap: spacing.sm },
+  stage: {
+    flexGrow: 1,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.lg,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+  },
 });

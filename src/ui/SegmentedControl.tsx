@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useAccent } from './Accent';
 import { AppText } from './Typography';
-import { colors, minimumTouchTarget, spacing } from './tokens';
+import { colors, minimumTouchTarget, radius, spacing } from './tokens';
 
 export type SegmentOption<Segment extends string> = { value: Segment; label: string };
 
@@ -30,8 +30,9 @@ export function SegmentedControl<Segment extends string>({
           >
             <View style={[styles.chip, isSelected && { backgroundColor: accent }]}>
               <AppText
-                variant="caption"
-                numberOfLines={1}
+                variant="label"
+                numberOfLines={2}
+                adjustsFontSizeToFit
                 style={isSelected ? styles.selectedLabel : styles.label}
               >
                 {option.label}
@@ -44,20 +45,22 @@ export function SegmentedControl<Segment extends string>({
   );
 }
 
-const CHIP_RADIUS = 11;
-const CHIP_HEIGHT = 32;
-
 const styles = StyleSheet.create({
-  segments: { flexDirection: 'row', gap: spacing.xs },
+  segments: {
+    flexDirection: 'row',
+    padding: spacing.xs,
+    backgroundColor: colors.surface,
+    borderRadius: radius.md,
+  },
   segment: { flex: 1, minHeight: minimumTouchTarget, justifyContent: 'center' },
   chip: {
-    height: CHIP_HEIGHT,
-    borderRadius: CHIP_RADIUS,
+    flex: 1,
+    minHeight: minimumTouchTarget,
+    borderRadius: radius.sm,
     paddingHorizontal: spacing.xs,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.surface,
   },
-  label: { color: colors.textMuted, fontWeight: '700' },
-  selectedLabel: { color: colors.textOnAccent, fontWeight: '800' },
+  label: { color: colors.textMuted, textAlign: 'center' },
+  selectedLabel: { color: colors.textOnAccent, textAlign: 'center' },
 });

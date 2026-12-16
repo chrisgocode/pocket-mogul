@@ -33,7 +33,9 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     padding: spacing.md,
     borderRadius: radius.lg,
-    backgroundColor: colors.text,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.gold,
   },
-  text: { flex: 1, color: colors.textOnAccent },
+  text: { flex: 1, color: colors.highlight },
 });

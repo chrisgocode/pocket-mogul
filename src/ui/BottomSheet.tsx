@@ -35,15 +35,15 @@ export function BottomSheet({
   );
 }
 
-const SHEET_RADIUS = 24;
+const SHEET_RADIUS = 28;
 
 const styles = StyleSheet.create({
   scrim: { flex: 1, justifyContent: 'flex-end', backgroundColor: colors.scrim },
   sheet: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.background,
     borderTopLeftRadius: SHEET_RADIUS,
     borderTopRightRadius: SHEET_RADIUS,
-    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopWidth: 1,
     borderColor: colors.border,
     maxHeight: '90%',
   },
@@ -52,8 +52,8 @@ const styles = StyleSheet.create({
     width: size.sheetHandleWidth,
     height: size.sheetHandleHeight,
     borderRadius: radius.pill,
-    backgroundColor: colors.border,
+    backgroundColor: colors.locked,
     marginTop: spacing.sm,
   },
-  content: { padding: spacing.lg, paddingTop: spacing.md, gap: spacing.md },
+  content: { padding: spacing.lg, paddingTop: spacing.lg, gap: spacing.lg },
 });

@@ -2,7 +2,7 @@ import type { ColorValue } from 'react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { Icon, type IconName } from './Icons';
-import { colors, radius, sectionColors, size } from './tokens';
+import { colors, radius, size, spacing } from './tokens';
 
 export function TabIcon({
   name,
@@ -15,7 +15,14 @@ export function TabIcon({
 }) {
   const central = name === 'home';
   return (
-    <View style={[styles.icon, central && styles.central, central && focused && styles.active]}>
+    <View
+      style={[
+        styles.icon,
+        central && styles.wallet,
+        central && focused && styles.active,
+        !central && focused && styles.selected,
+      ]}
+    >
       <Icon
         name={name}
         color={central ? colors.background : color}
@@ -27,14 +34,24 @@ export function TabIcon({
 
 const styles = StyleSheet.create({
   icon: { alignItems: 'center', justifyContent: 'center' },
-  central: {
+  wallet: {
+    width: size.tabWallet,
+    height: size.tabWallet,
+    borderRadius: radius.pill,
+    backgroundColor: colors.highlight,
+    marginTop: -spacing.sm,
+  },
+  active: {
     width: size.tabCentre,
     height: size.tabCentre,
-    borderRadius: radius.pill,
-    backgroundColor: colors.textMuted,
     marginTop: size.tabCentreLift,
-    borderWidth: 4,
-    borderColor: colors.background,
+    borderWidth: 2,
+    borderColor: colors.goldShadow,
   },
-  active: { backgroundColor: sectionColors.earn },
+  selected: {
+    borderRadius: radius.sm,
+    backgroundColor: colors.surfaceMuted,
+    width: size.railButton,
+    height: size.tabMarkerHeight,
+  },
 });

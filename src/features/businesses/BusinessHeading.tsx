@@ -17,7 +17,7 @@ export function BusinessHeading({ detail }: { detail: OwnedBusinessDetail }) {
           variant="label"
           style={styles.badge}
         >{`TIER ${detail.business.tier} · ${stageName(detail.stage).toUpperCase()}`}</AppText>
-        <AppText variant="title" accessibilityRole="header" numberOfLines={1}>
+        <AppText variant="title" accessibilityRole="header" numberOfLines={2}>
           {detail.business.name}
         </AppText>
         <Pips total={STAGE_COUNT} filled={detail.stage} />

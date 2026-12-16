@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet } from 'react-native';
 
+import { useAccent } from './Accent';
 import { AppText } from './Typography';
 import { colors, minimumTouchTarget, radius, spacing } from './tokens';
 
@@ -14,17 +15,19 @@ export function ChoiceOption({
   selected: boolean;
   onPress: () => void;
 }) {
+  const accent = useAccent();
   return (
     <Pressable
       accessibilityRole="radio"
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ selected }}
       onPress={onPress}
-      style={[styles.choice, selected && styles.choiceSelected]}
+      style={[styles.choice, selected && { backgroundColor: accent }]}
     >
       <AppText
-        variant="caption"
-        numberOfLines={1}
+        variant="label"
+        numberOfLines={2}
+        adjustsFontSizeToFit
         style={[styles.label, selected && styles.labelSelected]}
       >
         {label}
@@ -42,7 +45,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: radius.sm,
   },
-  choiceSelected: { backgroundColor: colors.surface },
-  label: { fontWeight: '700', color: colors.text },
-  labelSelected: { color: colors.accent },
+
+  label: { textAlign: 'center', color: colors.textMuted },
+  labelSelected: { color: colors.textOnAccent },
 });
