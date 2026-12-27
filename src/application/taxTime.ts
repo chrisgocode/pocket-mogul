@@ -13,6 +13,7 @@ import { closeTaxDay, closeTaxReturn } from '@/domain/tax/ledger';
 import { marketEconomy, passiveEconomy, progressRules } from './economy';
 import { listingValuesAt } from './listingMarket';
 import { activateTaxes } from './taxActivation';
+import { recordCompanyAccounting } from '@/domain/tax/acquisitionAccounting';
 import {
   recordBusinessAccounting,
   recordDividendAccounting,
@@ -100,7 +101,8 @@ function taxSegment(current: GameState, step: { endMs: number; advance: Advance 
     elapsedMs,
     economy: passiveEconomy(content),
   });
-  const dividends = recordDividendAccounting(rent, before);
+  const companies = recordCompanyAccounting(rent, advanced.companyEarnings);
+  const dividends = recordDividendAccounting(companies, before);
   const rules = content.economy.taxes;
   const recovered =
     rules === undefined
@@ -138,6 +140,7 @@ export function advanceTaxTime(state: GameState, advance: Advance): Timed {
         dividends: moneyCents(settled.earnings.dividends + next.earnings.dividends),
       },
       accounting: [...settled.accounting, ...next.accounting],
+      companyEarnings: [],
       closures: [...settled.closures, ...next.closures],
       incidents: [...settled.incidents, ...next.incidents],
       history: trimmedHistory(
@@ -161,6 +164,7 @@ function initialTaxAdvance(state: GameState, advance: Advance): Timed {
     earnedCents: moneyCents(0),
     earnings: { businesses: moneyCents(0), rent: moneyCents(0), dividends: moneyCents(0) },
     accounting: [],
+    companyEarnings: [],
     closures: [],
     incidents: [],
     history: trimmedHistory(

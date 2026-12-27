@@ -15,6 +15,7 @@ import { savedCarWash } from './carWashSaveSchema';
 import { savedDelivery } from './deliverySaveSchema';
 import { savedCoffeeKiosk } from './coffeeKioskSaveSchema';
 import { savedAftermath, savedDilemmaAnswer } from './dilemmaSaveSchema';
+import { savedAcquisitions } from './acquisitionSaveSchema';
 import { savedFactory } from './factorySaveSchema';
 import { savedFoodCart } from './foodCartSaveSchema';
 import { savedGym } from './gymSaveSchema';
@@ -223,6 +224,7 @@ export const saveDocumentSchema = z.looseObject({
   rankingEntries: count.default(0),
   decisionEntries: count.default(0),
   richList: savedRichList.default({ status: 'none' }),
+  acquisitions: savedAcquisitions.default([]),
   adRewards: savedAdRewards.default(NO_SAVED_AD_REWARDS),
   entitlements: z.partialRecord(z.enum(HELD_ENTITLEMENTS), z.array(z.string().min(1))).default({}),
   rushDay: z.record(z.string().min(1), savedRushDay).default({}),

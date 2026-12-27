@@ -1,5 +1,6 @@
 import type { TaxState } from './tax/types';
 import type { ShareholderPayout } from './business/listingState';
+import type { Acquisition } from './acquisitions';
 import { freshAdSchedule, type AdScheduleState } from './adSchedule';
 import { EMPTY_ACTIVITY, type ActivityLog } from './activity';
 import { NO_AD_REWARDS, type AdRewards } from './adRewards';
@@ -101,6 +102,7 @@ export type GameState = {
   readonly claimedGoals: readonly string[];
   readonly briefing: Briefing;
   readonly richList: RichList;
+  readonly acquisitions: readonly Acquisition[];
   readonly dilemmaAnswer: DilemmaAnswer;
   readonly adRewards: AdRewards;
   readonly entitlements: Entitlements;
@@ -117,6 +119,7 @@ const INITIAL_ADDITIONS = {
   shareholderPayouts: [],
   briefing: NO_BRIEFING,
   richList: NO_RICH_LIST,
+  acquisitions: [],
   dilemmaAnswer: NO_DILEMMA_ANSWER,
 };
 

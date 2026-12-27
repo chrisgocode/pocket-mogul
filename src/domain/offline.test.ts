@@ -15,6 +15,7 @@ const economy: PassiveEconomy = {
   businesses: { catalog: [calmVending, leaky], rules: businessRules },
   properties: { catalog: [], rules: propertyRules },
   dividendRates: {},
+  acquisitions: { priceBps: 2000, paybackMinutes: 600 },
 };
 
 function leftWith(...businessIds: string[]): GameState {

@@ -127,6 +127,12 @@ const DESCRIBERS: Describers = {
     assetId: command.propertyId,
     cashChangeCents,
   }),
+  BuyMogulCompany: (command, { cashChangeCents }) => ({
+    kind: 'purchase',
+    asset: 'company',
+    assetId: command.mogulId,
+    cashChangeCents,
+  }),
   BuyCollectible: (command, { cashChangeCents }) => ({
     kind: 'purchase',
     asset: 'collectible',

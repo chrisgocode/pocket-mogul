@@ -7,6 +7,7 @@ export type Mogul = {
   readonly id: string;
   readonly name: string;
   readonly sector: string;
+  readonly company: string;
   readonly startCents: MoneyCents;
   readonly growthBps: number;
   readonly setbackPercent: number;

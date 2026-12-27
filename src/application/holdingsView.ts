@@ -29,7 +29,10 @@ export type MarketHolding = {
   readonly realizedCents: MoneyCents;
 };
 
+export type CompanyHolding = Pick<OwnedHolding, 'id' | 'name' | 'valueCents'>;
+
 export type Holdings = {
+  readonly companies: readonly CompanyHolding[];
   readonly businesses: readonly OwnedHolding[];
   readonly properties: readonly PropertyHolding[];
   readonly positions: readonly MarketHolding[];
@@ -94,9 +97,18 @@ function marketHoldings(state: GameState, content: Content): MarketHolding[] {
   });
 }
 
+function companyHoldings(state: GameState, content: Content): CompanyHolding[] {
+  return state.acquisitions.map(({ mogulId, priceCents }) => ({
+    id: mogulId,
+    name: content.moguls.find((mogul) => mogul.id === mogulId)?.company ?? mogulId,
+    valueCents: priceCents,
+  }));
+}
+
 export function selectHoldings(state: GameState, content: Content): Holdings {
   return {
     businesses: businessHoldings(state, content),
+    companies: companyHoldings(state, content),
     properties: propertyHoldings(state, content),
     positions: marketHoldings(state, content),
   };

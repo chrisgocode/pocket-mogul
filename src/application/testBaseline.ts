@@ -49,6 +49,7 @@ export const BASELINE_STATE = {
   claimedGoals: [],
   briefing: { status: 'none' },
   richList: { status: 'none' },
+  acquisitions: [],
   dilemmaAnswer: { status: 'none' },
   entitlements: {},
   adRewards: {

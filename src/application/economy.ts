@@ -6,6 +6,7 @@ import type { CollectionEconomy } from '@/domain/collection/rules';
 import type { DividendRates } from '@/domain/dividends';
 import type { MarketEconomy, MarketInstrument } from '@/domain/market';
 import type { PassiveEconomy } from '@/domain/passiveIncome';
+import type { AcquisitionEconomy } from '@/domain/acquisitions';
 import type { AdRewardEconomy } from '@/domain/adRewards';
 import type { BriefingRules } from '@/domain/briefing';
 import type { GoalRules } from '@/domain/goals';
@@ -49,6 +50,7 @@ export function passiveEconomy(content: Content): PassiveEconomy {
     businesses: businessEconomy(content),
     properties: propertyEconomy(content),
     dividendRates: dividendRates(content),
+    acquisitions: content.acquisitions,
   };
 }
 
@@ -75,6 +77,10 @@ export function adRewardEconomy(content: Content): AdRewardEconomy {
 
 export function richListRules(content: Content): RichListRules {
   return { moguls: content.moguls, dayMs: content.economy.businessRules.dayMs };
+}
+
+export function acquisitionEconomy(content: Content): AcquisitionEconomy {
+  return { richList: richListRules(content), rules: content.acquisitions };
 }
 
 export function goalRules(content: Content): GoalRules {

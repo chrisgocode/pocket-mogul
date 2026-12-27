@@ -1,3 +1,4 @@
+import type { BuyMogulCompany } from './acquisitionOrders';
 import type { BusinessTrack, IncidentCategory, PriceLevel, StaffRole } from './business/definition';
 import type { AirlineCommand } from './business/airlineOrders';
 import type { SpaceCommand } from './business/spaceOrders';
@@ -294,6 +295,7 @@ export type GameCommand =
   | ClaimBriefing
   | ClaimAdReward
   | DismissRichListNews
+  | BuyMogulCompany
   | AdvanceTime
   | SettleOffline
   | AcknowledgeReturnSummary

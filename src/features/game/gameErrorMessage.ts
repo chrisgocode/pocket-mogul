@@ -10,6 +10,7 @@ const MESSAGES: Record<GameErrorCode, string> = {
   AT_CAP: 'This business has reached its cap for now.',
   ALREADY_OWNED: 'You already own this.',
   NOT_OWNED: "You don't own this any more.",
+  MOGUL_AHEAD: 'Pass this mogul on the Rich List first.',
   LOCKED_TIER: 'This tier is still locked. Grow your peak net worth to open it.',
   UNKNOWN_ASSET: "That isn't available to buy.",
   MAX_LEVEL: 'This is already at its max level.',

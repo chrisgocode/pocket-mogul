@@ -1,4 +1,10 @@
 import type { MarketHistory } from './marketHistory';
+import {
+  acquisitionIncomePerMinuteCents,
+  settleAcquisitions,
+  type AcquisitionRules,
+  type CompanyEarning,
+} from './acquisitions';
 import { accumulatedPayouts } from './business/listingPayout';
 import { cashPerMinuteCents } from './business/core';
 import { findBusiness, type BusinessEconomy } from './business/definition';
@@ -20,6 +26,7 @@ export type PassiveEconomy = {
   readonly businesses: BusinessEconomy;
   readonly properties: PropertyEconomy;
   readonly dividendRates: DividendRates;
+  readonly acquisitions: AcquisitionRules;
 };
 
 type Stream = { readonly id: string; readonly ratePerMinuteCents: MoneyCents };
@@ -54,7 +61,10 @@ export function businessIncomePerMinuteCents(
   state: GameState,
   economy: PassiveEconomy,
 ): MoneyCents {
-  return totalRate(businessStreams(state, economy.businesses));
+  return moneyCents(
+    totalRate(businessStreams(state, economy.businesses)) +
+      acquisitionIncomePerMinuteCents(state.acquisitions, economy.acquisitions),
+  );
 }
 
 export function rentIncomePerMinuteCents(state: GameState, economy: PassiveEconomy): MoneyCents {
@@ -89,6 +99,8 @@ function accrue(streams: readonly Stream[], period: { elapsedMs: number; remaind
 }
 
 type Accrued = {
+  readonly acquisitions: GameState['acquisitions'];
+  readonly companyEarnings: readonly CompanyEarning[];
   readonly accounting: readonly BusinessAccounting[];
   readonly shareholderPayouts: GameState['shareholderPayouts'];
   readonly earnings: IncomeBySource;
@@ -99,36 +111,48 @@ type Accrued = {
   readonly dividendAccruals: GameState['dividendAccruals'];
 };
 
-function accruedIncome(
-  state: GameState,
-  advance: { elapsedMs: number; economy: PassiveEconomy },
-): Accrued {
-  const { income } = state;
+type Advance = { elapsedMs: number; economy: PassiveEconomy };
+
+function settledSources(state: GameState, { elapsedMs, economy }: Advance) {
   const fromMs = state.clock.simulationMs;
-  const business = settleBusinesses(state.businesses, {
-    fromMs,
-    elapsedMs: advance.elapsedMs,
-    economy: advance.economy.businesses,
-    seed: state.market.seed,
-  });
-  const rent = accrue(rentStreams(state, advance.economy.properties), {
-    elapsedMs: advance.elapsedMs,
-    remainders: income.rentRemainders,
-  });
-  const dividends = advanceDividends(
-    { accruals: state.dividendAccruals, positions: state.positions },
-    { fromMs, toMs: fromMs + advance.elapsedMs, rates: advance.economy.dividendRates },
-  );
   return {
+    business: settleBusinesses(state.businesses, {
+      fromMs,
+      elapsedMs,
+      economy: economy.businesses,
+      seed: state.market.seed,
+    }),
+    rent: accrue(rentStreams(state, economy.properties), {
+      elapsedMs,
+      remainders: state.income.rentRemainders,
+    }),
+    companies: settleAcquisitions(state.acquisitions, {
+      elapsedMs,
+      rules: economy.acquisitions,
+    }),
+    dividends: advanceDividends(
+      { accruals: state.dividendAccruals, positions: state.positions },
+      { fromMs, toMs: fromMs + elapsedMs, rates: economy.dividendRates },
+    ),
+  };
+}
+
+function accruedIncome(state: GameState, advance: Advance): Accrued {
+  const { income } = state;
+  const { business, rent, companies, dividends } = settledSources(state, advance);
+  const businessesCents = moneyCents(business.toCashCents + companies.earnedCents);
+  return {
+    acquisitions: companies.acquisitions,
+    companyEarnings: companies.earnings,
     accounting: business.accounting,
     shareholderPayouts: accumulatedPayouts(state.shareholderPayouts, business.outsidePayouts),
     earnings: {
-      businesses: business.toCashCents,
+      businesses: businessesCents,
       rent: moneyCents(rent.earnedCents),
       dividends: dividends.paidCents,
     },
     income: {
-      businessEarningsCents: moneyCents(income.businessEarningsCents + business.toCashCents),
+      businessEarningsCents: moneyCents(income.businessEarningsCents + businessesCents),
       rentRemainders: rent.remainders,
       rentEarningsCents: moneyCents(income.rentEarningsCents + rent.earnedCents),
       dividendEarningsCents: moneyCents(income.dividendEarningsCents + dividends.paidCents),
@@ -143,6 +167,7 @@ function accruedIncome(
 export type AdvancedTime = {
   readonly history?: MarketHistory;
   readonly accounting: readonly BusinessAccounting[];
+  readonly companyEarnings: readonly CompanyEarning[];
   readonly state: GameState;
   readonly earnedCents: MoneyCents;
   readonly earnings: IncomeBySource;
@@ -155,6 +180,8 @@ export function advanceTime(
   advance: { elapsedMs: number; wallMs: number; economy: PassiveEconomy },
 ): AdvancedTime {
   const {
+    acquisitions,
+    companyEarnings,
     accounting,
     earnings,
     income,
@@ -167,6 +194,7 @@ export function advanceTime(
   const earnedCents = totalIncome(earnings);
   return {
     accounting,
+    companyEarnings,
     earnedCents,
     earnings,
     closures,
@@ -179,6 +207,7 @@ export function advanceTime(
         lastWallCheckpointMs: advance.wallMs,
       },
       income,
+      acquisitions,
       businesses,
       dividendAccruals,
       shareholderPayouts,
