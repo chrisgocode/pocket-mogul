@@ -46,7 +46,7 @@ export function ConfirmationDetails({
 
 const styles = StyleSheet.create({
   line: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.md },
-  label: { flexShrink: 1 },
+  label: { flexShrink: 0, maxWidth: '50%' },
   value: { flexShrink: 1, textAlign: 'right' },
   error: { color: colors.loss },
 });

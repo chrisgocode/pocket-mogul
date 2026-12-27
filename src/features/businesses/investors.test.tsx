@@ -32,6 +32,9 @@ describe('the investor on a business page (BUS24)', () => {
     const session = await open(2);
     await fireEvent.press(screen.getByRole('button', { name: /^Review offer · you keep/ }));
     expect(screen.getByText(/% of payouts and withdrawals$/)).toBeOnTheScreen();
+    expect(
+      screen.getByText('$100,000.00, shared too unless you withdraw it first'),
+    ).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Confirm deal' }));
     const buyBack = await screen.findByRole('button', { name: /^Buy back · / });
     expect(investorOf(session)).toBe('partner');

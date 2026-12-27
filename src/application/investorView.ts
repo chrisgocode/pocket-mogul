@@ -16,6 +16,7 @@ export type InvestorOfferView = {
   readonly status: 'offered';
   readonly investor: Investor;
   readonly amountCents: MoneyCents;
+  readonly treasuryCents: MoneyCents;
   readonly keepPercent: number;
   readonly cashPerMinuteCents: MoneyCents;
   readonly nextCashPerMinuteCents: MoneyCents;
@@ -87,6 +88,7 @@ function offerView({ owned, pricing, content, seed }: Context): InvestorView {
     status: 'offered',
     investor,
     amountCents,
+    treasuryCents: owned.treasuryCents,
     keepPercent: WHOLE_PERCENT - investor.sharePercent,
     cashPerMinuteCents: cashPerMinuteCents(owned, pricing),
     nextCashPerMinuteCents: cashPerMinuteCents(joined, pricing),

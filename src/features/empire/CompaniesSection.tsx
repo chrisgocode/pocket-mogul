@@ -6,7 +6,7 @@ import { Section } from '@/ui/Section';
 
 import { CompanyRow } from './CompanyRow';
 
-const NOTE = `A business can go public from ${stageName(LISTING_STAGE)}. Selling shares raises treasury cash and gives outside shareholders part of its payouts.`;
+const NOTE = `From ${stageName(LISTING_STAGE)}, a business can sell shares for treasury cash and share its payouts.`;
 
 const isReady = (company: EmpireCompany) => company.status === 'ready';
 
