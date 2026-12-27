@@ -152,6 +152,7 @@ export function ownedBusiness(
     insurance: { equipment: 'none', liability: 'none', supply: 'none' },
     incident: { status: 'none' },
     rushDay: { status: 'none' },
+    aftermath: { status: 'none' },
     vending: { status: 'inactive' },
     carWash: { status: 'inactive' },
     delivery: { status: 'inactive' },

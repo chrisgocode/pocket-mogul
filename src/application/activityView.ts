@@ -1,5 +1,5 @@
 import type { Content } from '@/content';
-import type { ActivityEntry, ActivityEvent, ActivityKind } from '@/domain/activity';
+import type { ActivityEntry, ActivityEvent, ActivityKind, Decision } from '@/domain/activity';
 import { formatMoneyExact, formatQuantity, moneyCents, type MoneyCents } from '@/domain/money';
 
 import { durationText, gameClockText } from './clockText';
@@ -85,8 +85,13 @@ function improvementTitle(event: EventOf<'improvement'>, content: Content): stri
 
 function fromTreasury(cents: MoneyCents): string {
   if (cents === 0n) return 'Nothing paid';
+  if (cents > 0n) return `Added ${formatMoneyExact(cents)} to its treasury`;
   return `Paid ${formatMoneyExact(moneyCents(0n - cents))} from its treasury`;
 }
+
+const DECISION_TITLES: Readonly<Record<Decision, (name: string) => string>> = {
+  dilemma: (name) => `You made a call at ${name}`,
+};
 
 const DESCRIBERS: Describers = {
   earnings: (event) => {
@@ -136,6 +141,11 @@ const DESCRIBERS: Describers = {
       businessId: event.assetId,
       treasuryLossCents: moneyCents(0n - event.treasuryChangeCents),
     }),
+    cashChangeCents: undefined,
+  }),
+  decision: (event, content) => ({
+    title: DECISION_TITLES[event.decision](assetName(content, event.assetId)),
+    detail: fromTreasury(event.treasuryChangeCents),
     cashChangeCents: undefined,
   }),
   rental: (event, content) => ({

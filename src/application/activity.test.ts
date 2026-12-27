@@ -178,6 +178,7 @@ describe('bounded activity history', () => {
       improvement: 0,
       treasury: 0,
       closure: 0,
+      decision: 0,
       incident: 0,
       ranking: 0,
       rental: 2000,

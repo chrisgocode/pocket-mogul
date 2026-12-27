@@ -8,6 +8,7 @@ import { NO_REWARDS, type RewardState } from './boost';
 import { NO_BRIEFING, type Briefing } from './briefing';
 import type { OwnedBusiness } from './business/owned';
 import type { OwnedCollectible } from './collection/rules';
+import { NO_DILEMMA_ANSWER, type DilemmaAnswer } from './business/dilemmaRules';
 import type { DividendAccrual } from './dividends';
 import { NO_GOAL_PROGRESS, type GoalProgress } from './goals';
 import { freshMarket, type MarketState } from './market';
@@ -100,6 +101,7 @@ export type GameState = {
   readonly claimedGoals: readonly string[];
   readonly briefing: Briefing;
   readonly richList: RichList;
+  readonly dilemmaAnswer: DilemmaAnswer;
   readonly adRewards: AdRewards;
   readonly entitlements: Entitlements;
   readonly activity: ActivityLog;
@@ -115,6 +117,7 @@ const INITIAL_ADDITIONS = {
   shareholderPayouts: [],
   briefing: NO_BRIEFING,
   richList: NO_RICH_LIST,
+  dilemmaAnswer: NO_DILEMMA_ANSWER,
 };
 
 export function freshGameState(start: {

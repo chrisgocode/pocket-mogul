@@ -4,6 +4,7 @@ import { NO_TAKEOVERS, type Takeovers } from '@/domain/business/takeoverState';
 import { NO_VENDING, type VendingOperation } from '@/domain/business/vendingRules';
 import { NO_BAKERY, type BakeryOperation } from '@/domain/business/bakeryRules';
 import { NO_COFFEE_KIOSK, type CoffeeKioskOperation } from '@/domain/business/coffeeKioskRules';
+import { NO_AFTERMATH, type Aftermath } from '@/domain/business/dilemmaRules';
 import { NO_FACTORY, type FactoryOperation } from '@/domain/business/factoryRules';
 import { NO_FOOD_CART, type FoodCartOperation } from '@/domain/business/foodCartState';
 import { NO_GYM, type GymOperation } from '@/domain/business/gymRules';
@@ -32,6 +33,7 @@ export type SavedMechanics = {
   readonly space: ByBusiness<SpaceOperation>;
   readonly synergies: ByBusiness<readonly string[]>;
   readonly rushDay: ByBusiness<RushDay>;
+  readonly aftermath: ByBusiness<Aftermath>;
   readonly takeovers: ByBusiness<Takeovers>;
 };
 
@@ -58,6 +60,7 @@ export function savedMechanics(businesses: readonly OwnedBusiness[]): SavedMecha
     space: byBusiness(businesses, (business) => business.space),
     synergies: byBusiness(businesses, (business) => business.synergies),
     rushDay: byBusiness(businesses, (business) => business.rushDay),
+    aftermath: byBusiness(businesses, (business) => business.aftermath),
     takeovers: byBusiness(businesses, (business) => business.takeovers),
   };
 }
@@ -83,6 +86,7 @@ export function loadedMechanicFields(
     space: saved(document.space, NO_SPACE),
     synergies: saved(document.synergies, NO_SYNERGIES),
     rushDay: saved(document.rushDay, NO_RUSH_DAY),
+    aftermath: saved(document.aftermath, NO_AFTERMATH),
     takeovers: saved(document.takeovers, NO_TAKEOVERS),
   };
 }
@@ -105,6 +109,7 @@ export function withoutMechanicFields<Holder extends Record<MechanicField, unkno
     space: _space,
     synergies: _synergies,
     rushDay: _rushDay,
+    aftermath: _aftermath,
     takeovers: _takeovers,
     ...rest
   } = holder;

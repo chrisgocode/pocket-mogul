@@ -3,6 +3,7 @@ import { splitListedPayout } from './listingPayout';
 import type { ShareholderPayout } from './listingState';
 import { moneyCents, type MoneyCents } from '@/domain/money';
 
+import { withoutEndedAftermath } from './aftermath';
 import { earnedPerDayCents, quoteBusinessDay } from './core';
 import { flagshipLifecycle } from './flagshipLifecycle';
 import { findBusiness, type BusinessEconomy, type BusinessPricing } from './definition';
@@ -147,7 +148,7 @@ function dayStarted(segment: Settled, boundary: { settlement: Settlement; endMs:
   const day = boundary.endMs / pricing.rules.dayMs;
   const start = { pricing, seed, day };
   const flagship = flagshipLifecycle(pricing);
-  const calm = withoutEndedRushDay(segment.business, day);
+  const calm = withoutEndedAftermath(withoutEndedRushDay(segment.business, day), day);
   const synced = withSynergiesSynced(calm, { pricing, ownedIds });
   const started = startBusinessDay(flagship.dayEnded(synced, start), start);
   const opened = flagship.dayOpened(started.business, start);

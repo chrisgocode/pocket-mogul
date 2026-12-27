@@ -2,6 +2,7 @@ import type { OwnedBusinessDetail } from '@/application/businessDetailView';
 import type { PriceLevel } from '@/domain/business/definition';
 import { Section } from '@/ui/Section';
 
+import { AftermathRow } from './AftermathRow';
 import { BusinessOverviewCard } from './BusinessOverviewCard';
 import type { InsuranceChange } from './InsuranceButton';
 import { RisksSection } from './RisksSection';
@@ -30,6 +31,7 @@ export function BusinessRunTab({
       {detail.stage > 1 ? <FlagshipSections detail={detail} actions={actions.flagship} /> : null}
       <BusinessOverviewCard detail={detail} />
       <RushDayOffer businessId={detail.business.id} />
+      <AftermathRow businessId={detail.business.id} />
       <PriceLevelCard detail={detail} onSelect={actions.onPriceLevel} />
       <Section title="Treasury">
         <TreasuryCard detail={detail} actions={actions.treasury} />

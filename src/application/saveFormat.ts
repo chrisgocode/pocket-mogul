@@ -1,7 +1,8 @@
 import { TAX_READER_VERSION } from '@/domain/tax/types';
 import { z } from 'zod';
 
-import { GAME_ERROR_CODES, type CommandOutcome } from '@/domain/commands';
+import type { CommandOutcome } from '@/domain/commands';
+import { GAME_ERROR_CODES } from '@/domain/gameErrors';
 import { SAVE_SCHEMA_VERSION, type GameState } from '@/domain/gameState';
 
 import { toSaveDocument } from './saveDocument';
