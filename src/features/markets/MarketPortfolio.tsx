@@ -1,6 +1,7 @@
 import type { AssetQuote } from '@/application/marketsView';
 import { selectPortfolio } from '@/application/portfolioView';
 import { getContent } from '@/content';
+import { DividendsLink } from '@/features/dividends/DividendsLink';
 import { useGameSnapshot } from '@/features/game/GameContext';
 import { formatMoneyExact } from '@/domain/money';
 import { cashTrend, formatCashChange } from '@/features/game/priceFormat';
@@ -32,6 +33,7 @@ export function MarketPortfolio({ quotes }: { quotes: readonly AssetQuote[] }) {
           },
         ]}
       />
+      <DividendsLink />
       {held.map((quote) => (
         <MarketPositionRow key={quote.asset.id} quote={quote} />
       ))}
