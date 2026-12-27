@@ -2,7 +2,6 @@ import type { OwnedBusinessDetail } from '@/application/businessDetailView';
 import type { PriceLevel } from '@/domain/business/definition';
 import { Section } from '@/ui/Section';
 
-import { DownturnBanner } from '@/features/downturn/DownturnBanner';
 import { AftermathRow } from './AftermathRow';
 import { BusinessOverviewCard } from './BusinessOverviewCard';
 import type { InsuranceChange } from './InsuranceButton';
@@ -32,7 +31,6 @@ export function BusinessRunTab({
       {detail.stage > 1 ? <FlagshipSections detail={detail} actions={actions.flagship} /> : null}
       <BusinessOverviewCard detail={detail} />
       <RushDayOffer businessId={detail.business.id} />
-      <DownturnBanner />
       <AftermathRow businessId={detail.business.id} />
       <PriceLevelCard detail={detail} onSelect={actions.onPriceLevel} />
       <Section title="Treasury">

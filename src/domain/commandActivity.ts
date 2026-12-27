@@ -90,6 +90,13 @@ const DESCRIBERS: Describers = {
           treasuryChangeCents: moneyCents(0),
           cashChangeCents,
         },
+  ChooseSpecialization: (command, change) => ({
+    kind: 'decision',
+    decision: 'specialization',
+    assetId: command.businessId,
+    treasuryChangeCents: treasuryChange(change, command.businessId),
+    cashChangeCents: change.cashChangeCents,
+  }),
   AcceptInvestor: (command, change) => ({
     kind: 'decision',
     decision: 'investor_in',

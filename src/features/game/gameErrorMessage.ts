@@ -7,6 +7,7 @@ const MESSAGES: Record<GameErrorCode, string> = {
   NO_INVESTOR_OFFER: 'That offer is no longer open.',
   INVESTOR_ABOARD: 'Buy out your investor before you go public.',
   ALERT_ALREADY_REACHED: 'The price is already there. Choose another one.',
+  SPECIALIZATION_LOCKED: 'This business is too small to choose a path yet.',
   DOWNTURN_SETTLED: 'That decision has already been made or has passed. Nothing changed.',
   DILEMMA_CLOSED: 'That decision has passed. Nothing changed.',
   INSUFFICIENT_TREASURY: "This business's treasury can't pay for this yet. Nothing was spent.",

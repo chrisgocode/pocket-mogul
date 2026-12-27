@@ -94,7 +94,7 @@ Example: level 2 pays $2 per tap; while boosted it pays $10. The boost affects t
 
 ## 5 Businesses
 
-Requirement IDs BUS01 through BUS25. Each business is a small management game that runs on one shared core: units serve customers at a price the player sets, staff and upgrades move demand, capacity and costs, and profit lands in the business's own treasury. Every business adds a mechanic of its own (5.9). Properties keep the simpler model in Section 8.
+Requirement IDs BUS01 through BUS26. Each business is a small management game that runs on one shared core: units serve customers at a price the player sets, staff and upgrades move demand, capacity and costs, and profit lands in the business's own treasury. Every business adds a mechanic of its own (5.9). Properties keep the simpler model in Section 8.
 
 ### 5.1 Catalog and tiers
 
@@ -339,7 +339,7 @@ BUS23: Now and then a business asks the player for a decision (#230). Figures an
 BUS24: From stage 2 (Local) an open private business has one offer from a fictional investor (#232): cash for its treasury, for a share of what the business pays out. Six investors, their shares (10 to 30 percent) and prices live in `src/content/economy-investors.ts`; the save seed picks which one asks at each business.
 
 - The offer is the share's part of ten days of normal profit (the sector multiple in Section 12, without the treasury) times the investor's price, 110 to 140 percent. It moves only when the business's normal profit does. A deal quoted at another amount is refused as stale.
-- After the deal the investor receives their share of every automatic payout and every withdrawal, each with its own carried remainder. The player's cash rate, net worth, sale proceeds and tax all count the player's part only. The confirmation states what the player keeps and the change to their cash rate.
+- After the deal the investor receives their share of every automatic payout and every withdrawal, each with its own carried remainder. The player's cash rate, net worth, sale proceeds and tax all count the player's part only. The confirmation states what the player keeps, the change to their cash rate, and that cash already in the treasury is shared too unless it is withdrawn first.
 - The player can buy the share back from cash at any time, for the greater of 110 percent of what the investor put in and the share's part of ten days of profit now. The investor also leaves with their share of the treasury. A business gets no second offer.
 - A business with an investor can't go public until they are bought out.
 - The cash raised is capital, not income, so it is not taxed; the buy-back price adds to the business's tax basis. Buying back is an investment, so it is blocked while tax debt restricts the player.
@@ -356,6 +356,25 @@ BUS25: Now and then a downturn cuts the profit of every business at once (#233).
 - Investing is blocked while tax debt restricts the player, and it is not a tax cost.
 - Time owed under economy 2 settles without downturns, so none can reach back before the update.
 - The save gains `downturn` and a `climateBps` map by business (no schema bump).
+
+### 5.15 Paths
+
+BUS26: From stage 3 (Regional) a business can commit to one of three paths (#238). A path changes its profit in normal times and in a downturn (5.14). The figures live in `src/content/economy-specializations.ts`.
+
+| Path            | Normal times | Downturn |
+| --------------- | ------------ | -------- |
+| No path         | 0%           | -25%     |
+| Steady          | +5%          | -15%     |
+| Boom and bust   | +8%          | -50%     |
+| Recession-proof | +2%          | +25%     |
+
+- The first choice is free. Changing path costs treasury cash worth six days of the business's normal profit, and at least 5 percent of its price. The cost is an operating expense. A business can't go back to having no path.
+- A path applies at once. Averaged over a downturn cycle, every path beats having none and the three are within one percentage point of each other, so the choice is about how steady the income is.
+- An answer to a downturn adds its own percentage points to the path's: cutting costs gives back 15 points while it runs.
+- Like a downturn, a path changes only a profit, never makes a loss deeper, and does not change what the business is worth.
+- Path sits with Deals on the business's Deals tab. Each path states both effects before and in the confirmation. Before Regional it is listed under Next unlocks. Nothing asks the player to choose, and a business without a path earns what it did before.
+- Changing path is blocked while tax debt restricts the player.
+- The save gains a `specialization` map by business (no schema bump).
 
 ## 6 Fictional stocks
 
@@ -1148,3 +1167,4 @@ Owner decisions that changed this specification. Each entry links the planning t
 - 2026-12-27, [Accountant](https://github.com/chrisgocode/pocket-mogul/issues/235), implementation choices: filing happens only at the Business day boundary, so the cash compared is the same however the time was split between open and closed play. A return is never part paid: starting an installment plan is the player's decision. The fee is an extra cost for convenience, so honest filing by hand stays the cheapest honest route. (Sections 12, 14.)
 - 2026-12-27, [Help guide](https://github.com/chrisgocode/pocket-mogul/issues/236), implementation choices: the topics are code and not a content table, because each sentence is built around typed figures and the compiler then catches a renamed rule. Opening the guide is never forced and it grants nothing. (Section 9.)
 - 2026-12-27, [Board seats](https://github.com/chrisgocode/pocket-mogul/issues/237), implementation choices: a seat is derived from the holding and never stored, so it can't disagree with it. The salary is fixed on the starting price, so it doesn't move with the quote and a rate is constant between trades. It is credited like a mogul company's income (UX03e). Share counts put a first seat between about $9,000 and $170 million. A seat pays back its shares in 33 to 50 market hours, slower than any business, property or mogul company, and the shares can still be sold. It ships in economy 3, so time owed under economy 2 pays no salaries. (Sections 6, 12, 14.)
+- 2026-12-27, [Business paths](https://github.com/chrisgocode/pocket-mogul/issues/238), implementation choices: a path acts through the downturn's own profit factor instead of a new one, so the two can't disagree about when a downturn applies. The three averages are kept within a point of each other by a test, because a best path would be no choice. Switching from boom and bust to recession-proof for a downturn and back costs twelve days of profit and gains between nine and thirteen and a half, so staying on one path is as good. (Sections 5.14, 5.15, 14.)

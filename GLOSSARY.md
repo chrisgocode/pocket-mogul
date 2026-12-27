@@ -390,6 +390,10 @@ _Avoid_: Recession, crash (that is the market's), incident (that strikes one bus
 The days after a Downturn when the player's answer still changes business profit.
 _Avoid_: Aftermath (that follows a Dilemma)
 
+**Path**:
+What a business commits to from Regional: steady, boom and bust, or recession-proof. It sets how much more or less the business earns in normal times and in a Downturn.
+_Avoid_: Specialization (code only), strategy, focus
+
 **Synergy**:
 A small bonus one business gets while the player also owns a named partner business: more customers, more capacity or a lower cost per customer. It starts and ends at the day boundary after the partner is bought or sold. Each pair has a Synergy in both directions.
 _Avoid_: Combo, bonus, link, perk (that is a collection set's)

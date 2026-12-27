@@ -17,6 +17,7 @@ export type ImprovementTrack = 'units' | 'stage' | BusinessTrack | StaffRole;
 export const DECISIONS = [
   'dilemma',
   'investor_in',
+  'specialization',
   'investor_out',
   'downturn_cut_costs',
   'downturn_invest',

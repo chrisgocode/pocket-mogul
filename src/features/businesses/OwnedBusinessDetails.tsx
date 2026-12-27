@@ -1,4 +1,5 @@
 import type { OwnedBusinessDetail } from '@/application/businessDetailView';
+import { DownturnBanner } from '@/features/downturn/DownturnBanner';
 import type { QuickPurchase } from '@/features/game/useQuickBuy';
 import { SegmentedControl } from '@/ui/SegmentedControl';
 import { useSegment } from '@/ui/state/useSegment';
@@ -35,6 +36,7 @@ export function OwnedBusinessDetails({
     <>
       <BusinessHeading detail={detail} />
       <BusinessStats detail={detail} />
+      <DownturnBanner businessId={business.id} />
       <DilemmaSection businessId={business.id} onReview={onReview} />
       <SegmentedControl options={BUSINESS_TABS} selected={tab.selected} onSelect={tab.select} />
       {tab.selected === 'grow' ? (

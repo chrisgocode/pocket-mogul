@@ -17,6 +17,7 @@ import { savedCoffeeKiosk } from './coffeeKioskSaveSchema';
 import { savedAftermath, savedDilemmaAnswer } from './dilemmaSaveSchema';
 import { NO_SAVED_ALERTS, savedPriceAlerts } from './priceAlertSaveSchema';
 import { savedAccountant } from './accountantSaveSchema';
+import { SPECIALIZATION_PATHS } from '@/domain/business/specializationRules';
 import { savedDownturn } from './downturnSaveSchema';
 import { NO_DOWNTURN } from '@/domain/downturnRules';
 import { savedAcquisitions } from './acquisitionSaveSchema';
@@ -236,6 +237,9 @@ export const saveDocumentSchema = z.looseObject({
   dilemmaAnswer: savedDilemmaAnswer.default({ status: 'none' }),
   aftermath: z.record(z.string().min(1), savedAftermath).default({}),
   climateBps: z.record(z.string().min(1), count).default({}),
+  specialization: z
+    .record(z.string().min(1), z.enum(['none', ...SPECIALIZATION_PATHS]))
+    .default({}),
   downturn: savedDownturn.default(NO_DOWNTURN),
   priceAlerts: savedPriceAlerts.default(NO_SAVED_ALERTS),
   accountant: savedAccountant,

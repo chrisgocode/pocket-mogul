@@ -13,6 +13,7 @@ import { BEAN_GRADES, RUSH_PLANS } from '@/domain/business/coffeeKioskRules';
 import { PRODUCTS } from '@/domain/business/factoryRules';
 import { CART_SPOTS, MENU_ITEMS } from '@/domain/business/foodCartRules';
 import { GYM_TIERS } from '@/domain/business/gymRules';
+import { SPECIALIZATION_PATHS } from '@/domain/business/specializationRules';
 import { SEASONS } from '@/domain/business/hotelRules';
 import { STOCK_MIXES, VENDING_LOCATIONS } from '@/domain/business/vendingRules';
 import { COACH_MARKS } from '@/domain/coachMarks';
@@ -57,6 +58,12 @@ const gameCommandSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('BuyBusiness'), businessId }),
   z.object({ type: z.literal('AnswerDownturn'), answer: z.enum(DOWNTURN_ANSWERS) }),
   z.object({ type: z.literal('AcceptInvestor'), businessId, amountCents }),
+  z.object({
+    type: z.literal('ChooseSpecialization'),
+    businessId,
+    path: z.enum(SPECIALIZATION_PATHS),
+    costCents: z.bigint().nonnegative().transform(moneyCents),
+  }),
   z.object({ type: z.literal('BuyOutInvestor'), businessId, amountCents }),
   z.object({
     type: z.literal('AnswerDilemma'),
