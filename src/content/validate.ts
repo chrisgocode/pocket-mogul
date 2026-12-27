@@ -17,6 +17,7 @@ import { hotelMechanicsFit } from './validateHotel';
 import { laundromatMechanicsFit } from './validateLaundromat';
 import { collectionFits } from './validateCollection';
 import { goalsFit } from './validateGoals';
+import { dilemmasFit } from './validateDilemmas';
 import { synergiesFit } from './validateSynergies';
 import { takeoversFit } from './validateTakeovers';
 import { vendingMechanicsFit } from './validateVending';
@@ -92,6 +93,7 @@ function crossChecks(content: Content): string[] {
     spaceMechanicsFit,
     takeoversFit,
     synergiesFit,
+    dilemmasFit,
     collectionFits,
     goalsFit,
     efficiencyKeepsCostsPositive,

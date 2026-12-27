@@ -1,16 +1,15 @@
-import { ownedBusiness } from '@/domain/testRules';
 import { getPastContent } from '@/content';
 import { readFileSync } from 'node:fs';
 
 import { z } from 'zod';
 
-import { freshAdSchedule } from '@/domain/adSchedule';
 import { freshGameState, type GameState } from '@/domain/gameState';
-import { dollars, quantityMicrounits } from '@/domain/money';
+import { dollars } from '@/domain/money';
 
 import { decodeSave, decodeSaveIn, encodeSave, SAVE_FORMAT, type SaveFormat } from './saveFormat';
 import { fromSaveDocument } from './saveDocument';
 import { saveDocumentSchema, saveSchema } from './saveSchemas';
+import { BASELINE_STATE, BASELINE_WALL_MS } from './testBaseline';
 import { currentState, startTestGame, startTestGameFromDocument } from './testGame';
 
 const baselineFixture = readFileSync(
@@ -18,115 +17,10 @@ const baselineFixture = readFileSync(
   'utf8',
 );
 const versionOneFixture = readFileSync(new URL('fixtures/save-v1.json', import.meta.url), 'utf8');
-const fixtureWallMs = 1_799_990_000_000;
 const threeTaps = { id: 'batch-1', command: { type: 'TapBatch', taps: 3 } } as const;
 
 const baselineDocument = (change: Record<string, unknown>) =>
   JSON.stringify({ ...(JSON.parse(baselineFixture) as object), ...change });
-
-const BASELINE_STATE = {
-  tax: { status: 'notStarted' },
-  shareholderPayouts: [],
-  saveId: '4f6c2a9e-baseline',
-  schemaVersion: 2,
-  minReaderVersion: 2,
-  economyVersion: 1,
-  revision: 1842,
-  cashCents: 1_208_925_819_614_629_174_706_176n,
-  peakNetWorthCents: 1_208_925_819_614_629_174_956_176n,
-  lifetimeTapEarningsCents: dollars('7315'),
-  clock: { simulationMs: 86_400_000, lastWallCheckpointMs: fixtureWallMs },
-  tap: { walletLevel: 7, totalAcceptedTaps: 48_211 },
-  businesses: [
-    ownedBusiness('vending', {
-      stage: 1,
-      units: 2,
-      priceLevel: 'premium',
-      levels: { quality: 1, efficiency: 0 },
-      payoutPercent: 70,
-      treasuryCents: dollars('123.45'),
-      profitRemainder: 41_999,
-      payoutRemainder: 30,
-      status: 'open',
-      purchasedDay: 6,
-      capitalizedSpendCents: dollars('412.50'),
-    }),
-  ],
-  properties: [
-    {
-      definitionId: 'studio',
-      levels: { renovation: 1, furnishings: 0, systems: 0, expansion: 0 },
-      rented: true,
-      upgradeSpendCents: dollars('400'),
-    },
-  ],
-  collectibles: [],
-  showpiece: null,
-  claimedGoals: [],
-  briefing: { status: 'none' },
-  richList: { status: 'none' },
-  entitlements: {},
-  adRewards: {
-    dayKey: '',
-    used: {},
-    lotRedraws: { period: 0, count: 0 },
-    offlineDouble: { status: 'none' },
-  },
-  income: {
-    businessEarningsCents: dollars('9123.45'),
-    rentRemainders: { studio: 12 },
-    rentEarningsCents: dollars('50'),
-    dividendEarningsCents: dollars('1.60'),
-  },
-  unlockedTiers: [1, 2],
-  returnSummary: { status: 'none' },
-  market: { seed: '4f6c2a9e-baseline', tick: 1440, quotes: {}, candles: {} },
-  tradingUnlocked: true,
-  positions: [
-    {
-      instrumentId: 'wag',
-      quantity: quantityMicrounits(12_500_000),
-      remainingBasisCents: dollars('150'),
-      realizedProfitCents: dollars('-2.50'),
-    },
-  ],
-  dividendAccruals: [
-    { instrumentId: 'wag', pendingCents: dollars('0.03'), entitlementNumerator: 900_000_000_000n },
-  ],
-  watchlist: ['prism'],
-  reward: {
-    boost: { status: 'active', grantId: 'grant-7', remainingMs: 41_250 },
-    processedRewardIds: ['grant-6', 'grant-7'],
-  },
-  goals: { completed: [{ goalId: 'first_business', simulationMs: 3_600_000 }], pinnedGoalId: null },
-  activity: {
-    open: null,
-    lifetime: {
-      entries: 0,
-      byKind: {
-        earnings: 0,
-        purchase: 0,
-        sale: 0,
-        upgrade: 0,
-        improvement: 0,
-        treasury: 0,
-        closure: 0,
-        incident: 0,
-        rental: 0,
-        trade: 0,
-        dividend: 0,
-        ranking: 0,
-        offline: 0,
-      },
-      spentCents: dollars('0'),
-      proceedsCents: dollars('0'),
-    },
-  },
-  tutorial: { completedSteps: ['tap', 'upgradeWallet', 'buyBusiness'], explanations: 'shown' },
-  settings: { sound: 'on', haptics: 'on', reducedMotion: 'system', numberFormatting: 'compact' },
-  adSchedule: freshAdSchedule(),
-  seenCoachMarks: [],
-};
 
 describe('the baseline save format', () => {
   it('opens a baseline save with balances, assets, cost basis, time and grant IDs intact (AC25)', () => {
@@ -173,7 +67,7 @@ describe('the automatic ad schedule field', () => {
       foregroundMs: 600_000,
       sinceFullScreenAdMs: 12_000,
       interstitials: { dayKey: '2026-11-7', count: 4 },
-      lastRewardedWallMs: fixtureWallMs,
+      lastRewardedWallMs: BASELINE_WALL_MS,
       sessions: 3,
       lastAppOpenWallMs: null,
     };
@@ -212,7 +106,7 @@ describe('a save written by a newer build', () => {
 
   it('keeps fields this build does not know through a load and save', async () => {
     const newer = baselineDocument({ schemaVersion: 3, futureFeature });
-    const session = await startTestGameFromDocument(newer, fixtureWallMs);
+    const session = await startTestGameFromDocument(newer, BASELINE_WALL_MS);
     await session.game.dispatch(threeTaps);
     expect(JSON.parse(session.saveDocument())).toMatchObject({
       schemaVersion: 3,
@@ -242,7 +136,7 @@ function preBaseline(): string {
 
 describe('a save from before the baseline format', () => {
   it('starts a fresh game instead of reporting a damaged save', async () => {
-    const { game } = await startTestGameFromDocument(preBaseline(), fixtureWallMs);
+    const { game } = await startTestGameFromDocument(preBaseline(), BASELINE_WALL_MS);
     const { notice, state } = game.getSnapshot();
     expect(notice).toEqual({ kind: 'none' });
     expect(state).toMatchObject({ saveId: 'test-id-1', revision: 0, schemaVersion: 2 });
@@ -251,7 +145,7 @@ describe('a save from before the baseline format', () => {
 
   it('keeps the old document as a diagnostic', async () => {
     const document = preBaseline();
-    const session = await startTestGameFromDocument(document, fixtureWallMs);
+    const session = await startTestGameFromDocument(document, BASELINE_WALL_MS);
     expect(await session.diagnostics()).toContainEqual(
       expect.objectContaining({ type: 'PRE_BASELINE_SAVE', document }),
     );
@@ -260,7 +154,7 @@ describe('a save from before the baseline format', () => {
 
 describe('a version 1 save from before deep businesses (AC44)', () => {
   it('opens as a fresh game', async () => {
-    const { game } = await startTestGameFromDocument(versionOneFixture, fixtureWallMs);
+    const { game } = await startTestGameFromDocument(versionOneFixture, BASELINE_WALL_MS);
     const { notice, state } = game.getSnapshot();
     expect(notice).toEqual({ kind: 'none' });
     expect(state).toMatchObject({ saveId: 'test-id-1', revision: 0, schemaVersion: 2 });
@@ -269,7 +163,7 @@ describe('a version 1 save from before deep businesses (AC44)', () => {
   });
 
   it('keeps the old document as a diagnostic', async () => {
-    const session = await startTestGameFromDocument(versionOneFixture, fixtureWallMs);
+    const session = await startTestGameFromDocument(versionOneFixture, BASELINE_WALL_MS);
     expect(await session.diagnostics()).toContainEqual(
       expect.objectContaining({ type: 'RETIRED_FORMAT_SAVE', document: versionOneFixture }),
     );
@@ -306,7 +200,7 @@ describe('a breaking change', () => {
 
   it('backs up the original before saving the upgrade', async () => {
     const hooks = { saveFormat: bumpedFormat, content: getPastContent()[0]! };
-    const migrated = await startTestGameFromDocument(baselineFixture, fixtureWallMs, hooks);
+    const migrated = await startTestGameFromDocument(baselineFixture, BASELINE_WALL_MS, hooks);
     expect(JSON.parse(migrated.saveDocument())).toMatchObject({ schemaVersion: 3, revision: 1842 });
     migrated.replaceSaveDocument('not json');
     const { game } = await migrated.restart({ saveFormat: SAVE_FORMAT });
@@ -315,7 +209,7 @@ describe('a breaking change', () => {
   });
 
   it('is refused by an older reader once upgraded', async () => {
-    const migrated = await startTestGameFromDocument(baselineFixture, fixtureWallMs, {
+    const migrated = await startTestGameFromDocument(baselineFixture, BASELINE_WALL_MS, {
       saveFormat: bumpedFormat,
       content: getPastContent()[0]!,
     });

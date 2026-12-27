@@ -35,7 +35,9 @@ type SavedReturnSummary =
 
 type SavedActivity = Omit<ActivityLog, 'lifetime'> & {
   readonly lifetime: Omit<ActivityLog['lifetime'], 'byKind'> & {
-    readonly byKind: Readonly<Record<Exclude<ActivityKind, 'incident' | 'ranking'>, number>>;
+    readonly byKind: Readonly<
+      Record<Exclude<ActivityKind, 'incident' | 'ranking' | 'decision'>, number>
+    >;
   };
 };
 
@@ -51,6 +53,7 @@ export type SaveDocument = Omit<GameState, 'businesses' | 'returnSummary' | 'act
     readonly absenceIncidents: readonly AbsenceIncident[];
     readonly incidentEntries: number;
     readonly rankingEntries: number;
+    readonly decisionEntries: number;
   };
 
 function savedReturnSummary(pending: PendingReturnSummary): SavedReturnSummary {
@@ -60,7 +63,12 @@ function savedReturnSummary(pending: PendingReturnSummary): SavedReturnSummary {
 }
 
 function savedActivity(activity: ActivityLog): SavedActivity {
-  const { incident: _incident, ranking: _ranking, ...byKind } = activity.lifetime.byKind;
+  const {
+    incident: _incident,
+    ranking: _ranking,
+    decision: _decision,
+    ...byKind
+  } = activity.lifetime.byKind;
   return { ...activity, lifetime: { ...activity.lifetime, byKind } };
 }
 
@@ -109,6 +117,7 @@ export function toSaveDocument(state: GameState): SaveDocument {
     absenceIncidents: returnSummary.status === 'pending' ? returnSummary.summary.incidents : [],
     incidentEntries: activity.lifetime.byKind.incident,
     rankingEntries: activity.lifetime.byKind.ranking,
+    decisionEntries: activity.lifetime.byKind.decision,
   };
 }
 
@@ -134,11 +143,12 @@ function loadedReturnSummary(document: SaveDocument): PendingReturnSummary {
 }
 
 function loadedActivity(document: SaveDocument): ActivityLog {
-  const { activity, incidentEntries, rankingEntries } = document;
+  const { activity, incidentEntries, rankingEntries, decisionEntries } = document;
   const byKind = {
     ...activity.lifetime.byKind,
     incident: incidentEntries,
     ranking: rankingEntries,
+    decision: decisionEntries,
   };
   return { ...activity, lifetime: { ...activity.lifetime, byKind } };
 }
@@ -152,6 +162,7 @@ export function fromSaveDocument(document: SaveDocument): GameState {
     absenceIncidents: _absenceIncidents,
     incidentEntries: _incidentEntries,
     rankingEntries: _rankingEntries,
+    decisionEntries: _decisionEntries,
     ...rest
   } = document;
   return {

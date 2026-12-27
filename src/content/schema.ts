@@ -13,6 +13,7 @@ import { briefingSchema, NO_BRIEFING_CONTENT } from './briefingSchema';
 import { goalSchema, rankSchema } from './goalSchema';
 import { mogulSchema } from './richListSchema';
 import { mechanicSchema } from './mechanicSchema';
+import { dilemmasSchema, NO_DILEMMA_CONTENT } from './dilemmaSchema';
 import { NO_SYNERGY_CONTENT, synergiesSchema } from './synergySchema';
 import { rivalSchema, takeoverRulesSchema } from './takeoverSchema';
 
@@ -277,6 +278,7 @@ export const contentSchema = z.object({
   economy: economySchema,
   businesses: z.array(businessSchema).min(1),
   synergies: synergiesSchema.default(NO_SYNERGY_CONTENT),
+  dilemmas: dilemmasSchema.default(NO_DILEMMA_CONTENT),
   collection: collectionSchema.default(NO_COLLECTION_CONTENT),
   stocks: z.array(stockSchema).min(1),
   coins: z.array(coinSchema).min(1),

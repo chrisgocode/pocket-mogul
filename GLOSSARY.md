@@ -366,6 +366,14 @@ _Avoid_: Recovery, relaunch
 The read-only overview under Businesses: every Synergy, what each missing business would unlock, and which companies can go public.
 _Avoid_: Portfolio (that is the investments view)
 
+**Dilemma**:
+A question one business asks the player, open for up to six business days, with two choices and a safe way out. Leaving it changes nothing.
+_Avoid_: Event, quest, incident (that strikes without asking)
+
+**Aftermath**:
+A temporary change to one business's profit that follows from a Dilemma's choice.
+_Avoid_: Buff, debuff, boost (that is the Tap Boost)
+
 **Synergy**:
 A small bonus one business gets while the player also owns a named partner business: more customers, more capacity or a lower cost per customer. It starts and ends at the day boundary after the partner is bought or sold. Each pair has a Synergy in both directions.
 _Avoid_: Combo, bonus, link, perk (that is a collection set's)

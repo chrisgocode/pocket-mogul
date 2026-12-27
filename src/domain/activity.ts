@@ -14,6 +14,10 @@ export type UpgradeTarget = 'wallet' | 'property';
 
 export type ImprovementTrack = 'units' | 'stage' | BusinessTrack | StaffRole;
 
+export const DECISIONS = ['dilemma'] as const;
+
+export type Decision = (typeof DECISIONS)[number];
+
 export type GroupedEarnings = {
   readonly fromMs: number;
   readonly taps: number;
@@ -64,6 +68,12 @@ export type ActivityEvent =
       readonly quantity: QuantityMicrounits;
       readonly cashChangeCents: MoneyCents;
       readonly realizedProfitCents: MoneyCents;
+    }
+  | {
+      readonly kind: 'decision';
+      readonly decision: Decision;
+      readonly assetId: string;
+      readonly treasuryChangeCents: MoneyCents;
     }
   | { readonly kind: 'dividend'; readonly cashChangeCents: MoneyCents }
   | ({ readonly kind: 'ranking' } & RankingMove)
@@ -116,6 +126,7 @@ const zeroCounts: Readonly<Record<ActivityKind, number>> = {
   trade: 0,
   dividend: 0,
   ranking: 0,
+  decision: 0,
   offline: 0,
 };
 

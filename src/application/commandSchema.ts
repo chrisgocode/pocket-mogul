@@ -52,6 +52,12 @@ const gameCommandSchema = z.discriminatedUnion('type', [
   }),
   z.object({ type: z.literal('UpgradeWallet'), fromLevel: z.number().int().nonnegative() }),
   z.object({ type: z.literal('BuyBusiness'), businessId }),
+  z.object({
+    type: z.literal('AnswerDilemma'),
+    businessId,
+    dilemmaId: z.string().min(1),
+    choiceId: z.string().min(1),
+  }),
   z.object({ type: z.literal('BuyUnit'), businessId, fromUnits: z.number().int().positive() }),
   z.object({
     type: z.literal('UpgradeBusiness'),

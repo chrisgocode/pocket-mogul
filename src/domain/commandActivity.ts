@@ -73,6 +73,12 @@ const DESCRIBERS: Describers = {
     level: command.fromCount - 1,
     treasuryChangeCents: treasuryChange(change, command.businessId),
   }),
+  AnswerDilemma: (command, change) => ({
+    kind: 'decision',
+    decision: 'dilemma',
+    assetId: command.businessId,
+    treasuryChangeCents: treasuryChange(change, command.businessId),
+  }),
   UpgradeStage: (command, change) => ({
     kind: 'improvement',
     assetId: command.businessId,

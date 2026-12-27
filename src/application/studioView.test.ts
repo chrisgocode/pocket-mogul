@@ -33,12 +33,18 @@ const emptyVending = vendingBusiness(
 );
 
 describe('Studio attention and growth', () => {
-  it('prioritizes stopped earnings, then filing, then vacant properties', () => {
+  it('prioritizes stopped earnings, then filing, then vacant properties, then a dilemma', () => {
     const attention = selectHomeAttention(
       snapshot({ businesses: [emptyVending], properties: [levelZeroProperty('studio')] }),
       content,
     );
-    expect(attention.map((item) => item.kind)).toEqual(['business', 'taxes', 'property']);
+    expect(attention.map((item) => item.kind)).toEqual([
+      'business',
+      'taxes',
+      'property',
+      'business',
+    ]);
+    expect(attention[3]).toMatchObject({ section: 'dilemma' });
     expect(attention[0]).toMatchObject({ title: 'Restock Vending Machine', section: 'mechanic' });
   });
 
@@ -60,8 +66,8 @@ describe('Studio attention and growth', () => {
     ).toMatchObject({ title: 'Reopen Vending Machine', section: 'treasury' });
     const full = vendingBusiness({ office: { machines: 2, mix: 'balanced', stock: 600 } });
     expect(
-      selectHomeAttention(snapshot({ businesses: [full] }), content).map((item) => item.kind),
-    ).toEqual(['taxes']);
+      selectHomeAttention(snapshot({ businesses: [full] }), content).map((item) => item.title),
+    ).not.toContain('Restock Vending Machine');
   });
 
   it('suppresses growth while a return is waiting and respects stage eligibility', () => {

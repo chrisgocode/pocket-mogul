@@ -23,6 +23,7 @@ import {
   applyHireStaff,
   applyUpgradeStage,
 } from '@/domain/business/growthCommands';
+import { applyAnswerDilemma } from '@/domain/business/dilemmaCommands';
 import { applySetInsurance } from '@/domain/business/riskCommands';
 import { applyMakeTakeoverOffer } from '@/domain/business/takeoverCommands';
 import {
@@ -102,6 +103,12 @@ const COMMAND_HANDLERS: CommandHandlers = {
   UpgradeStage: withEconomy(applyUpgradeStage),
   SetInsurance: withEconomy(applySetInsurance),
   ...FLAGSHIP_HANDLERS,
+  AnswerDilemma: (state, command, content) =>
+    applyAnswerDilemma(state, {
+      ...command,
+      economy: businessEconomy(content),
+      rules: content.dilemmas,
+    }),
   MakeTakeoverOffer: withEconomy(applyMakeTakeoverOffer),
   GoPublic: (state, command, content) =>
     applyGoPublic(state, {

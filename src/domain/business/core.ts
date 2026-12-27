@@ -11,6 +11,7 @@ import {
 } from './definition';
 import type { OwnedBusiness } from './owned';
 import { serveContracts, type ContractsServed } from './deliveryDemand';
+import { withAftermathProfit } from './aftermath';
 import { mechanicDay, type MechanicDay } from './mechanics';
 import { serveWithRush } from './rush';
 import { withRushDayProfit } from './rushDay';
@@ -266,7 +267,8 @@ export function quoteImprovement(
 }
 
 export function earnedPerDayCents(business: OwnedBusiness, pricing: BusinessPricing): bigint {
-  return withRushDayProfit(business, profitPerDayCents(business, pricing));
+  const profit = profitPerDayCents(business, pricing);
+  return withAftermathProfit(business, withRushDayProfit(business, profit));
 }
 
 export function cashPerMinuteCents(business: OwnedBusiness, pricing: BusinessPricing): MoneyCents {

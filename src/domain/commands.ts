@@ -2,6 +2,7 @@ import type { BusinessTrack, IncidentCategory, PriceLevel, StaffRole } from './b
 import type { AirlineCommand } from './business/airlineOrders';
 import type { SpaceCommand } from './business/spaceOrders';
 import type { BakeryCommand } from './business/bakeryOrders';
+import type { AnswerDilemma } from './business/dilemmaCommands';
 import type { OptionalPackage } from './business/carWashRules';
 import type { CoffeeKioskCommand } from './business/coffeeKioskOrders';
 import type { FoodCartCommand } from './business/foodCartOrders';
@@ -19,11 +20,14 @@ import type { ActivateBoost, RecordAdReward } from './boost';
 import type { ClaimBriefing } from './briefing';
 import type { ClaimGoals } from './goalRewards';
 import type { DismissRichListNews } from './richList';
+import type { GameErrorCode } from './gameErrors';
 import type { MoneyCents, QuantityMicrounits } from './money';
 import type { PropertyTrack } from './propertyQuotes';
 import type { SettingsChange } from './settings';
 import type { TradeSide } from './tradeQuotes';
 import type { SetWatchlist } from './trades';
+
+export type { GameErrorCode } from './gameErrors';
 
 export type TapBatch = {
   readonly type: 'TapBatch';
@@ -231,6 +235,7 @@ export type GoPublic = {
 };
 
 export type GameCommand =
+  | AnswerDilemma
   | {
       readonly type: 'FileTaxReturn';
       readonly returnId: number;
@@ -299,40 +304,6 @@ export type CommandEnvelope = {
   readonly id: string;
   readonly command: GameCommand;
 };
-
-export const GAME_ERROR_CODES = [
-  'TAX_RETURN_UNAVAILABLE',
-  'TAX_ACTION_REQUIRED',
-  'INSUFFICIENT_CASH',
-  'INSUFFICIENT_TREASURY',
-  'BUSINESS_CLOSED',
-  'AT_CAP',
-  'ALREADY_OWNED',
-  'NOT_OWNED',
-  'LOCKED_TIER',
-  'UNKNOWN_ASSET',
-  'MAX_LEVEL',
-  'UPGRADE_UNAVAILABLE',
-  'STAGE_LOCKED',
-  'STAGE_NOT_READY',
-  'OFFER_PENDING',
-  'OFFER_LOCKED',
-  'INVALID_QUANTITY',
-  'INSUFFICIENT_HOLDING',
-  'BELOW_MINIMUM',
-  'TRADING_LOCKED',
-  'STALE_QUOTE',
-  'BOOST_ACTIVE',
-  'UNKNOWN_GOAL',
-  'GOAL_COMPLETED',
-  'GOAL_NOT_CLAIMABLE',
-  'BRIEFING_NOT_CLAIMABLE',
-  'AD_REWARD_LIMIT',
-  'AD_REWARD_UNAVAILABLE',
-  'SAVE_FAILED',
-] as const;
-
-export type GameErrorCode = (typeof GAME_ERROR_CODES)[number];
 
 export type CommandResult =
   | { readonly ok: true; readonly state: GameState; readonly cashChangeCents: MoneyCents }

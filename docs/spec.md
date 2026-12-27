@@ -94,7 +94,7 @@ Example: level 2 pays $2 per tap; while boosted it pays $10. The boost affects t
 
 ## 5 Businesses
 
-Requirement IDs BUS01 through BUS20. Each business is a small management game that runs on one shared core: units serve customers at a price the player sets, staff and upgrades move demand, capacity and costs, and profit lands in the business's own treasury. Every business adds a mechanic of its own (5.9). Properties keep the simpler model in Section 8.
+Requirement IDs BUS01 through BUS23. Each business is a small management game that runs on one shared core: units serve customers at a price the player sets, staff and upgrades move demand, capacity and costs, and profit lands in the business's own treasury. Every business adds a mechanic of its own (5.9). Properties keep the simpler model in Section 8.
 
 ### 5.1 Catalog and tiers
 
@@ -321,6 +321,18 @@ BUS21: Owning two related businesses gives each a small named bonus. Figures liv
 | Space Launch Company | Manufacturing Company | Parts in-house | -6% cost per customer |
 
 BUS22: The Empire page, opened from Businesses once the player owns one, shows every synergy in the game in one place (#227): those between businesses the player owns, those one purchase away grouped under the business that would unlock them, and the rest behind a disclosure. It also lists every owned company by valuation: ready to go public, closed, still growing with the stages to go, or already public with the share the player holds. Each row opens the business; the page itself changes nothing.
+
+### 5.12 Dilemmas
+
+BUS23: Now and then a business asks the player for a decision (#230). Figures and text live in `src/content/economy-dilemmas.ts` and `economy-dilemmas-late.ts`: twenty-seven dilemmas, at least two per business.
+
+- Time is split into periods of six business days (one hour). Each period may ask about one business: an open one the player owned before the period began, picked from the save seed. That business's dilemmas take turns, so none repeats until the others have been asked. A period's dilemma ends with the period, so questions never pile up.
+- A dilemma offers two choices. Each states its exact effect: a treasury cost or gain, a profit change for up to six business days, or both. Treasury amounts are a percent of one day's profit, and never less than 5 percent of the business's price. A gamble states its chance and both outcomes. Every choice is worth more than doing nothing on average, and none is worth more than a day and a half of profit (content test).
+- A choice needs its worst-case cost in the treasury. A gamble's outcome is drawn from the save seed, the period and the choice, so when the player answers, or a retry, cannot change it.
+- "Leave it", or no answer at all, changes nothing. No dilemma can cost money the player did not agree to.
+- A profit change (the aftermath) starts with the answer's settlement, scales a profit and never a loss, stacks with a Rush day, and ends at the start of its last business day. A new aftermath replaces one still running at that business. It applies offline the same way.
+- The open dilemma sits last under Needs attention, in Earn's Alerts sheet, and at the top of the business's page. After an answer, the page shows what happened until the period ends.
+- The save gains a top-level `dilemmaAnswer` ("none" by default), an `aftermath` map by business and a `decisionEntries` activity count (no schema bump).
 
 ## 6 Fictional stocks
 
@@ -1099,3 +1111,4 @@ Owner decisions that changed this specification. Each entry links the planning t
 - 2026-12-27, [Empire page](https://github.com/chrisgocode/pocket-mogul/issues/227): a read-only overview over the existing synergy and listing rules, placed under Businesses instead of Profile because every row leads to a business. (Section 5.11.)
 - 2026-12-27, [Dividends page](https://github.com/chrisgocode/pocket-mogul/issues/228): read-only over the existing accruals. Yields are per market hour, because that is how the game pays; an annual figure would mean nothing here. (Section 6.)
 - 2026-12-27, [Showroom](https://github.com/chrisgocode/pocket-mogul/issues/229): the Collection's long list of owned pieces moved into one page per category, because sixty stacked cards hid the artwork and the gaps. Selling and showing a piece work as before, from its room. (Section 8.)
+- 2026-12-27, [Business dilemmas](https://github.com/chrisgocode/pocket-mogul/issues/230), implementation choices: the question is derived from the save seed and the clock instead of being stored, so nothing accrues while the app is closed and only the answer is saved. Answering is a business command, so its treasury change enters the tax ledger like any other. The income a player already earns is unchanged until they pick a choice, so `economyVersion` stays at 2. (Sections 5.12, 14.)

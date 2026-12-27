@@ -9,6 +9,7 @@ import { BusinessMoreTab } from './BusinessMoreTab';
 import { BusinessRunTab, type RunTabActions } from './BusinessRunTab';
 import { BusinessStats } from './BusinessStats';
 import { BUSINESS_TABS, type BusinessTab } from './businessTabs';
+import { DilemmaSection } from './DilemmaSection';
 import { improvementPurchase, unitPurchase } from './growPurchases';
 import { GrowSection } from './GrowSection';
 import { StaffSection } from './StaffSection';
@@ -34,6 +35,7 @@ export function OwnedBusinessDetails({
     <>
       <BusinessHeading detail={detail} />
       <BusinessStats detail={detail} />
+      <DilemmaSection businessId={business.id} onReview={onReview} />
       <SegmentedControl options={BUSINESS_TABS} selected={tab.selected} onSelect={tab.select} />
       {tab.selected === 'grow' ? (
         <GrowSection

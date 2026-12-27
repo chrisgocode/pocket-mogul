@@ -17,6 +17,7 @@ import { briefing } from './economy-briefing';
 import { goals, ranks, reviewPromptClaimedGoals } from './economy-goals';
 import { moguls } from './economy-rich-list';
 import { businessSynergies } from './economy-synergies';
+import { businessDilemmas } from './economy-dilemmas';
 import { withMechanics } from './mechanicUpgrade';
 import type { ContentInput } from './schema';
 
@@ -35,6 +36,7 @@ export const economyV2 = {
     space_launch: spaceMechanic,
   }),
   synergies: businessSynergies,
+  dilemmas: businessDilemmas,
   collection,
   goals,
   ranks,
