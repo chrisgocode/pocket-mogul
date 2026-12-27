@@ -8,6 +8,7 @@ import { randomUUID } from 'expo-crypto';
 import { createGame, type OpenedGame } from '@/application/game';
 import { getContent } from '@/content';
 import { deviceClock } from '@/infrastructure/deviceClock';
+import { expoNotifications } from '@/infrastructure/expoNotifications';
 import { openExpoSqliteDriver } from '@/infrastructure/expoSqliteDriver';
 import { googleMobileAds } from '@/infrastructure/googleMobileAds';
 import { localTelemetrySink } from '@/infrastructure/localTelemetrySink';
@@ -33,6 +34,7 @@ async function startDeviceGame(): Promise<OpenedGame> {
     store: await openSqlSaveStore(driver),
     content: getContent(),
     ads: googleMobileAds(),
+    notifications: expoNotifications(),
     ...billing,
     createId: randomUUID,
     onStartupStep: reachStartupStep,

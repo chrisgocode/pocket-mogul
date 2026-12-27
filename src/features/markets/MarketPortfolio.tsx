@@ -3,6 +3,7 @@ import { selectPortfolio } from '@/application/portfolioView';
 import { getContent } from '@/content';
 import { DividendsLink } from '@/features/dividends/DividendsLink';
 import { useGameSnapshot } from '@/features/game/GameContext';
+import { PriceAlertsLink } from '@/features/priceAlerts/PriceAlertsLink';
 import { formatMoneyExact } from '@/domain/money';
 import { cashTrend, formatCashChange } from '@/features/game/priceFormat';
 import { useMoneyFormat } from '@/features/game/useMoneyFormat';
@@ -34,6 +35,7 @@ export function MarketPortfolio({ quotes }: { quotes: readonly AssetQuote[] }) {
         ]}
       />
       <DividendsLink />
+      <PriceAlertsLink />
       {held.map((quote) => (
         <MarketPositionRow key={quote.asset.id} quote={quote} />
       ))}

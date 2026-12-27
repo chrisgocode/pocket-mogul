@@ -4,6 +4,7 @@ import { advanceMarket } from '@/domain/market';
 import { trimmedHistory, type MarketHistory } from '@/domain/marketHistory';
 import { withDownturnDay } from '@/domain/downturns';
 import { moneyCents } from '@/domain/money';
+import { withPriceAlerts } from '@/domain/priceAlerts';
 import { advanceTime, type AdvancedTime } from '@/domain/passiveIncome';
 import { netWorthBreakdown, withProgress } from '@/domain/progression';
 import { taxRateBps } from '@/domain/tax/assessment';
@@ -120,7 +121,7 @@ function taxSegment(current: GameState, step: { endMs: number; advance: Advance 
     entries: boundary,
     dayMs,
   });
-  const started = withDownturn(opened, content);
+  const started = withPriceAlerts(withDownturn(opened, content));
   return {
     ...advanced,
     state: withProgress(started, progressRules(content)),

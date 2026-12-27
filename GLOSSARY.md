@@ -554,6 +554,10 @@ _Avoid_: Dividend balance, yield
 The whole cents accrued but not yet paid; they count towards net worth until the hour's payout moves them into cash.
 _Avoid_: Unpaid dividends, owed dividends
 
+**Price alert**:
+A price above or below today's that the player asks to be told about. It is reached once, at the first Market tick that gets there, and never trades.
+_Avoid_: Limit order, notification (that is only how the phone shows it), price target
+
 **Watchlist**:
 The stocks and coins the player has marked to see at the top of Markets; it changes nothing about prices or trades.
 _Avoid_: Favorites, starred

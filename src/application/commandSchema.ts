@@ -18,7 +18,8 @@ import { STOCK_MIXES, VENDING_LOCATIONS } from '@/domain/business/vendingRules';
 import { COACH_MARKS } from '@/domain/coachMarks';
 import type { GameCommand } from '@/domain/commands';
 import { DOWNTURN_ANSWERS } from '@/domain/downturnRules';
-import { moneyCents, quantityMicrounits } from '@/domain/money';
+import { moneyCents, priceMicros, quantityMicrounits } from '@/domain/money';
+import { ALERT_DIRECTIONS, ALERT_NOTIFICATIONS } from '@/domain/priceAlertRules';
 import { PROPERTY_TRACKS } from '@/domain/propertyQuotes';
 import { MOTION_PREFERENCES, NUMBER_FORMATS, SWITCH_VALUES } from '@/domain/settings';
 
@@ -36,6 +37,7 @@ const fromLevel = z.number().int().nonnegative();
 const fromCount = z.number().int().nonnegative();
 const assetId = z.string().min(1);
 const amountCents = z.bigint().positive().transform(moneyCents);
+const alertDirection = z.enum(ALERT_DIRECTIONS);
 const vendingLocation = z.enum(VENDING_LOCATIONS);
 
 const gameCommandSchema = z.discriminatedUnion('type', [
@@ -226,6 +228,18 @@ const gameCommandSchema = z.discriminatedUnion('type', [
     quotedRevision: z.number().int().nonnegative().exactOptional(),
   }),
   z.object({ type: z.literal('SetWatchlist'), assetId, watched: z.boolean() }),
+  z.object({
+    type: z.literal('SetPriceAlert'),
+    assetId,
+    direction: alertDirection,
+    price: z.bigint().positive().transform(priceMicros),
+  }),
+  z.object({ type: z.literal('RemovePriceAlert'), assetId, direction: alertDirection }),
+  z.object({ type: z.literal('SeePriceAlerts') }),
+  z.object({
+    type: z.literal('SetAlertNotifications'),
+    notifications: z.enum(ALERT_NOTIFICATIONS),
+  }),
   z.object({ type: z.literal('RecordAdReward'), presentationId: z.string().min(1) }),
   z.object({ type: z.literal('ActivateBoost') }),
   z.object({ type: z.literal('PinGoal'), goalId: z.string().min(1).nullable() }),

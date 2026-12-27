@@ -5,6 +5,7 @@ import { selectMarketNews } from '@/application/marketNews';
 import { selectAssetDetail } from '@/application/marketsView';
 import { FICTIONAL_NOTICE, getContent } from '@/content';
 import { useGameSnapshot } from '@/features/game/GameContext';
+import { AssetPriceAlerts } from '@/features/priceAlerts/AssetPriceAlerts';
 import { EmptyState } from '@/ui/EmptyState';
 import { backLinkOptions } from '@/ui/backLinkOptions';
 import { Screen } from '@/ui/Screen';
@@ -51,6 +52,7 @@ export function AssetDetailScreen() {
       )}
       {detail.dividends === undefined ? null : <DividendCard dividends={detail.dividends} />}
       <WatchlistToggle assetId={detail.asset.id} watched={detail.watched} />
+      <AssetPriceAlerts detail={detail} />
       <AssetAbout detail={detail} />
       <Section title="News" note={`Recent events that moved ${detail.asset.name}`}>
         <NewsList items={news} empty={`No recent news about ${detail.asset.name}.`} />

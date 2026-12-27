@@ -5,6 +5,7 @@ import { openExpoSqliteDriver } from '@/infrastructure/expoSqliteDriver';
 jest.mock('@/infrastructure/expoSqliteDriver', () => ({ openExpoSqliteDriver: jest.fn() }));
 jest.mock('@/infrastructure/sqlSaveStore', () => ({ openSqlSaveStore: jest.fn() }));
 jest.mock('@/infrastructure/googleMobileAds', () => ({ googleMobileAds: jest.fn() }));
+jest.mock('@/infrastructure/expoNotifications', () => ({ expoNotifications: jest.fn() }));
 jest.mock('@/application/game', () => ({ createGame: jest.fn() }));
 
 it('retries failed initialization and shares the successful game promise', async () => {
