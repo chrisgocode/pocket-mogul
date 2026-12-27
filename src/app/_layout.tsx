@@ -7,6 +7,7 @@ import { AdBreakCard } from '@/features/ads/AdBreakCard';
 import { QuickBuyBanner } from '@/features/game/QuickBuyBanner';
 import { QuickBuyProvider } from '@/features/game/QuickBuyProvider';
 import { GoalCelebration } from '@/features/goals/GoalCelebration';
+import { PriceAlertNews } from '@/features/priceAlerts/PriceAlertNews';
 import { RichListNews } from '@/features/richList/RichListNews';
 import { ContentErrorScreen } from '@/features/startup/ContentErrorScreen';
 import { ReturnSummarySheet } from '@/features/returnSummary/ReturnSummarySheet';
@@ -36,6 +37,7 @@ export default function RootLayout() {
                 <QuickBuyBanner />
                 <GoalCelebration />
                 <RichListNews />
+                <PriceAlertNews />
               </NoticeStack>
             </QuickBuyProvider>
             <ReturnSummarySheet />

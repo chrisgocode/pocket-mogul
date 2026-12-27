@@ -138,6 +138,7 @@ type TestHooks = Partial<
     | 'saveFormat'
     | 'taxEntitlement'
     | 'billing'
+    | 'notifications'
     | 'purchasePolicy'
     | 'onStartupStep'
   >

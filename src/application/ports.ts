@@ -64,6 +64,17 @@ export type SaveTransaction = {
   appendMarketHistory: (history: MarketHistory) => Promise<void>;
 };
 
+export type ScheduledNotification = {
+  readonly title: string;
+  readonly body: string;
+  readonly inMs: number;
+};
+
+export type NotificationPort = {
+  requestPermission: () => Promise<'granted' | 'denied'>;
+  replaceScheduled: (upcoming: readonly ScheduledNotification[]) => Promise<void>;
+};
+
 export type AdAvailability = 'loading' | 'ready' | 'unavailable';
 
 export type FullScreenAdEvent =

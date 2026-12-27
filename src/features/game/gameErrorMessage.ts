@@ -6,6 +6,7 @@ const MESSAGES: Record<GameErrorCode, string> = {
   INSUFFICIENT_CASH: "You don't have enough cash for this yet. Nothing was spent.",
   NO_INVESTOR_OFFER: 'That offer is no longer open.',
   INVESTOR_ABOARD: 'Buy out your investor before you go public.',
+  ALERT_ALREADY_REACHED: 'The price is already there. Choose another one.',
   DOWNTURN_SETTLED: 'That decision has already been made or has passed. Nothing changed.',
   DILEMMA_CLOSED: 'That decision has passed. Nothing changed.',
   INSUFFICIENT_TREASURY: "This business's treasury can't pay for this yet. Nothing was spent.",

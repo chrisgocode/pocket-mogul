@@ -11,6 +11,7 @@ import type { CommandEnvelope, CommandOutcome } from '@/domain/commands';
 import type { GameState } from '@/domain/gameState';
 
 import type { ActivityFeed } from './activityFeed';
+import { alertNotifications, type AlertNotificationControls } from './alertNotifications';
 import { automaticAds, type AutomaticAdStage } from './automaticAds';
 import { supportsEconomy } from './economy';
 import { committer, type Committer } from './gameCommitter';
@@ -20,7 +21,7 @@ import type { Opened } from './gameSnapshots';
 import { gameTaps } from './gameTaps';
 import type { HistoryFeed } from './marketHistoryFeed';
 import { openSave, type SaveNotice, type SaveStopReason } from './openSave';
-import type { AdPort, AssetHistory, Clock, SaveStore } from './ports';
+import type { AdPort, AssetHistory, Clock, NotificationPort, SaveStore } from './ports';
 import { commitReset } from './resetSave';
 import { rewardedBoost } from './rewardedBoost';
 import type { TapBoost } from './tapBoost';
@@ -34,6 +35,7 @@ export type GamePorts = {
   store: SaveStore;
   content: Content;
   ads: AdPort;
+  notifications?: NotificationPort;
   billing: BillingPort;
   purchasePolicy?: PurchasePolicy;
   pastContent?: readonly Content[];
@@ -70,6 +72,7 @@ export type Game = {
   tap: () => void;
   flushTaps: () => Promise<void>;
   pressTapBoost: () => Promise<void>;
+  alertNotifications: AlertNotificationControls;
   watchAd: (offer: AdOffer) => Promise<void>;
   naturalBreak: (trigger: NaturalBreak) => Promise<void>;
   checkpoint: () => Promise<CommandOutcome>;
@@ -130,6 +133,9 @@ function saveControls(ports: GamePorts, game: { core: Committer; flushTaps: () =
 
 function gameReads(ports: GamePorts, core: Committer) {
   return {
+    getSnapshot: core.snapshots.get,
+    subscribe: core.snapshots.subscribe,
+    subscribeEvents: core.events.subscribe,
     readMarketHistory: (assetId: string) =>
       core.queue.run(() => ports.store.loadAssetHistory(assetId)),
     readActivity: () => core.queue.run(() => ports.store.loadActivity()),
@@ -189,6 +195,17 @@ async function recoveredPurchases(ports: GamePorts, core: Committer): Promise<Ga
   return purchases;
 }
 
+async function awayAlerts(ports: GamePorts, game: { core: Committer; dispatch: Game['dispatch'] }) {
+  const alerts = alertNotifications({
+    ...ports,
+    notifications: ports.notifications,
+    stateNow: () => game.core.snapshots.get().state,
+    dispatch: game.dispatch,
+  });
+  await alerts.returned();
+  return alerts;
+}
+
 async function startGame(ports: GamePorts, opened: Opened): Promise<Game> {
   const core = committer(ports, opened);
   await core.backUp({ revision: opened.state.revision, wallMs: ports.clock.wallMs() });
@@ -200,13 +217,12 @@ async function startGame(ports: GamePorts, opened: Opened): Promise<Game> {
   const { ads, onWarmResume } = adsAroundPlay(ports, { core, boost, offline });
   const checkpoint = () =>
     dispatch({ id: `checkpoint-${ports.createId()}`, command: { type: 'AdvanceTime' } });
+  const alerts = await awayAlerts(ports, { core, dispatch });
   return {
+    alertNotifications: alerts.controls,
     purchases,
     storefront: storefront({ policy: ports.purchasePolicy, purchases, snapshots: core.snapshots }),
     restoreTaxExemption,
-    getSnapshot: core.snapshots.get,
-    subscribe: core.snapshots.subscribe,
-    subscribeEvents: core.events.subscribe,
     dispatch,
     checkpoint,
     flushTaps,
@@ -221,6 +237,7 @@ async function startGame(ports: GamePorts, opened: Opened): Promise<Game> {
       boost,
       ads,
       checkpoint,
+      alerts,
       gate,
       onWarmResume: async (awayMs) => {
         await purchases.recover();

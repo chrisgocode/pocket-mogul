@@ -41,6 +41,12 @@ import { applyPinGoal } from '@/domain/goals';
 import { applyClaimGoals } from '@/domain/goalRewards';
 import { moneyCents } from '@/domain/money';
 import {
+  applyRemovePriceAlert,
+  applySeePriceAlerts,
+  applySetAlertNotifications,
+  applySetPriceAlert,
+} from '@/domain/priceAlerts';
+import {
   applyBuyProperty,
   applySellProperty,
   applySetRentalStatus,
@@ -63,6 +69,7 @@ import {
   collectionEconomy,
   downturnEconomy,
   goalRules,
+  marketEconomy,
   propertyEconomy,
   tradeEconomy,
 } from './economy';
@@ -163,6 +170,12 @@ const COMMAND_HANDLERS: CommandHandlers = {
     applyExecuteTrade(state, { ...command, economy: tradeEconomy(content, state) }),
   SetWatchlist: (state, command, content) =>
     applySetWatchlist(state, { ...command, economy: tradeEconomy(content, state) }),
+  SetPriceAlert: (state, command, content) =>
+    applySetPriceAlert(state, { ...command, instruments: marketEconomy(content).instruments }),
+  RemovePriceAlert: (state, command) => applyRemovePriceAlert(state, command),
+  SeePriceAlerts: (state) => applySeePriceAlerts(state),
+  SetAlertNotifications: (state, command) =>
+    applySetAlertNotifications(state, command.notifications),
   RecordAdReward: (state, command) => applyRecordAdReward(state, command),
   ActivateBoost: (state, _command, content) => applyActivateBoost(state, content.economy.boost),
   ClaimGoals: (state, command, content) =>
