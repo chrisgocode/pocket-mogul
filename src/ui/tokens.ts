@@ -109,6 +109,7 @@ export const feedback = {
 const numeric: TextStyle = { fontVariant: ['tabular-nums'] };
 
 export const type = {
+  hero: { fontSize: 44, lineHeight: 50, fontWeight: '800', ...numeric },
   display: { fontSize: 30, lineHeight: 36, fontWeight: '800', ...numeric },
   title: { fontSize: 18, lineHeight: 24, fontWeight: '800' },
   heading: { fontSize: 15, lineHeight: 20, fontWeight: '700' },

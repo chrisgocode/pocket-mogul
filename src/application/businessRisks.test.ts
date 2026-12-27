@@ -72,13 +72,14 @@ describe('incidents while away (BUS16, UX05)', () => {
     const struck = newestIncidents.map(
       (_, index) => newestIncidents[newestIncidents.length - 1 - index]!,
     );
-    expect(summary?.incidents.length).toBeGreaterThan(0);
-    expect(summary?.incidents.map(({ title, detail }) => ({ title, detail }))).toEqual(
-      struck.map((entry) => {
-        const { title, detail } = activityRow(entry, content);
-        return { title, detail: detail.replace(/^.+? · /, '') };
-      }),
-    );
-    expect(summary?.incidents[0]?.title).toMatch(/^Vending Machine: /);
+    const logged = struck.map((entry) => {
+      const { title, detail } = activityRow(entry, content);
+      return { title, detail: detail.replace(/^.+? · /, '') };
+    });
+    expect(logged.length).toBeGreaterThan(0);
+    expect(summary?.stories).toHaveLength(logged.length);
+    const told = summary?.stories.map(({ title, detail }) => `${title} ${detail}`);
+    expect(new Set(told)).toEqual(new Set(logged.map(({ title, detail }) => `${title} ${detail}`)));
+    expect(summary?.stories[0]?.title).toMatch(/^Vending Machine: /);
   });
 });

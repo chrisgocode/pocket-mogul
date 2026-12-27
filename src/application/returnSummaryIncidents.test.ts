@@ -26,11 +26,13 @@ describe('Return summary incidents', () => {
         key: 'vending:1',
         title: 'Vending Machine: Vandalism ×3',
         detail: 'Cost $600.50 from its treasury',
+        lossCents: dollars('600.50'),
       },
       {
         key: 'vending:2',
         title: 'Vending Machine: Breakdown',
         detail: 'Capacity down 30% for 4 days',
+        lossCents: dollars('0'),
       },
     ]);
   });
