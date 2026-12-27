@@ -35,6 +35,7 @@ import {
 } from '@/domain/collection/commands';
 import { applyDismissCoachMark } from '@/domain/coachMarks';
 import type { CommandResult, GameCommand } from '@/domain/commands';
+import { applyDismissAccountant, applyHireAccountant } from '@/domain/accountant';
 import { applyAnswerDownturn } from '@/domain/downturns';
 import type { GameState } from '@/domain/gameState';
 import { applyPinGoal } from '@/domain/goals';
@@ -176,6 +177,8 @@ const COMMAND_HANDLERS: CommandHandlers = {
   SeePriceAlerts: (state) => applySeePriceAlerts(state),
   SetAlertNotifications: (state, command) =>
     applySetAlertNotifications(state, command.notifications),
+  HireAccountant: (state, _command, content) => applyHireAccountant(state, content.accountant),
+  DismissAccountant: (state) => applyDismissAccountant(state),
   RecordAdReward: (state, command) => applyRecordAdReward(state, command),
   ActivateBoost: (state, _command, content) => applyActivateBoost(state, content.economy.boost),
   ClaimGoals: (state, command, content) =>

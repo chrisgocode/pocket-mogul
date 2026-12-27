@@ -642,6 +642,10 @@ _Avoid_: Tax reward, daily payment
 The profit-tax percentage obtained by weighting portions of the player's net worth across wealth bands; it does not charge tax on the assets themselves.
 _Avoid_: Wealth levy, bracket cliff
 
+**Accountant**:
+A hire who reports each Tax return in full for a fee, when cash covers it. They never report nothing.
+_Avoid_: Staff (they work in a business), auto-file, tax advisor
+
 **Tax audit**:
 The one-time check attached to a zero return that can assess the avoided tax and an additional fine.
 _Avoid_: Random recurring penalty, late fee

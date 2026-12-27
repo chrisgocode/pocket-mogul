@@ -53,6 +53,7 @@ export const BASELINE_STATE = {
   dilemmaAnswer: { status: 'none' },
   downturn: { status: 'calm', endedDay: null },
   priceAlerts: { waiting: [], reached: [], notifications: 'off' },
+  accountant: { status: 'none', filings: [] },
   entitlements: {},
   adRewards: {
     dayKey: '',

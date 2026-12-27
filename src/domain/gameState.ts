@@ -15,6 +15,7 @@ import type { DividendAccrual } from './dividends';
 import { NO_GOAL_PROGRESS, type GoalProgress } from './goals';
 import { freshMarket, type MarketState } from './market';
 import { moneyCents, type MoneyCents } from './money';
+import { NO_ACCOUNTANT, type Accountant } from './accountantRules';
 import { NO_PRICE_ALERTS, type PriceAlerts } from './priceAlertRules';
 import { NO_RICH_LIST, type RichList } from './richList';
 import type { Position } from './tradeQuotes';
@@ -108,6 +109,7 @@ export type GameState = {
   readonly dilemmaAnswer: DilemmaAnswer;
   readonly downturn: Downturn;
   readonly priceAlerts: PriceAlerts;
+  readonly accountant: Accountant;
   readonly adRewards: AdRewards;
   readonly entitlements: Entitlements;
   readonly activity: ActivityLog;
@@ -127,6 +129,7 @@ const INITIAL_ADDITIONS = {
   dilemmaAnswer: NO_DILEMMA_ANSWER,
   downturn: NO_DOWNTURN,
   priceAlerts: NO_PRICE_ALERTS,
+  accountant: NO_ACCOUNTANT,
 };
 
 export function freshGameState(start: {
