@@ -18,6 +18,7 @@ import { goals, ranks, reviewPromptClaimedGoals } from './economy-goals';
 import { moguls } from './economy-rich-list';
 import { businessSynergies } from './economy-synergies';
 import { businessDilemmas } from './economy-dilemmas';
+import { investors } from './economy-investors';
 import { withMechanics } from './mechanicUpgrade';
 import type { ContentInput } from './schema';
 
@@ -37,6 +38,7 @@ export const economyV2 = {
   }),
   synergies: businessSynergies,
   dilemmas: businessDilemmas,
+  investors,
   collection,
   goals,
   ranks,

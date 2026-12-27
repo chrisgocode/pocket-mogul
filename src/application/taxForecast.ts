@@ -1,5 +1,6 @@
 import { businessTaxSource } from '@/domain/tax/sources';
 import type { Content } from '@/content';
+import { ownerShares } from '@/domain/business/ownerShares';
 import { quoteBusinessDay } from '@/domain/business/core';
 import type { GameState } from '@/domain/gameState';
 import { moneyCents } from '@/domain/money';
@@ -18,7 +19,7 @@ export function businessTaxForecast(
   const economy = businessEconomy(request.content);
   const definition = economy.catalog.find((b) => b.id === request.businessId);
   if (owned === undefined || definition === undefined) return undefined;
-  const shares = owned.listing.status === 'private' ? TAX_SHARES : owned.listing.sharesHeld;
+  const shares = ownerShares(owned);
   const profit =
     owned.status === 'closed'
       ? 0n

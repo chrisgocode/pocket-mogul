@@ -1,3 +1,4 @@
+import { ownerShares } from '@/domain/business/ownerShares';
 import { requireTaxBasis } from './basis';
 
 import {
@@ -89,8 +90,19 @@ function businessCommand(
       basis,
     });
   }
-  if (command.type === 'GoPublic') return state;
-  return businessOperatingCommand(state, step);
+  return ownershipCommand(state, step);
+}
+
+function ownershipCommand(
+  state: GameState,
+  step: { before: GameState; command: GameCommand; economy: TaxCommandEconomy },
+): GameState {
+  const { command, before } = step;
+  if (command.type === 'GoPublic' || command.type === 'AcceptInvestor') return state;
+  if (command.type !== 'BuyOutInvestor') return businessOperatingCommand(state, step);
+  const source = businessTaxSource(command.businessId);
+  const amount = basisBalance(state, source) + before.cashCents - state.cashCents;
+  return setBasis(state, { source, amount });
 }
 
 function businessOperatingCommand(
@@ -106,7 +118,7 @@ function businessOperatingCommand(
   if (old === undefined || next === undefined) return state;
   const profit =
     next.treasuryCents - old.treasuryCents + next.capitalizedSpendCents - old.capitalizedSpendCents;
-  const shares = old.listing.status === 'listed' ? old.listing.sharesHeld : TAX_SHARES;
+  const shares = ownerShares(old);
   const denominator = TAX_SHARES * BigInt(step.economy.dayMs);
   const tax = recordTaxReceipt(state.tax, {
     source,

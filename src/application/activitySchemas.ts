@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { DECISIONS, type ActivityEntry } from '@/domain/activity';
-import { parseMoneyCents, parseQuantityMicrounits } from '@/domain/money';
+import { moneyCents, parseMoneyCents, parseQuantityMicrounits } from '@/domain/money';
 
 const cents = z
   .string()
@@ -67,6 +67,7 @@ const activityEvent = z.discriminatedUnion('kind', [
     decision: z.enum(DECISIONS),
     assetId,
     treasuryChangeCents: cents,
+    cashChangeCents: cents.default(moneyCents(0)),
   }),
   z.object({ kind: z.literal('dividend'), cashChangeCents: cents }),
   z.object({

@@ -1,5 +1,6 @@
 import { valuationCents } from '@/domain/business/valuation';
 import { listedSaleCents } from '@/domain/business/listings';
+import { ownerShares } from '@/domain/business/ownerShares';
 import { TOTAL_SHARES, type Listing } from '@/domain/business/listingState';
 import { moneyCents } from '@/domain/money';
 import type { Business, Content } from '@/content';
@@ -88,6 +89,7 @@ export type PriceLevelOption = {
 
 export type BusinessSale = {
   readonly listed?: boolean;
+  readonly investorPercent: number;
   readonly proceedsCents: MoneyCents;
   readonly spendCents: MoneyCents;
   readonly treasuryCents: MoneyCents;
@@ -245,6 +247,7 @@ function ownedDetail(business: Business, context: DetailContext): DetailCore {
     ...mechanicViews(context),
     deals: selectDeals({ ...context, business }),
     sale: {
+      investorPercent: owned.investor.status === 'partner' ? owned.investor.sharePercent : 0,
       proceedsCents: saleProceedsCents(owned, rules),
       spendCents: owned.capitalizedSpendCents,
       treasuryCents: owned.treasuryCents,
@@ -280,10 +283,7 @@ export function selectBusinessDetail(
     sale: {
       ...detail.sale,
       listed: owned.listing.status === 'listed',
-      treasuryCents:
-        owned.listing.status === 'listed'
-          ? moneyCents((owned.treasuryCents * owned.listing.sharesHeld) / TOTAL_SHARES)
-          : owned.treasuryCents,
+      treasuryCents: moneyCents((owned.treasuryCents * ownerShares(owned)) / TOTAL_SHARES),
       proceedsCents:
         listedSaleCents(owned, state, content.economy.market.stocks.feeBps) ??
         detail.sale.proceedsCents,

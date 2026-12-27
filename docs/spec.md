@@ -94,7 +94,7 @@ Example: level 2 pays $2 per tap; while boosted it pays $10. The boost affects t
 
 ## 5 Businesses
 
-Requirement IDs BUS01 through BUS23. Each business is a small management game that runs on one shared core: units serve customers at a price the player sets, staff and upgrades move demand, capacity and costs, and profit lands in the business's own treasury. Every business adds a mechanic of its own (5.9). Properties keep the simpler model in Section 8.
+Requirement IDs BUS01 through BUS24. Each business is a small management game that runs on one shared core: units serve customers at a price the player sets, staff and upgrades move demand, capacity and costs, and profit lands in the business's own treasury. Every business adds a mechanic of its own (5.9). Properties keep the simpler model in Section 8.
 
 ### 5.1 Catalog and tiers
 
@@ -333,6 +333,17 @@ BUS23: Now and then a business asks the player for a decision (#230). Figures an
 - A profit change (the aftermath) starts with the answer's settlement, scales a profit and never a loss, stacks with a Rush day, and ends at the start of its last business day. A new aftermath replaces one still running at that business. It applies offline the same way.
 - The open dilemma sits last under Needs attention, in Earn's Alerts sheet, and at the top of the business's page. After an answer, the page shows what happened until the period ends.
 - The save gains a top-level `dilemmaAnswer` ("none" by default), an `aftermath` map by business and a `decisionEntries` activity count (no schema bump).
+
+### 5.13 Investors
+
+BUS24: From stage 2 (Local) an open private business has one offer from a fictional investor (#232): cash for its treasury, for a share of what the business pays out. Six investors, their shares (10 to 30 percent) and prices live in `src/content/economy-investors.ts`; the save seed picks which one asks at each business.
+
+- The offer is the share's part of ten days of normal profit (the sector multiple in Section 12, without the treasury) times the investor's price, 110 to 140 percent. It moves only when the business's normal profit does. A deal quoted at another amount is refused as stale.
+- After the deal the investor receives their share of every automatic payout and every withdrawal, each with its own carried remainder. The player's cash rate, net worth, sale proceeds and tax all count the player's part only. The confirmation states what the player keeps and the change to their cash rate.
+- The player can buy the share back from cash at any time, for the greater of 110 percent of what the investor put in and the share's part of ten days of profit now. The investor also leaves with their share of the treasury. A business gets no second offer.
+- A business with an investor can't go public until they are bought out.
+- The cash raised is capital, not income, so it is not taxed; the buy-back price adds to the business's tax basis. Buying back is an investment, so it is blocked while tax debt restricts the player.
+- The save gains an `investor` map by business (no schema bump).
 
 ## 6 Fictional stocks
 
@@ -1114,3 +1125,4 @@ Owner decisions that changed this specification. Each entry links the planning t
 - 2026-12-27, [Showroom](https://github.com/chrisgocode/pocket-mogul/issues/229): the Collection's long list of owned pieces moved into one page per category, because sixty stacked cards hid the artwork and the gaps. Selling and showing a piece work as before, from its room. (Section 8.)
 - 2026-12-27, [Business dilemmas](https://github.com/chrisgocode/pocket-mogul/issues/230), implementation choices: the question is derived from the save seed and the clock instead of being stored, so nothing accrues while the app is closed and only the answer is saved. Answering is a business command, so its treasury change enters the tax ledger like any other. The income a player already earns is unchanged until they pick a choice, so `economyVersion` stays at 2. (Sections 5.12, 14.)
 - 2026-12-27, [Rich List buyouts](https://github.com/chrisgocode/pocket-mogul/issues/231), implementation choices: the income is credited to the existing business source instead of a new one, which keeps the return summary, activity groups and telemetry unchanged; the tax ledger still names each company. The 600-minute payback sits above the slowest property (about 7.4 hours) and business (about 4.2 hours). Nothing changes for a player who buys nothing, so `economyVersion` stays at 2. (Sections 9, 14.)
+- 2026-12-27, [Investor offers](https://github.com/chrisgocode/pocket-mogul/issues/232), implementation choices: the offer is always open instead of timed, because it is a trade-off and not an event. Withdrawals are shared as well as payouts; otherwise setting the payout to 0 and withdrawing by hand would take the investor's money. One function (`ownerShares`) now answers what part of a business is the player's, listed or not. (Sections 5.13, 12.)

@@ -5,6 +5,7 @@ import { NO_VENDING, type VendingOperation } from '@/domain/business/vendingRule
 import { NO_BAKERY, type BakeryOperation } from '@/domain/business/bakeryRules';
 import { NO_COFFEE_KIOSK, type CoffeeKioskOperation } from '@/domain/business/coffeeKioskRules';
 import { NO_AFTERMATH, type Aftermath } from '@/domain/business/dilemmaRules';
+import { NO_INVESTOR, type InvestorStake } from '@/domain/business/investorRules';
 import { NO_FACTORY, type FactoryOperation } from '@/domain/business/factoryRules';
 import { NO_FOOD_CART, type FoodCartOperation } from '@/domain/business/foodCartState';
 import { NO_GYM, type GymOperation } from '@/domain/business/gymRules';
@@ -34,6 +35,7 @@ export type SavedMechanics = {
   readonly synergies: ByBusiness<readonly string[]>;
   readonly rushDay: ByBusiness<RushDay>;
   readonly aftermath: ByBusiness<Aftermath>;
+  readonly investor: ByBusiness<InvestorStake>;
   readonly takeovers: ByBusiness<Takeovers>;
 };
 
@@ -61,6 +63,7 @@ export function savedMechanics(businesses: readonly OwnedBusiness[]): SavedMecha
     synergies: byBusiness(businesses, (business) => business.synergies),
     rushDay: byBusiness(businesses, (business) => business.rushDay),
     aftermath: byBusiness(businesses, (business) => business.aftermath),
+    investor: byBusiness(businesses, (business) => business.investor),
     takeovers: byBusiness(businesses, (business) => business.takeovers),
   };
 }
@@ -87,6 +90,7 @@ export function loadedMechanicFields(
     synergies: saved(document.synergies, NO_SYNERGIES),
     rushDay: saved(document.rushDay, NO_RUSH_DAY),
     aftermath: saved(document.aftermath, NO_AFTERMATH),
+    investor: saved(document.investor, NO_INVESTOR),
     takeovers: saved(document.takeovers, NO_TAKEOVERS),
   };
 }
@@ -110,6 +114,7 @@ export function withoutMechanicFields<Holder extends Record<MechanicField, unkno
     synergies: _synergies,
     rushDay: _rushDay,
     aftermath: _aftermath,
+    investor: _investor,
     takeovers: _takeovers,
     ...rest
   } = holder;

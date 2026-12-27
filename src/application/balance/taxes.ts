@@ -1,4 +1,5 @@
 import type { Content } from '@/content';
+import { ownerShares } from '@/domain/business/ownerShares';
 import type { GameCommand } from '@/domain/commands';
 import type { GameState } from '@/domain/gameState';
 import { moneyCents } from '@/domain/money';
@@ -33,7 +34,7 @@ function debtWithdrawal(
 ): GameCommand | undefined {
   if (state.tax.status !== 'active') return undefined;
   const shortfall = debtCents(state.tax) - state.cashCents;
-  const shares = business.listing.status === 'listed' ? business.listing.sharesHeld : TAX_SHARES;
+  const shares = ownerShares(business);
   if (shortfall <= 0n || shares === 0n) return undefined;
   const gross = (shortfall * TAX_SHARES + shares - 1n) / shares;
   const amountCents = moneyCents(gross < business.treasuryCents ? gross : business.treasuryCents);

@@ -48,4 +48,24 @@ describe('Activity rows', () => {
       'Vending Machine: Vandalism',
     ]);
   });
+
+  it('says a cash decision with its cash change alone (BUS24)', () => {
+    const boughtOut: ActivityEntry = {
+      kind: 'decision',
+      decision: 'investor_out',
+      sequence: 1,
+      simulationMs: ABSENCE_MS,
+      assetId: 'vending',
+      treasuryChangeCents: moneyCents(0),
+      cashChangeCents: dollars('-264'),
+    };
+    expect(activityRows([boughtOut], content)).toEqual([
+      {
+        key: '1',
+        title: 'Bought out the investor in Vending Machine',
+        detail: 'Day 1, 00:10',
+        cashChangeCents: dollars('-264'),
+      },
+    ]);
+  });
 });

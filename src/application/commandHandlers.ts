@@ -25,6 +25,7 @@ import {
   applyUpgradeStage,
 } from '@/domain/business/growthCommands';
 import { applyAnswerDilemma } from '@/domain/business/dilemmaCommands';
+import { applyAcceptInvestor, applyBuyOutInvestor } from '@/domain/business/investorCommands';
 import { applySetInsurance } from '@/domain/business/riskCommands';
 import { applyMakeTakeoverOffer } from '@/domain/business/takeoverCommands';
 import {
@@ -110,6 +111,18 @@ const COMMAND_HANDLERS: CommandHandlers = {
       ...command,
       economy: businessEconomy(content),
       rules: content.dilemmas,
+    }),
+  AcceptInvestor: (state, command, content) =>
+    applyAcceptInvestor(state, {
+      ...command,
+      economy: businessEconomy(content),
+      rules: content.investors,
+    }),
+  BuyOutInvestor: (state, command, content) =>
+    applyBuyOutInvestor(state, {
+      ...command,
+      economy: businessEconomy(content),
+      rules: content.investors,
     }),
   MakeTakeoverOffer: withEconomy(applyMakeTakeoverOffer),
   GoPublic: (state, command, content) =>
@@ -210,6 +223,7 @@ const INVESTMENTS = new Set<GameCommand['type']>([
   'UpgradeWallet',
   'HireStaff',
   'GoPublic',
+  'BuyOutInvestor',
   'MakeTakeoverOffer',
   ...FLAGSHIP_INVESTMENTS,
 ]);
