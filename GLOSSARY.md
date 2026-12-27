@@ -362,6 +362,10 @@ _Avoid_: Contract (that is a Delivery Company's), Bulk order (that is a Manufact
 The Space Launch Company's stage 5 (Global) signature upgrade, paid once from the Treasury: it adds 50 percent capacity.
 _Avoid_: Recovery, relaunch
 
+**Empire page**:
+The read-only overview under Businesses: every Synergy, what each missing business would unlock, and which companies can go public.
+_Avoid_: Portfolio (that is the investments view)
+
 **Synergy**:
 A small bonus one business gets while the player also owns a named partner business: more customers, more capacity or a lower cost per customer. It starts and ends at the day boundary after the partner is bought or sold. Each pair has a Synergy in both directions.
 _Avoid_: Combo, bonus, link, perk (that is a collection set's)

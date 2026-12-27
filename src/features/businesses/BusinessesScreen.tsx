@@ -3,6 +3,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { selectBusinesses, type BusinessOffer, type TierView } from '@/application/businessesView';
 import { getContent } from '@/content';
 import type { GameCommand } from '@/domain/commands';
+import { EmpireLink } from '@/features/empire/EmpireLink';
 import { useGameSnapshot } from '@/features/game/GameContext';
 import { useGameAction } from '@/features/game/useGameAction';
 import { TutorialHint } from '@/features/tutorial/TutorialHint';
@@ -45,6 +46,7 @@ export function BusinessesScreen() {
   return (
     <Screen tone="businesses">
       <BusinessSummary />
+      <EmpireLink />
       <TutorialHint steps={BUSINESS_STEPS} />
       <BusinessBrowser
         key={tier ?? 'default'}
