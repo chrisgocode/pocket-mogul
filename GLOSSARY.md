@@ -474,6 +474,14 @@ _Avoid_: Series, bundle (that is a purchase)
 What a finished Set gives while all five pieces are held: more tap income, or a better return on Collection sales.
 _Avoid_: Bonus, boost (that is the Tap Boost), synergy (that is between businesses)
 
+**Showroom**:
+The grid of Rooms at the top of the Collection.
+_Avoid_: Gallery (that is one Room), museum
+
+**Room**:
+One category's page in the Showroom: the pieces held and the pieces still to find.
+_Avoid_: Shelf (that is the row on Profile), category page
+
 **Showpiece**:
 The one held piece the player has put on show. It appears on Earn and on the Collection shelf on Profile.
 _Avoid_: Featured piece, favourite

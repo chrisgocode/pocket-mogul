@@ -14,6 +14,7 @@ export const collection = {
     {
       id: 'art',
       name: 'Art',
+      room: 'The Gallery',
       valueNote: 'Swings with taste',
       swingBps: 2500,
       swingDays: 3,
@@ -26,6 +27,7 @@ export const collection = {
     {
       id: 'cars',
       name: 'Cars',
+      room: 'The Garage',
       valueNote: 'Dips, then climbs',
       swingBps: 800,
       swingDays: 4,
@@ -39,6 +41,7 @@ export const collection = {
     {
       id: 'watches',
       name: 'Watches',
+      room: 'The Watch Room',
       valueNote: 'Holds its value',
       swingBps: 300,
       swingDays: 6,
@@ -51,6 +54,7 @@ export const collection = {
     {
       id: 'yachts',
       name: 'Yachts',
+      room: 'The Harbor',
       valueNote: 'Loses value slowly',
       swingBps: 500,
       swingDays: 6,
@@ -63,6 +67,7 @@ export const collection = {
     {
       id: 'wine',
       name: 'Wine and spirits',
+      room: 'The Cellar',
       valueNote: 'Climbs with age',
       swingBps: 200,
       swingDays: 6,
@@ -75,6 +80,7 @@ export const collection = {
     {
       id: 'curiosities',
       name: 'Curiosities',
+      room: 'The Cabinet',
       valueNote: 'Jumps now and then',
       swingBps: 3000,
       swingDays: 12,
