@@ -1,6 +1,13 @@
 import path from 'node:path';
 
+import {
+  bundlesDevMenu,
+  devMenuFile,
+  EMPTY_DEV_MENU,
+  TESTFLIGHT_DEV_MENU,
+} from './bundling/devMenuGate.mts';
 import { redirectedModule } from './bundling/nativeBundleRedirects.mts';
+import eas from './eas.json';
 import config from './metro.config.mts';
 
 const APP_FILE = path.join(__dirname, 'src', 'app', 'index.tsx');
@@ -78,5 +85,24 @@ describe('bundled stand-ins', () => {
     const { PurchasesCommon } = await import('./bundling/revenueCatBrowserModeUnavailable.js');
     for (const call of Object.values(PurchasesCommon))
       expect(call).toThrow('RevenueCat browser mode is not bundled');
+  });
+});
+
+describe('dev menu', () => {
+  const sandbox = eas.build.sandbox.env;
+
+  it('is bundled only when the TestFlight build asks for it', () => {
+    expect(devMenuFile(EMPTY_DEV_MENU, sandbox)).toBe(TESTFLIGHT_DEV_MENU);
+    expect(devMenuFile(APP_FILE, sandbox)).toBe(APP_FILE);
+    for (const environment of [{}, { DEV_MENU: '' }, { DEV_MENU: '1' }, { DEV_MENU: 'true' }])
+      expect(devMenuFile(EMPTY_DEV_MENU, environment)).toBe(EMPTY_DEV_MENU);
+  });
+
+  it('is never asked for by the production build, and stops one that does', () => {
+    expect(JSON.stringify(eas.build.production)).not.toContain('DEV_MENU');
+    expect(() => bundlesDevMenu({ ...sandbox, EAS_BUILD_PROFILE: 'production' })).toThrow(
+      'DEV_MENU must never be set for the production build profile',
+    );
+    expect(bundlesDevMenu({ ...sandbox, EAS_BUILD_PROFILE: 'sandbox' })).toBe(true);
   });
 });

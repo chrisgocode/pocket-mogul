@@ -16,7 +16,7 @@ import { openSqlSaveStore } from '@/infrastructure/sqlSaveStore';
 
 import { reachStartupStep } from './startupProgress';
 
-const SAVE_DATABASE_NAME = 'pocket-mogul.db';
+export const SAVE_DATABASE_NAME = 'pocket-mogul.db';
 const DEVELOPMENT_TELEMETRY_EVENTS_KEPT = 500;
 
 const developmentTelemetry = __DEV__

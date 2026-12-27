@@ -982,6 +982,16 @@ Define a TelemetryPort with a no-op production default and a local development e
 
 Tax-aware balance measurements for honest, evasive and exempt policies are recorded in [tax-balance-report.md](tax-balance-report.md), using the existing purchase/management/offline scenarios. Ordinary payback policy remains the same gross-profit heuristic for comparison. One seeded run is reproducible evidence, not a statistical proof of audit balance.
 
+### Dev menu
+
+DEV01: TestFlight builds have a dev menu at the bottom of Settings. It adds cash, skips time, starts a downturn, reopens the current dilemma, resets ad limits and first-visit tips, and names the running build. An App Store build has none. Three separate gates keep it that way, and each fails closed:
+
+- **The code is not in the store bundle.** `src/features/devMenu/DevMenuSection.tsx` renders nothing. Metro swaps in the real section only when `DEV_MENU=testflight`, which only the `sandbox` build profile and preview updates set. A build with any other profile that sets it stops. CI exports both bundles and searches them for the menu.
+- **The build must listen on the `preview` channel.** The channel is part of the native app, so a TestFlight bundle published to production by mistake shows nothing.
+- **The install must come from TestFlight.** Apple's `AppTransaction` must report the sandbox store, so a sandbox build released by mistake shows nothing. An unreadable answer counts as no.
+
+There is no route, link or gesture for it. Each change closes the open sheets, edits the saved document and restarts the game, so the engine has no developer commands. (iOS refuses to present the return summary while a sheet from before the restart is still up.) Importing its code from anywhere else would put it in the store bundle and fail that CI search.
+
 ## 18 Acceptance criteria and critical tests
 
 | ID | Scenario | Required outcome |
@@ -1168,3 +1178,4 @@ Owner decisions that changed this specification. Each entry links the planning t
 - 2026-12-27, [Help guide](https://github.com/chrisgocode/pocket-mogul/issues/236), implementation choices: the topics are code and not a content table, because each sentence is built around typed figures and the compiler then catches a renamed rule. Opening the guide is never forced and it grants nothing. (Section 9.)
 - 2026-12-27, [Board seats](https://github.com/chrisgocode/pocket-mogul/issues/237), implementation choices: a seat is derived from the holding and never stored, so it can't disagree with it. The salary is fixed on the starting price, so it doesn't move with the quote and a rate is constant between trades. It is credited like a mogul company's income (UX03e). Share counts put a first seat between about $9,000 and $170 million. A seat pays back its shares in 33 to 50 market hours, slower than any business, property or mogul company, and the shares can still be sold. It ships in economy 3, so time owed under economy 2 pays no salaries. (Sections 6, 12, 14.)
 - 2026-12-27, [Business paths](https://github.com/chrisgocode/pocket-mogul/issues/238), implementation choices: a path acts through the downturn's own profit factor instead of a new one, so the two can't disagree about when a downturn applies. The three averages are kept within a point of each other by a test, because a best path would be no choice. Switching from boom and bust to recession-proof for a downturn and back costs twelve days of profit and gains between nine and thirteen and a half, so staying on one path is as good. (Sections 5.14, 5.15, 14.)
+- 2026-12-27, TestFlight dev menu (owner request): testers need to reach late-game systems, but no player may. The menu is left out of the store bundle at build time instead of being hidden by a flag, and two checks at run time cover a bundle or build that reaches players by mistake. Skipping time moves the save's last check-in back, so it settles as ordinary time away under the offline limit. No save or economy change. (Section 17.)

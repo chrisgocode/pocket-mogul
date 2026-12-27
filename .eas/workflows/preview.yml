@@ -53,6 +53,8 @@ jobs:
     needs: [find_build]
     if: ${{ needs.find_build.outputs.build_id }}
     environment: preview
+    env:
+      DEV_MENU: testflight
     params:
       platform: ios
       channel: preview

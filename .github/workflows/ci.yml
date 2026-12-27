@@ -102,6 +102,18 @@ jobs:
         env:
           PLATFORM: ${{ matrix.platform }}
 
+      - name: Require no dev menu in the store bundle
+        run: bun run dev-menu:check absent "$RUNNER_TEMP/export"
+
+      - name: Bundle ${{ matrix.platform }} for TestFlight
+        run: bunx expo export --platform "$PLATFORM" --output-dir "$RUNNER_TEMP/testflight"
+        env:
+          PLATFORM: ${{ matrix.platform }}
+          DEV_MENU: testflight
+
+      - name: Require the dev menu in the TestFlight bundle
+        run: bun run dev-menu:check present "$RUNNER_TEMP/testflight"
+
   workflow-security:
     name: Workflow security
     runs-on: ubuntu-latest

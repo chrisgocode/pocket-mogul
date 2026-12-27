@@ -241,7 +241,8 @@ merge the release PR
 
 - **Version:** release-please picks the next version from the commits since the last release (`feat` raises the minor version, `fix` and `perf` the patch, a `!` or `BREAKING CHANGE` the major) and writes it to `app.json`, `package.json` and `CHANGELOG.md`. PR titles must follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), because the squashed commit takes the title.
 - **Sandbox builds** set `APP_VERSION_TRACK` in `eas.json`, so `app.config.ts` gives them the patch after `app.json`'s version. They land in a version Apple hasn't closed, even after the last release is approved. The fingerprint ignores versions, so this doesn't change it.
-- **App Review:** you still submit by hand. In App Store Connect, attach the build from the Store release run (its build number is on the Expo run page), paste What's New and submit. **Never attach a sandbox build:** it listens on the `preview` channel.
+- **Dev menu:** sandbox builds and preview updates set `DEV_MENU=testflight`, which adds the dev menu to Settings. Store builds don't contain it, and CI checks both bundles (spec DEV01). Check an export yourself with `bun run dev-menu:check absent <export folder>`.
+- **App Review:** you still submit by hand. In App Store Connect, attach the build from the Store release run (its build number is on the Expo run page), paste What's New and submit. **Never attach a sandbox build:** it listens on the `preview` channel and contains the dev menu's code.
 - Nothing reaches players from a merge, and production updates start only by hand (below).
 - **If the store release didn't start** (for example, Expo was down), run it again: `bunx eas-cli@latest workflow:run .eas/workflows/store-release.yml --ref v1.1.0 -F tag=v1.1.0`.
 

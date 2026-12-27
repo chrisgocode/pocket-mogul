@@ -13,7 +13,8 @@
       "environment": "preview",
       "channel": "preview",
       "env": {
-        "APP_VERSION_TRACK": "next-patch"
+        "APP_VERSION_TRACK": "next-patch",
+        "DEV_MENU": "testflight"
       }
     },
     "production": {
