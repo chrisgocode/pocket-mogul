@@ -1,5 +1,6 @@
 import { selectPortfolio } from '@/application/portfolioView';
 import { getContent } from '@/content';
+import { DividendsLink } from '@/features/dividends/DividendsLink';
 import { useGameSnapshot } from '@/features/game/GameContext';
 import { formatCashChange } from '@/features/game/priceFormat';
 import { DetailLine } from '@/ui/DetailLine';
@@ -29,6 +30,7 @@ export function PortfolioScreen() {
       <ProfileLinks />
       <ProfileIncome />
       <RichListLink />
+      <DividendsLink />
       <CollectionShelf />
       <SegmentedControl
         options={VIEWS.map((label) => ({ value: label, label }))}
