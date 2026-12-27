@@ -1,5 +1,29 @@
 # Changelog
 
+## [1.3.0](https://github.com/chrisgocode/pocket-mogul/compare/v1.2.0...v1.3.0) (2026-12-27)
+
+
+### Features
+
+* a How to play guide ([#236](https://github.com/chrisgocode/pocket-mogul/issues/236)) ([#249](https://github.com/chrisgocode/pocket-mogul/issues/249)) ([9bd927d](https://github.com/chrisgocode/pocket-mogul/commit/9bd927d0a423cdf29ddac2fd15850f4d31849263))
+* add a Dividends page with income by stock ([#228](https://github.com/chrisgocode/pocket-mogul/issues/228)) ([#241](https://github.com/chrisgocode/pocket-mogul/issues/241)) ([919dde0](https://github.com/chrisgocode/pocket-mogul/commit/919dde092b04daa37e612944350e7d6af833c898))
+* add an Empire page with every synergy and IPO-ready company ([#227](https://github.com/chrisgocode/pocket-mogul/issues/227)) ([#240](https://github.com/chrisgocode/pocket-mogul/issues/240)) ([cb470c5](https://github.com/chrisgocode/pocket-mogul/commit/cb470c538827604e7c4f71388f19aa4ca0c457f1))
+* an accountant who files tax returns ([#235](https://github.com/chrisgocode/pocket-mogul/issues/235)) ([#248](https://github.com/chrisgocode/pocket-mogul/issues/248)) ([6a98de6](https://github.com/chrisgocode/pocket-mogul/commit/6a98de656a0a92c0aad5087bd514310a8d347ce7))
+* ask players to make calls at their businesses ([#230](https://github.com/chrisgocode/pocket-mogul/issues/230)) ([#243](https://github.com/chrisgocode/pocket-mogul/issues/243)) ([c38b20e](https://github.com/chrisgocode/pocket-mogul/commit/c38b20e12b9badc065e3d769f49d8f5ae1cbeb29))
+* board seats for large stock holdings ([#237](https://github.com/chrisgocode/pocket-mogul/issues/237)) ([#250](https://github.com/chrisgocode/pocket-mogul/issues/250)) ([933b355](https://github.com/chrisgocode/pocket-mogul/commit/933b35532ebaec1cfa4d2f5a86c686d59647d739))
+* business paths for good times and downturns ([#251](https://github.com/chrisgocode/pocket-mogul/issues/251)) ([49d4fa8](https://github.com/chrisgocode/pocket-mogul/commit/49d4fa8f323601bca57c0d233fc96361f642f158))
+* buy out the moguls you pass on the Rich List ([#231](https://github.com/chrisgocode/pocket-mogul/issues/231)) ([#244](https://github.com/chrisgocode/pocket-mogul/issues/244)) ([93cbe93](https://github.com/chrisgocode/pocket-mogul/commit/93cbe932cb0e23e0aa375fa6c40fe187e0edf595))
+* downturns that cut business profit until they pass ([#233](https://github.com/chrisgocode/pocket-mogul/issues/233)) ([#246](https://github.com/chrisgocode/pocket-mogul/issues/246)) ([cbe739f](https://github.com/chrisgocode/pocket-mogul/commit/cbe739f55d773e9f95ad977b8ff7b6a9492c4bd7))
+* lead the return screen with one total and a next step ([#226](https://github.com/chrisgocode/pocket-mogul/issues/226)) ([#239](https://github.com/chrisgocode/pocket-mogul/issues/239)) ([c102c2c](https://github.com/chrisgocode/pocket-mogul/commit/c102c2c0f6e2ab170397e56ee0e4a96e9bcb1952))
+* price alerts for stocks and coins ([#234](https://github.com/chrisgocode/pocket-mogul/issues/234)) ([#247](https://github.com/chrisgocode/pocket-mogul/issues/247)) ([14458ca](https://github.com/chrisgocode/pocket-mogul/commit/14458caaf0eb983a8465161ddce9fac2b4635d2f))
+* take an investor's offer before going public ([#232](https://github.com/chrisgocode/pocket-mogul/issues/232)) ([#245](https://github.com/chrisgocode/pocket-mogul/issues/245)) ([d303496](https://github.com/chrisgocode/pocket-mogul/commit/d3034966c0bcb4c19aa5f63325ced0e3c0eee2f1))
+* turn the Collection into a showroom with a room per category ([#229](https://github.com/chrisgocode/pocket-mogul/issues/229)) ([#242](https://github.com/chrisgocode/pocket-mogul/issues/242)) ([55d01ef](https://github.com/chrisgocode/pocket-mogul/commit/55d01ef372d702c786a358ec9ae16a167564595f))
+
+
+### Bug Fixes
+
+* keep the current screen showing behind sheets instead of white ([#221](https://github.com/chrisgocode/pocket-mogul/issues/221)) ([6bd9ff7](https://github.com/chrisgocode/pocket-mogul/commit/6bd9ff7e087646d968bcc6c3ceb3e6a3888e7d54))
+
 ## [1.2.0](https://github.com/chrisgocode/pocket-mogul/compare/v1.1.1...v1.2.0) (2026-12-11)
 
 
