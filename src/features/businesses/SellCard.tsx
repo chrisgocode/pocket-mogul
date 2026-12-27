@@ -6,6 +6,15 @@ import { Card } from '@/ui/Card';
 import { AppText } from '@/ui/Typography';
 import { useMoneyFormat } from '@/features/game/useMoneyFormat';
 
+function sellNote(sale: BusinessSale, returnPercent: number): string {
+  if (sale.listed === true)
+    return 'Pays your stake at market price after the stock sell fee. Treasury is already included in that share value.';
+  const worth = `${returnPercent}% of the ${formatMoneyExact(sale.spendCents)} spent on purchase, units and upgrades, plus its ${formatMoneyExact(sale.treasuryCents)} treasury`;
+  return sale.investorPercent > 0
+    ? `Pays ${worth}, less your investor's ${sale.investorPercent}%.`
+    : `Pays ${worth}.`;
+}
+
 export function SellCard({
   name,
   sale,
@@ -21,11 +30,7 @@ export function SellCard({
   return (
     <Card>
       <AppText variant="heading">Sell</AppText>
-      <AppText muted>
-        {sale.listed === true
-          ? 'Pays your stake at market price after the stock sell fee. Treasury is already included in that share value.'
-          : `Pays ${returnPercent}% of the ${formatMoneyExact(sale.spendCents)} spent on purchase, units and upgrades, plus its ${formatMoneyExact(sale.treasuryCents)} treasury.`}
-      </AppText>
+      <AppText muted>{sellNote(sale, returnPercent)}</AppText>
       <Button
         label={`Sell · ${format.shortGain(sale.proceedsCents)}`}
         accessibilityLabel={`Sell ${name}, Sell · ${formatCashChange(sale.proceedsCents)}`}

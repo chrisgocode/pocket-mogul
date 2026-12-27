@@ -11,6 +11,7 @@ import {
 } from './definition';
 import type { OwnedBusiness } from './owned';
 import { serveContracts, type ContractsServed } from './deliveryDemand';
+import { ownerShares, sharesBesideInvestor } from './ownerShares';
 import { withAftermathProfit } from './aftermath';
 import { mechanicDay, type MechanicDay } from './mechanics';
 import { serveWithRush } from './rush';
@@ -275,12 +276,17 @@ export function cashPerMinuteCents(business: OwnedBusiness, pricing: BusinessPri
   const profit = earnedPerDayCents(business, pricing);
   if (business.status === 'closed' || profit <= 0n) return moneyCents(0);
   const perDay = profit * BigInt(business.payoutPercent) * MS_PER_MINUTE;
-  const stake = business.listing.status === 'private' ? TOTAL_SHARES : business.listing.sharesHeld;
-  return moneyCents((perDay * stake) / (PERCENT * BigInt(pricing.rules.dayMs) * TOTAL_SHARES));
+  return moneyCents(
+    (perDay * ownerShares(business)) / (PERCENT * BigInt(pricing.rules.dayMs) * TOTAL_SHARES),
+  );
+}
+
+function ownPart(business: OwnedBusiness, cents: bigint): MoneyCents {
+  return moneyCents((cents * sharesBesideInvestor(business)) / TOTAL_SHARES);
 }
 
 export function carryingValueCents(business: OwnedBusiness): MoneyCents {
-  return moneyCents(business.capitalizedSpendCents + business.treasuryCents);
+  return ownPart(business, business.capitalizedSpendCents + business.treasuryCents);
 }
 
 export function saleProceedsCents(
@@ -288,5 +294,5 @@ export function saleProceedsCents(
   rules: { readonly saleReturnPercent: number },
 ): MoneyCents {
   const spendReturn = (business.capitalizedSpendCents * BigInt(rules.saleReturnPercent)) / PERCENT;
-  return moneyCents(spendReturn + business.treasuryCents);
+  return ownPart(business, spendReturn + business.treasuryCents);
 }

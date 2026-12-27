@@ -1,4 +1,4 @@
-import type { CommandResult } from '@/domain/commands';
+import type { CommandResult, GameErrorCode } from '@/domain/commands';
 import type { GameState } from '@/domain/gameState';
 import type { OwnedBusiness } from './owned';
 import { moneyCents, quantityMicrounits, type QuantityMicrounits } from '@/domain/money';
@@ -14,6 +14,13 @@ import {
 import { listingPrice } from './listings';
 import { valuationCents } from './valuation';
 
+function listingBarrier(owned: OwnedBusiness): GameErrorCode | undefined {
+  if (owned.stage < LISTING_STAGE) return 'STAGE_LOCKED';
+  if (owned.listing.status === 'listed') return 'ALREADY_OWNED';
+  if (owned.investor.status === 'partner') return 'INVESTOR_ABOARD';
+  return owned.status === 'closed' ? 'BUSINESS_CLOSED' : undefined;
+}
+
 export function applyGoPublic(
   state: GameState,
   order: BusinessOrder & {
@@ -24,9 +31,8 @@ export function applyGoPublic(
 ): CommandResult {
   const found = lookUpOwned(state, order);
   if (!found.ok) return found;
-  if (found.owned.stage < LISTING_STAGE) return { ok: false, error: 'STAGE_LOCKED' };
-  if (found.owned.listing.status === 'listed') return { ok: false, error: 'ALREADY_OWNED' };
-  if (found.owned.status === 'closed') return { ok: false, error: 'BUSINESS_CLOSED' };
+  const barrier = listingBarrier(found.owned);
+  if (barrier !== undefined) return { ok: false, error: barrier };
   if (
     !FLOAT_PERCENTS.some((percent) => percent === order.floatPercent) ||
     !/^[A-Z]{3,5}$/.test(order.ticker) ||

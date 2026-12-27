@@ -1,5 +1,7 @@
 import { withTodaysRatePlanned } from './hotelPlan';
 import { listedSaleCents } from './listings';
+import { withInvestorPaid } from './investorPayout';
+import { ownerShares } from './ownerShares';
 import { accumulatedPayouts } from './listingPayout';
 import { listingId, TOTAL_SHARES } from './listingState';
 import type { CommandResult, GameErrorCode } from '@/domain/commands';
@@ -178,21 +180,24 @@ export function applyWithdrawFromTreasury(
   if (!found.ok) return found;
   const { owned } = found;
   if (owned.treasuryCents < order.amountCents) return { ok: false, error: 'INSUFFICIENT_TREASURY' };
-  const shares = owned.listing.status === 'listed' ? owned.listing.sharesHeld : TOTAL_SHARES;
-  const toOwner = moneyCents((order.amountCents * shares) / TOTAL_SHARES);
+  const toOwner = moneyCents((order.amountCents * ownerShares(owned)) / TOTAL_SHARES);
   const outside = moneyCents(order.amountCents - toOwner);
+  const paid = withInvestorPaid(owned, outside);
   return {
     ok: true,
     cashChangeCents: toOwner,
     state: {
       ...withBusiness(state, {
-        ...owned,
+        ...paid,
         treasuryCents: moneyCents(owned.treasuryCents - order.amountCents),
       }),
       cashCents: moneyCents(state.cashCents + toOwner),
-      shareholderPayouts: accumulatedPayouts(state.shareholderPayouts, [
-        { businessId: owned.definitionId, paidCents: outside },
-      ]),
+      shareholderPayouts:
+        owned.listing.status === 'listed'
+          ? accumulatedPayouts(state.shareholderPayouts, [
+              { businessId: owned.definitionId, paidCents: outside },
+            ])
+          : state.shareholderPayouts,
     },
   };
 }

@@ -92,6 +92,8 @@ function fromTreasury(cents: MoneyCents): string {
 
 const DECISION_TITLES: Readonly<Record<Decision, (name: string) => string>> = {
   dilemma: (name) => `You made a call at ${name}`,
+  investor_in: (name) => `${name} took on an investor`,
+  investor_out: (name) => `Bought out the investor in ${name}`,
 };
 
 const DESCRIBERS: Describers = {
@@ -146,8 +148,9 @@ const DESCRIBERS: Describers = {
   }),
   decision: (event, content) => ({
     title: DECISION_TITLES[event.decision](assetName(content, event.assetId)),
-    detail: fromTreasury(event.treasuryChangeCents),
-    cashChangeCents: undefined,
+    ...(event.cashChangeCents === 0n
+      ? { detail: fromTreasury(event.treasuryChangeCents), cashChangeCents: undefined }
+      : { cashChangeCents: event.cashChangeCents }),
   }),
   rental: (event, content) => ({
     title: `${event.rented ? 'Rented out' : 'Stopped renting'} ${assetName(content, event.assetId)}`,

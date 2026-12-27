@@ -4,6 +4,7 @@ import type { AirlineCommand } from './business/airlineOrders';
 import type { SpaceCommand } from './business/spaceOrders';
 import type { BakeryCommand } from './business/bakeryOrders';
 import type { AnswerDilemma } from './business/dilemmaCommands';
+import type { AcceptInvestor, BuyOutInvestor } from './business/investorCommands';
 import type { OptionalPackage } from './business/carWashRules';
 import type { CoffeeKioskCommand } from './business/coffeeKioskOrders';
 import type { FoodCartCommand } from './business/foodCartOrders';
@@ -237,6 +238,8 @@ export type GoPublic = {
 
 export type GameCommand =
   | AnswerDilemma
+  | AcceptInvestor
+  | BuyOutInvestor
   | {
       readonly type: 'FileTaxReturn';
       readonly returnId: number;

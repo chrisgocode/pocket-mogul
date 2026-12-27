@@ -14,7 +14,7 @@ export type UpgradeTarget = 'wallet' | 'property';
 
 export type ImprovementTrack = 'units' | 'stage' | BusinessTrack | StaffRole;
 
-export const DECISIONS = ['dilemma'] as const;
+export const DECISIONS = ['dilemma', 'investor_in', 'investor_out'] as const;
 
 export type Decision = (typeof DECISIONS)[number];
 
@@ -74,6 +74,7 @@ export type ActivityEvent =
       readonly decision: Decision;
       readonly assetId: string;
       readonly treasuryChangeCents: MoneyCents;
+      readonly cashChangeCents: MoneyCents;
     }
   | { readonly kind: 'dividend'; readonly cashChangeCents: MoneyCents }
   | ({ readonly kind: 'ranking' } & RankingMove)
@@ -157,6 +158,7 @@ function withEarned(open: GroupedEarnings | null, earned: Earned, atMs: number):
 
 function tradeCash(event: ActivityEvent): bigint {
   const isDeal = event.kind === 'purchase' || event.kind === 'sale' || event.kind === 'upgrade';
+  if (event.kind === 'decision') return event.cashChangeCents;
   return isDeal || event.kind === 'trade' ? event.cashChangeCents : 0n;
 }
 

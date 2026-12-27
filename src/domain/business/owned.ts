@@ -16,6 +16,7 @@ import { NO_CAR_WASH, type CarWashOperation } from './carWashState';
 import { NO_COFFEE_KIOSK, type CoffeeKioskOperation } from './coffeeKioskRules';
 import { NO_DELIVERY, type DeliveryOperation } from './deliveryState';
 import { NO_AFTERMATH, type Aftermath } from './dilemmaRules';
+import { NO_INVESTOR, type InvestorStake } from './investorRules';
 import { NO_FACTORY, type FactoryOperation } from './factoryRules';
 import { NO_FOOD_CART, type FoodCartOperation } from './foodCartState';
 import { NO_GYM, type GymOperation } from './gymRules';
@@ -68,6 +69,7 @@ export type OwnedBusiness = {
   readonly incident: ActiveIncident;
   readonly rushDay: RushDay;
   readonly aftermath: Aftermath;
+  readonly investor: InvestorStake;
   readonly vending: VendingOperation;
   readonly carWash: CarWashOperation;
   readonly delivery: DeliveryOperation;
@@ -109,6 +111,7 @@ export function newBusiness(
     incident: NO_INCIDENT,
     rushDay: { status: 'none' },
     aftermath: NO_AFTERMATH,
+    investor: NO_INVESTOR,
     vending: NO_VENDING,
     carWash: NO_CAR_WASH,
     delivery: NO_DELIVERY,

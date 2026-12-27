@@ -374,6 +374,10 @@ _Avoid_: Event, quest, incident (that strikes without asking)
 A temporary change to one business's profit that follows from a Dilemma's choice.
 _Avoid_: Buff, debuff, boost (that is the Tap Boost)
 
+**Investor**:
+A fictional backer who puts cash into one private business for a share of its payouts and withdrawals, until the player buys them out.
+_Avoid_: Shareholder (that is a listed business's), partner (that is a synergy's other business), lender
+
 **Synergy**:
 A small bonus one business gets while the player also owns a named partner business: more customers, more capacity or a lower cost per customer. It starts and ends at the day boundary after the partner is bought or sold. Each pair has a Synergy in both directions.
 _Avoid_: Combo, bonus, link, perk (that is a collection set's)

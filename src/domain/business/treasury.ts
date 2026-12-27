@@ -1,4 +1,5 @@
-import { TOTAL_SHARES } from './listingState';
+import { splitInvestorPayout } from './investorPayout';
+import { ownerShares } from './ownerShares';
 import { splitListedPayout } from './listingPayout';
 import type { ShareholderPayout } from './listingState';
 import { moneyCents, type MoneyCents } from '@/domain/money';
@@ -89,11 +90,12 @@ function settledProfit(business: OwnedBusiness, accrual: { settled: bigint; rema
       toCashCents: 0n,
     };
   }
-  const listed = splitListedPayout(business, accrual.settled);
-  if (listed !== undefined)
+  const shared =
+    splitListedPayout(business, accrual.settled) ?? splitInvestorPayout(business, accrual.settled);
+  if (shared !== undefined)
     return {
-      ...listed,
-      business: { ...listed.business, profitRemainder: Number(accrual.remainder) },
+      ...shared,
+      business: { ...shared.business, profitRemainder: Number(accrual.remainder) },
     };
   const payout =
     accrual.settled * BigInt(business.payoutPercent) + BigInt(business.payoutRemainder);
@@ -167,7 +169,7 @@ function segmentAccounting(
     quote.memberFeesCents +
     quote.contractRevenueCents +
     quote.managerBonusCents;
-  const shares = before.listing.status === 'private' ? TOTAL_SHARES : before.listing.sharesHeld;
+  const shares = ownerShares(before);
   const cash = segment.toCashCents + (segment.toOutsideCents ?? 0n);
   return [
     {
@@ -250,7 +252,10 @@ export function settleBusinesses(
   return {
     accounting: settled.flatMap((each) => each.accounting ?? []),
     outsidePayouts: settled
-      .filter((each) => (each.toOutsideCents ?? 0n) > 0n)
+      .filter(
+        ({ business, toOutsideCents }) =>
+          business.listing.status === 'listed' && (toOutsideCents ?? 0n) > 0n,
+      )
       .map((each) => ({
         businessId: each.business.definitionId,
         paidCents: moneyCents(each.toOutsideCents ?? 0n),

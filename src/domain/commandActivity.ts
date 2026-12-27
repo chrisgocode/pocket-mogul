@@ -78,6 +78,21 @@ const DESCRIBERS: Describers = {
     decision: 'dilemma',
     assetId: command.businessId,
     treasuryChangeCents: treasuryChange(change, command.businessId),
+    cashChangeCents: change.cashChangeCents,
+  }),
+  AcceptInvestor: (command, change) => ({
+    kind: 'decision',
+    decision: 'investor_in',
+    assetId: command.businessId,
+    treasuryChangeCents: treasuryChange(change, command.businessId),
+    cashChangeCents: change.cashChangeCents,
+  }),
+  BuyOutInvestor: (command, change) => ({
+    kind: 'decision',
+    decision: 'investor_out',
+    assetId: command.businessId,
+    treasuryChangeCents: treasuryChange(change, command.businessId),
+    cashChangeCents: change.cashChangeCents,
   }),
   UpgradeStage: (command, change) => ({
     kind: 'improvement',

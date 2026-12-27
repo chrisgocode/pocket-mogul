@@ -2,6 +2,7 @@ import type { OwnedBusinessDetail } from '@/application/businessDetailView';
 import { Disclosure } from '@/ui/Disclosure';
 import { Section } from '@/ui/Section';
 import { DealsSection } from './DealsSection';
+import { InvestorSection } from './InvestorSection';
 import { LockedDealsCard } from './LockedDealsCard';
 import { SynergiesSection } from './SynergiesSection';
 import type { BusinessAction } from './businessAction';
@@ -16,6 +17,7 @@ export function BusinessAdvanced({
   return (
     <>
       <SynergiesSection detail={detail} />
+      <InvestorSection business={detail.business} onReview={onReview} />
       {detail.stage >= REGIONAL_STAGE ? (
         <DealsSection detail={detail} onReview={onReview} />
       ) : (
