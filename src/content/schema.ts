@@ -14,6 +14,7 @@ import { goalSchema, rankSchema } from './goalSchema';
 import { acquisitionRulesSchema, DEFAULT_ACQUISITION_RULES, mogulSchema } from './richListSchema';
 import { mechanicSchema } from './mechanicSchema';
 import { dilemmasSchema, NO_DILEMMA_CONTENT } from './dilemmaSchema';
+import { boardSeatsSchema, NO_BOARD_CONTENT } from './boardSeatSchema';
 import { accountantSchema } from './accountantSchema';
 import { downturnSchema } from './downturnSchema';
 import { investorsSchema, NO_INVESTOR_CONTENT } from './investorSchema';
@@ -284,6 +285,7 @@ export const contentSchema = z.object({
   dilemmas: dilemmasSchema.default(NO_DILEMMA_CONTENT),
   downturns: downturnSchema.optional(),
   accountant: accountantSchema.optional(),
+  boardSeats: boardSeatsSchema.default(NO_BOARD_CONTENT),
   investors: investorsSchema.default(NO_INVESTOR_CONTENT),
   collection: collectionSchema.default(NO_COLLECTION_CONTENT),
   stocks: z.array(stockSchema).min(1),

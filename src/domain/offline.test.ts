@@ -1,3 +1,4 @@
+import { NO_BOARDS } from './boardSeats';
 import { freshGameState, type GameState } from './gameState';
 import { dollars, moneyCents } from './money';
 import { settleOffline } from './offline';
@@ -16,6 +17,7 @@ const economy: PassiveEconomy = {
   properties: { catalog: [], rules: propertyRules },
   dividendRates: {},
   acquisitions: { priceBps: 2000, paybackMinutes: 600 },
+  board: NO_BOARDS,
 };
 
 function leftWith(...businessIds: string[]): GameState {

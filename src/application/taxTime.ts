@@ -116,7 +116,7 @@ function taxSegment(current: GameState, step: { endMs: number; advance: Advance 
     elapsedMs,
     economy: passiveEconomy(content),
   });
-  const companies = recordCompanyAccounting(rent, advanced.companyEarnings);
+  const companies = recordCompanyAccounting(rent, advanced);
   const dividends = recordDividendAccounting(companies, before);
   const rules = content.economy.taxes;
   const recovered =
@@ -157,6 +157,7 @@ export function advanceTaxTime(state: GameState, advance: Advance): Timed {
       },
       accounting: [...settled.accounting, ...next.accounting],
       companyEarnings: [],
+      salariesCents: moneyCents(0),
       closures: [...settled.closures, ...next.closures],
       incidents: [...settled.incidents, ...next.incidents],
       history: trimmedHistory(
@@ -181,6 +182,7 @@ function initialTaxAdvance(state: GameState, advance: Advance): Timed {
     earnings: { businesses: moneyCents(0), rent: moneyCents(0), dividends: moneyCents(0) },
     accounting: [],
     companyEarnings: [],
+    salariesCents: moneyCents(0),
     closures: [],
     incidents: [],
     history: trimmedHistory(

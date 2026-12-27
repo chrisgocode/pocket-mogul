@@ -1,6 +1,7 @@
 import type { AssetQuote } from '@/application/marketsView';
 import { selectPortfolio } from '@/application/portfolioView';
 import { getContent } from '@/content';
+import { BoardSeatsLink } from '@/features/boardSeats/BoardSeatsLink';
 import { DividendsLink } from '@/features/dividends/DividendsLink';
 import { useGameSnapshot } from '@/features/game/GameContext';
 import { PriceAlertsLink } from '@/features/priceAlerts/PriceAlertsLink';
@@ -35,6 +36,7 @@ export function MarketPortfolio({ quotes }: { quotes: readonly AssetQuote[] }) {
         ]}
       />
       <DividendsLink />
+      <BoardSeatsLink />
       <PriceAlertsLink />
       {held.map((quote) => (
         <MarketPositionRow key={quote.asset.id} quote={quote} />

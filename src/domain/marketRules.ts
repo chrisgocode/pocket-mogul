@@ -1,4 +1,4 @@
-import type { MoneyCents, PriceMicros } from './money';
+import type { MoneyCents, PriceMicros, QuantityMicrounits } from './money';
 
 export type MarketKind = 'stocks' | 'crypto';
 
@@ -10,6 +10,7 @@ export type MarketInstrument = {
   readonly sector: string | undefined;
   readonly initialPrice: PriceMicros;
   readonly assetShockBps: number;
+  readonly shares?: QuantityMicrounits;
 };
 
 export type MarketClassRules = {

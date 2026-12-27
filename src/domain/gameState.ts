@@ -110,6 +110,7 @@ export type GameState = {
   readonly downturn: Downturn;
   readonly priceAlerts: PriceAlerts;
   readonly accountant: Accountant;
+  readonly boardRemainders: Readonly<Record<string, number>>;
   readonly adRewards: AdRewards;
   readonly entitlements: Entitlements;
   readonly activity: ActivityLog;
@@ -130,6 +131,7 @@ const INITIAL_ADDITIONS = {
   downturn: NO_DOWNTURN,
   priceAlerts: NO_PRICE_ALERTS,
   accountant: NO_ACCOUNTANT,
+  boardRemainders: {},
 };
 
 export function freshGameState(start: {

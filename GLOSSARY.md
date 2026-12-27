@@ -550,6 +550,14 @@ _Avoid_: Estimate, preview price
 What the player holds of one stock or coin: quantity, remaining cost basis (purchases plus buy fees, reduced proportionally on each sale) and realized result. It counts towards net worth at its sale notional before fees.
 _Avoid_: Holding (for the record), lot
 
+**Board seat**:
+A title and salary a company gives the player while they own at least 10, 50 or 75 percent of its shares.
+_Avoid_: Job, control, takeover (that is a business buying a rival)
+
+**Salary**:
+The fixed cash a Board seat pays for each market hour the shares are held.
+_Avoid_: Dividend (that is paid on every share), wage (that is what staff are paid)
+
 **Dividend accrual**:
 What a stock has earned the player since its last payout: pending whole cents plus a fractional numerator over 1,000,000 quantity units times 3,600,000 ms. It accrues only while shares are held, pays into cash at each simulation hour, and survives selling every share.
 _Avoid_: Dividend balance, yield

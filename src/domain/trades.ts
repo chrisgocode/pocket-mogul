@@ -44,6 +44,12 @@ export function positionOf(state: GameState, instrumentId: string): Position {
   );
 }
 
+export function sharesLeft(state: GameState, instrument: MarketInstrument): bigint | undefined {
+  if (instrument.shares === undefined) return availableListedShares(state, instrument.id);
+  const { quantity } = positionOf(state, instrument.id);
+  return quantity >= instrument.shares ? 0n : instrument.shares - quantity;
+}
+
 export function tradePricing(
   state: GameState,
   context: { instrument: MarketInstrument; economy: TradeEconomy },
@@ -69,9 +75,9 @@ export function checkTrade(
   const instrument = findInstrument(order.economy, order.assetId);
   if (instrument === undefined) return { ok: false, error: 'UNKNOWN_ASSET' };
   if (order.quantity <= 0n) return { ok: false, error: 'INVALID_QUANTITY' };
-  const available = availableListedShares(state, order.assetId);
+  const available = sharesLeft(state, instrument);
   if (order.side === 'buy' && available !== undefined && order.quantity > available)
-    return { ok: false, error: 'INSUFFICIENT_HOLDING' };
+    return { ok: false, error: 'NOT_ENOUGH_SHARES' };
   const quote = quoteTrade(order, tradePricing(state, { instrument, economy: order.economy }));
   const position = positionOf(state, instrument.id);
   const error = refusal(quote, position, order.economy);

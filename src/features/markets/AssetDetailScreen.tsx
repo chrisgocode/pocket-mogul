@@ -4,6 +4,7 @@ import { StyleSheet } from 'react-native';
 import { selectMarketNews } from '@/application/marketNews';
 import { selectAssetDetail } from '@/application/marketsView';
 import { FICTIONAL_NOTICE, getContent } from '@/content';
+import { BoardSeatCard } from '@/features/boardSeats/BoardSeatCard';
 import { useGameSnapshot } from '@/features/game/GameContext';
 import { AssetPriceAlerts } from '@/features/priceAlerts/AssetPriceAlerts';
 import { EmptyState } from '@/ui/EmptyState';
@@ -50,6 +51,7 @@ export function AssetDetailScreen() {
       {detail.position === undefined ? null : (
         <PositionCard position={detail.position} units={units} />
       )}
+      {detail.kind === 'stock' ? <BoardSeatCard stock={detail.asset} /> : null}
       {detail.dividends === undefined ? null : <DividendCard dividends={detail.dividends} />}
       <WatchlistToggle assetId={detail.asset.id} watched={detail.watched} />
       <AssetPriceAlerts detail={detail} />

@@ -1,5 +1,4 @@
 import { quoteTaxCommand, type TaxQuote } from './taxQuotes';
-import { availableListedShares } from '@/domain/business/listingTrades';
 import type { Content } from '@/content';
 import type { GameErrorCode } from '@/domain/commands';
 import {
@@ -11,7 +10,7 @@ import {
   type QuantityMicrounits,
 } from '@/domain/money';
 import { largestQuantityWithin, type TradeQuote, type TradeSide } from '@/domain/tradeQuotes';
-import { checkTrade, findInstrument, positionOf, tradePricing } from '@/domain/trades';
+import { checkTrade, findInstrument, positionOf, sharesLeft, tradePricing } from '@/domain/trades';
 
 import { tradeEconomy } from './economy';
 import type { GameSnapshot } from './game';
@@ -131,7 +130,7 @@ export function presetQuantity(
     { side: 'buy', cashCents: moneyCents(share(state.cashCents)) },
     tradePricing(state, { instrument, economy }),
   );
-  const available = availableListedShares(state, request.assetId) ?? affordable;
+  const available = sharesLeft(state, instrument) ?? affordable;
   return quantityMicrounits(affordable < available ? affordable : available);
 }
 

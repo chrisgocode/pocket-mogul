@@ -24,6 +24,7 @@ const MESSAGES: Record<GameErrorCode, string> = {
   OFFER_PENDING: 'An offer is already waiting for an answer. Wait for it before making another.',
   OFFER_LOCKED: 'This rival turned down an offer recently. Try again once the lock ends.',
   INVALID_QUANTITY: "That amount isn't valid.",
+  NOT_ENOUGH_SHARES: 'There are not that many shares left to buy. Nothing changed.',
   INSUFFICIENT_HOLDING: "You don't own that much of it. Nothing was sold.",
   BELOW_MINIMUM: 'This trade is below the minimum trade size.',
   TRADING_LOCKED: 'Trading opens after you buy your first business.',

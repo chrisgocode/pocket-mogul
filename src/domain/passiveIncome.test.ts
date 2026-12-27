@@ -1,3 +1,4 @@
+import { NO_BOARDS } from './boardSeats';
 import type { BusinessDefinition } from './business/definition';
 import type { OwnedBusiness } from './business/owned';
 import { freshGameState, type GameState } from './gameState';
@@ -30,6 +31,7 @@ const economy: PassiveEconomy = {
   properties: { catalog: [], rules: propertyRules },
   dividendRates: {},
   acquisitions: { priceBps: 2000, paybackMinutes: 600 },
+  board: NO_BOARDS,
 };
 
 function owning(...businesses: OwnedBusiness[]): GameState {

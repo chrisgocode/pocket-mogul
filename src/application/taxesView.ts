@@ -2,7 +2,7 @@ import type { Content } from '@/content';
 import type { GameState } from '@/domain/gameState';
 import { moneyCents, type MoneyCents } from '@/domain/money';
 import { currentTaxLines, debtCents, taxLiabilityCents } from '@/domain/tax/assessment';
-import { AD_REWARD_TAX_SOURCE } from '@/domain/tax/sources';
+import { AD_REWARD_TAX_SOURCE, BOARD_TAX_SOURCE } from '@/domain/tax/sources';
 import type { TaxLine, TaxReturn } from '@/domain/tax/types';
 
 import { durationText } from './clockText';
@@ -14,6 +14,7 @@ const ZERO = moneyCents(0);
 const WHOLE_SOURCES: Readonly<Record<string, string>> = {
   capital: 'Realized capital gains',
   [AD_REWARD_TAX_SOURCE]: 'Ad rewards',
+  [BOARD_TAX_SOURCE]: 'Board salaries',
 };
 
 function namedSources(kind: string | undefined, content: Content) {
