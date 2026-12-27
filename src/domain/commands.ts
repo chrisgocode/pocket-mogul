@@ -16,6 +16,7 @@ import type { RestockTarget } from './business/vendingCommands';
 import type { StockMix, VendingLocation } from './business/vendingRules';
 import type { CoachMark } from './coachMarks';
 import type { CollectionCommand } from './collection/orders';
+import type { AnswerDownturn } from './downturnRules';
 import type { GameState } from './gameState';
 import type { ClaimAdReward } from './adRewards';
 import type { ActivateBoost, RecordAdReward } from './boost';
@@ -238,6 +239,7 @@ export type GoPublic = {
 
 export type GameCommand =
   | AnswerDilemma
+  | AnswerDownturn
   | AcceptInvestor
   | BuyOutInvestor
   | {

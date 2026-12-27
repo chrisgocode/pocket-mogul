@@ -64,6 +64,6 @@ export function selectReturnSummary(
     earnings: earningsLines(summary.earnings),
     totalCents,
     adBonusCents: adBonusCents(state),
-    stories: returnStories(content, summary),
+    stories: returnStories(content, { summary, state }),
   };
 }

@@ -5,6 +5,7 @@ import { restockTotalCents } from '@/domain/business/vendingCommands';
 import { runningVending } from '@/domain/business/vendingDemand';
 import { formatMoneyExact, moneyCents } from '@/domain/money';
 import { durationText } from './clockText';
+import { selectDownturn } from './downturnView';
 import { selectDilemma } from './dilemmaView';
 import { stateWithUnsavedIncome } from './cashView';
 import { businessEconomy } from './economy';
@@ -14,6 +15,7 @@ export type HomeAttention = { readonly title: string; readonly detail: string } 
   | { readonly kind: 'business'; readonly id: string; readonly section: string }
   | { readonly kind: 'property'; readonly id: string }
   | { readonly kind: 'taxes' }
+  | { readonly kind: 'downturn' }
 );
 type BusinessContext = { content: Content; economy: BusinessEconomy };
 function businessAttention(owned: OwnedBusiness, context: BusinessContext): HomeAttention[] {
@@ -68,6 +70,17 @@ function taxAttention(snapshot: GameSnapshot, content: Content): HomeAttention[]
       ]
     : [];
 }
+function downturnAttention(snapshot: GameSnapshot, content: Content): HomeAttention[] {
+  const view = selectDownturn(snapshot, content);
+  if (view.status !== 'slump' || view.answer !== 'none') return [];
+  return [
+    {
+      title: 'Answer the downturn',
+      detail: `Business profit ${view.profitPercent}% · ${durationText(view.endsInMs)} left`,
+      kind: 'downturn',
+    },
+  ];
+}
 function dilemmaAttention(snapshot: GameSnapshot, content: Content): HomeAttention[] {
   const view = selectDilemma(snapshot, content);
   if (view.status !== 'open') return [];
@@ -94,6 +107,7 @@ export function selectHomeAttention(snapshot: GameSnapshot, content: Content): H
       id: owned.definitionId,
     }));
   return [
+    ...downturnAttention(snapshot, content),
     ...businesses,
     ...taxAttention({ ...snapshot, state }, content),
     ...properties,

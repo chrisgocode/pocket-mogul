@@ -13,6 +13,7 @@ import type { OwnedBusiness } from './owned';
 import { serveContracts, type ContractsServed } from './deliveryDemand';
 import { ownerShares, sharesBesideInvestor } from './ownerShares';
 import { withAftermathProfit } from './aftermath';
+import { withClimateProfit } from './climate';
 import { mechanicDay, type MechanicDay } from './mechanics';
 import { serveWithRush } from './rush';
 import { withRushDayProfit } from './rushDay';
@@ -269,7 +270,8 @@ export function quoteImprovement(
 
 export function earnedPerDayCents(business: OwnedBusiness, pricing: BusinessPricing): bigint {
   const profit = profitPerDayCents(business, pricing);
-  return withAftermathProfit(business, withRushDayProfit(business, profit));
+  const lifted = withAftermathProfit(business, withRushDayProfit(business, profit));
+  return withClimateProfit(business, lifted);
 }
 
 export function cashPerMinuteCents(business: OwnedBusiness, pricing: BusinessPricing): MoneyCents {

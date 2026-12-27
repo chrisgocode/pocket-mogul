@@ -14,7 +14,7 @@ import { NO_LAUNDROMAT, type LaundromatOperation } from '@/domain/business/laund
 import { NO_AIRLINE, type AirlineOperation } from '@/domain/business/airlineRules';
 import { NO_SPACE, type SpaceOperation } from '@/domain/business/spaceRules';
 import { NO_SYNERGIES } from '@/domain/business/synergyRules';
-import type { OwnedBusiness, RushDay } from '@/domain/business/owned';
+import { NORMAL_CLIMATE_BPS, type OwnedBusiness, type RushDay } from '@/domain/business/owned';
 import { NO_RUSH_DAY } from '@/domain/business/rushDay';
 
 type ByBusiness<Value> = Readonly<Record<string, Value>>;
@@ -35,6 +35,7 @@ export type SavedMechanics = {
   readonly synergies: ByBusiness<readonly string[]>;
   readonly rushDay: ByBusiness<RushDay>;
   readonly aftermath: ByBusiness<Aftermath>;
+  readonly climateBps: ByBusiness<number>;
   readonly investor: ByBusiness<InvestorStake>;
   readonly takeovers: ByBusiness<Takeovers>;
 };
@@ -63,6 +64,7 @@ export function savedMechanics(businesses: readonly OwnedBusiness[]): SavedMecha
     synergies: byBusiness(businesses, (business) => business.synergies),
     rushDay: byBusiness(businesses, (business) => business.rushDay),
     aftermath: byBusiness(businesses, (business) => business.aftermath),
+    climateBps: byBusiness(businesses, (business) => business.climateBps),
     investor: byBusiness(businesses, (business) => business.investor),
     takeovers: byBusiness(businesses, (business) => business.takeovers),
   };
@@ -90,6 +92,7 @@ export function loadedMechanicFields(
     synergies: saved(document.synergies, NO_SYNERGIES),
     rushDay: saved(document.rushDay, NO_RUSH_DAY),
     aftermath: saved(document.aftermath, NO_AFTERMATH),
+    climateBps: saved(document.climateBps, NORMAL_CLIMATE_BPS),
     investor: saved(document.investor, NO_INVESTOR),
     takeovers: saved(document.takeovers, NO_TAKEOVERS),
   };
@@ -114,6 +117,7 @@ export function withoutMechanicFields<Holder extends Record<MechanicField, unkno
     synergies: _synergies,
     rushDay: _rushDay,
     aftermath: _aftermath,
+    climateBps: _climateBps,
     investor: _investor,
     takeovers: _takeovers,
     ...rest

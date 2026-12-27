@@ -33,8 +33,7 @@ describe('the Manufacturing Company mechanic in content (BUS20j)', () => {
     });
   });
 
-  it('stays on economy 2 and passes validation as bundled', () => {
-    expect(getContent().economyVersion).toBe(2);
+  it('passes validation as bundled in economy 2', () => {
     expect(findContentIssues(economyV2)).toEqual([]);
   });
 

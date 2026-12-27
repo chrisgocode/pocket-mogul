@@ -15,7 +15,7 @@ type Describers = {
   readonly [Type in keyof CommandsByType]?: (
     command: CommandsByType[Type],
     change: Change,
-  ) => ActivityEvent;
+  ) => ActivityEvent | undefined;
 };
 
 function treasuryOf(state: GameState, businessId: string): bigint {
@@ -80,6 +80,16 @@ const DESCRIBERS: Describers = {
     treasuryChangeCents: treasuryChange(change, command.businessId),
     cashChangeCents: change.cashChangeCents,
   }),
+  AnswerDownturn: ({ answer }, { cashChangeCents }) =>
+    answer === 'ride_out'
+      ? undefined
+      : {
+          kind: 'decision',
+          decision: `downturn_${answer}`,
+          assetId: 'downturn',
+          treasuryChangeCents: moneyCents(0),
+          cashChangeCents,
+        },
   AcceptInvestor: (command, change) => ({
     kind: 'decision',
     decision: 'investor_in',

@@ -8,6 +8,7 @@ export function AttentionRow({ item, onLeave }: { item: HomeAttention; onLeave: 
   const open = () => {
     onLeave();
     if (item.kind === 'taxes') router.push('/taxes');
+    else if (item.kind === 'downturn') router.push('/businesses/downturn');
     else if (item.kind === 'property')
       router.push({ pathname: '/properties/[propertyId]', params: { propertyId: item.id } });
     else

@@ -33,8 +33,7 @@ describe('the Hotel Group mechanic in content (BUS20i)', () => {
     });
   });
 
-  it('stays on economy 2 and passes validation as bundled', () => {
-    expect(getContent().economyVersion).toBe(2);
+  it('passes validation as bundled in economy 2', () => {
     expect(findContentIssues(economyV2)).toEqual([]);
   });
 

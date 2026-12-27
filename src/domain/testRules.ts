@@ -135,6 +135,7 @@ const QUIET_BUSINESS = {
   incident: { status: 'none' },
   rushDay: { status: 'none' },
   aftermath: { status: 'none' },
+  climateBps: 10_000,
   investor: { status: 'none' },
   vending: { status: 'inactive' },
   carWash: { status: 'inactive' },

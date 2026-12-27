@@ -2,6 +2,7 @@ import type { Content } from '@/content';
 import type { GameState } from '@/domain/gameState';
 import { advanceMarket } from '@/domain/market';
 import { trimmedHistory, type MarketHistory } from '@/domain/marketHistory';
+import { withDownturnDay } from '@/domain/downturns';
 import { moneyCents } from '@/domain/money';
 import { advanceTime, type AdvancedTime } from '@/domain/passiveIncome';
 import { netWorthBreakdown, withProgress } from '@/domain/progression';
@@ -10,7 +11,7 @@ import { recoverTaxDebt, taxRestricted } from '@/domain/tax/collection';
 import { resolveTaxAudits } from '@/domain/tax/filing';
 import { closeTaxDay, closeTaxReturn } from '@/domain/tax/ledger';
 
-import { marketEconomy, passiveEconomy, progressRules } from './economy';
+import { downturnEconomy, marketEconomy, passiveEconomy, progressRules } from './economy';
 import { listingValuesAt } from './listingMarket';
 import { activateTaxes } from './taxActivation';
 import { recordCompanyAccounting } from '@/domain/tax/acquisitionAccounting';
@@ -72,6 +73,11 @@ function nextBoundary(state: GameState, target: number, content: Content): numbe
   );
 }
 
+function withDownturn(state: GameState, content: Content): GameState {
+  const economy = downturnEconomy(content);
+  return economy === undefined ? state : withDownturnDay(state, economy);
+}
+
 function restrictTakeovers(state: GameState): GameState {
   if (!taxRestricted(state.tax)) return state;
   return {
@@ -110,10 +116,11 @@ function taxSegment(current: GameState, step: { endMs: number; advance: Advance 
       : recoverTaxDebt(dividends, { incomingCents: advanced.earnedCents, rules });
   const audited = rules === undefined ? recovered : resolveTaxAudits(recovered);
   const ended = endTaxDay(audited, content);
-  const started = recordBusinessAccounting(activateTaxes(ended, content), {
+  const opened = recordBusinessAccounting(activateTaxes(ended, content), {
     entries: boundary,
     dayMs,
   });
+  const started = withDownturn(opened, content);
   return {
     ...advanced,
     state: withProgress(started, progressRules(content)),

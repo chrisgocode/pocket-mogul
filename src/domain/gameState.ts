@@ -10,6 +10,7 @@ import { NO_BRIEFING, type Briefing } from './briefing';
 import type { OwnedBusiness } from './business/owned';
 import type { OwnedCollectible } from './collection/rules';
 import { NO_DILEMMA_ANSWER, type DilemmaAnswer } from './business/dilemmaRules';
+import { NO_DOWNTURN, type Downturn } from './downturnRules';
 import type { DividendAccrual } from './dividends';
 import { NO_GOAL_PROGRESS, type GoalProgress } from './goals';
 import { freshMarket, type MarketState } from './market';
@@ -104,6 +105,7 @@ export type GameState = {
   readonly richList: RichList;
   readonly acquisitions: readonly Acquisition[];
   readonly dilemmaAnswer: DilemmaAnswer;
+  readonly downturn: Downturn;
   readonly adRewards: AdRewards;
   readonly entitlements: Entitlements;
   readonly activity: ActivityLog;
@@ -121,6 +123,7 @@ const INITIAL_ADDITIONS = {
   richList: NO_RICH_LIST,
   acquisitions: [],
   dilemmaAnswer: NO_DILEMMA_ANSWER,
+  downturn: NO_DOWNTURN,
 };
 
 export function freshGameState(start: {

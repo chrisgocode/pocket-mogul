@@ -1,5 +1,5 @@
 import { economyV2 } from './economy-v2';
-import { findContentIssues, getContent } from './index';
+import { findContentIssues, getContent, validateContent } from './index';
 import type { ContentInput } from './schema';
 
 type SpaceInput = Extract<
@@ -34,8 +34,7 @@ describe('the Space Launch Company mechanic in content (BUS20l)', () => {
   });
 
   it('leaves every one of the twelve businesses with a mechanic, on economy 2', () => {
-    const content = getContent();
-    expect(content.economyVersion).toBe(2);
+    const content = validateContent(economyV2);
     expect(content.businesses.filter((business) => business.mechanic === undefined)).toEqual([]);
     expect(content.businesses).toHaveLength(12);
     expect(findContentIssues(economyV2)).toEqual([]);

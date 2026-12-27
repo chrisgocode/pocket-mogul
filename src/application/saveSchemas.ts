@@ -15,6 +15,8 @@ import { savedCarWash } from './carWashSaveSchema';
 import { savedDelivery } from './deliverySaveSchema';
 import { savedCoffeeKiosk } from './coffeeKioskSaveSchema';
 import { savedAftermath, savedDilemmaAnswer } from './dilemmaSaveSchema';
+import { savedDownturn } from './downturnSaveSchema';
+import { NO_DOWNTURN } from '@/domain/downturnRules';
 import { savedAcquisitions } from './acquisitionSaveSchema';
 import { savedInvestor } from './investorSaveSchema';
 import { savedFactory } from './factorySaveSchema';
@@ -231,6 +233,8 @@ export const saveDocumentSchema = z.looseObject({
   rushDay: z.record(z.string().min(1), savedRushDay).default({}),
   dilemmaAnswer: savedDilemmaAnswer.default({ status: 'none' }),
   aftermath: z.record(z.string().min(1), savedAftermath).default({}),
+  climateBps: z.record(z.string().min(1), count).default({}),
+  downturn: savedDownturn.default(NO_DOWNTURN),
   investor: z.record(z.string().min(1), savedInvestor).default({}),
   vending: z.record(z.string().min(1), savedVending).default({}),
   carWash: z.record(z.string().min(1), savedCarWash).default({}),

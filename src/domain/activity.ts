@@ -14,7 +14,13 @@ export type UpgradeTarget = 'wallet' | 'property';
 
 export type ImprovementTrack = 'units' | 'stage' | BusinessTrack | StaffRole;
 
-export const DECISIONS = ['dilemma', 'investor_in', 'investor_out'] as const;
+export const DECISIONS = [
+  'dilemma',
+  'investor_in',
+  'investor_out',
+  'downturn_cut_costs',
+  'downturn_invest',
+] as const;
 
 export type Decision = (typeof DECISIONS)[number];
 
