@@ -6,6 +6,7 @@ import { businessStage, goalMeasure, type GoalMeasure } from '@/domain/goalMeasu
 import { formatMoneyCompact } from '@/domain/money';
 
 import { collectionEconomy } from './economy';
+import { stageName } from './stageNames';
 
 const FIRST_ACTION_HINTS: Readonly<Record<string, string>> = {
   wallet_upgrade: 'Upgrade your wallet on Earn',
@@ -35,10 +36,6 @@ const MEASURE_NAMES: Readonly<Record<GoalMeasure, string>> = {
   tiers: 'Tiers unlocked',
   moguls_passed: 'Moguls passed',
 };
-
-const STAGE_NAMES = ['Startup', 'Local', 'Regional', 'National', 'Global'];
-
-const stageName = (stage: number) => STAGE_NAMES[stage - 1] ?? `stage ${stage}`;
 
 const whole = (count: number) => String(count).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 

@@ -7,6 +7,7 @@ import { Screen } from '@/ui/Screen';
 import { Section } from '@/ui/Section';
 import { AppText } from '@/ui/Typography';
 
+import { HelpSection } from './HelpSection';
 import { PreferencesSection } from './PreferencesSection';
 import { PurchasesSection } from './PurchasesSection';
 import { RateAppSection } from './RateAppSection';
@@ -17,6 +18,7 @@ export function SettingsScreen() {
   return (
     <Screen>
       <PreferencesSection />
+      <HelpSection />
       <PurchasesSection />
       <ResetSaveSection />
       <RateAppSection />

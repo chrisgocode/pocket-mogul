@@ -25,6 +25,7 @@ export type IconName =
   | 'upgrade'
   | 'lock'
   | 'activity'
+  | 'help'
   | 'check'
   | 'warning';
 
@@ -51,6 +52,7 @@ const PATHS: Record<IconName, string> = {
   upgrade: 'M12 19 V6 M6 12 L12 6 L18 12',
   lock: 'M6 11 H18 V21 H6 Z M8 11 V8 A4 4 0 0 1 16 8 V11',
   activity: 'M12 4 A8 8 0 1 0 12 20 A8 8 0 1 0 12 4 M12 8 V12 L15 14',
+  help: 'M12 3 A9 9 0 1 0 12 21 A9 9 0 1 0 12 3 M9.5 9.5 A2.5 2.5 0 1 1 12 12.5 V14 M12 17 V17.5',
   check: 'M5 12 L10 17 L19 7',
   warning: 'M12 5 V13 M12 18 V18.5',
 };

@@ -4,6 +4,8 @@ import type { PolicyStatus } from '@/domain/business/owned';
 import type { Business } from '@/content';
 import { formatMoneyExact, moneyCents, type MoneyCents } from '@/domain/money';
 
+export { STAGE_COUNT, stageName } from '@/application/stageNames';
+
 export const TRACK_NAMES: Readonly<Record<TrackLabel, string>> = {
   quality: 'Quality',
   efficiency: 'Efficiency',
@@ -60,14 +62,6 @@ export const PRICE_LEVEL_NAMES: Readonly<Record<PriceLevel, string>> = {
   premium: 'Premium',
   luxury: 'Luxury',
 };
-
-const STAGE_NAMES = ['Startup', 'Local', 'Regional', 'National', 'Global'] as const;
-
-export const STAGE_COUNT = STAGE_NAMES.length;
-
-export function stageName(stage: number): string {
-  return STAGE_NAMES[stage - 1] ?? `Stage ${stage}`;
-}
 
 export function formatPerDay(cents: MoneyCents): string {
   return `${formatMoneyExact(cents)}/day`;
