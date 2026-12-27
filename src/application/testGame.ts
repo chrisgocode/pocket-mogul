@@ -15,7 +15,7 @@ import { openSqlSaveStore } from '@/infrastructure/sqlSaveStore';
 
 import { decodeSave } from './saveFormat';
 import { createGame, type Game, type GamePorts, type OpenedGame } from './game';
-import type { Clock, Diagnostic } from './ports';
+import type { Clock, Diagnostic, SaveStore } from './ports';
 import { scriptedAds, type ScriptedAds } from './scriptedAds';
 
 export { deferred } from './testDeferred';
@@ -111,6 +111,7 @@ function faultyDriver(driver: SqlDriver, faults: Faults, gate: SaveGate): SqlDri
 
 export type TestGame = {
   game: Game;
+  store: SaveStore;
   clock: FakeClock;
   ads: ScriptedAds;
   faults: WriteFaults;
@@ -187,18 +188,10 @@ function rawSave(database: DatabaseSync) {
   };
 }
 
-type OpenedTestGame = {
-  opened: OpenedGame;
-  clock: FakeClock;
-  ads: ScriptedAds;
-  faults: WriteFaults;
-  readFaults: ReadFaults;
-  holdSaves: () => () => void;
-  holdSaveResponses: ReturnType<typeof transactionResponses>['hold'];
-  diagnostics: () => Promise<readonly Diagnostic[]>;
-  purchaseIdentity: () => Promise<PurchaseIdentity | undefined>;
-  purchaseRecords: () => Promise<readonly PurchaseRecord[]>;
-};
+type OpenedTestGame = { opened: OpenedGame } & Omit<
+  TestGame,
+  'game' | 'restart' | 'reopen' | keyof ReturnType<typeof rawSave>
+>;
 
 async function openTestGame(save: TestSave = freshTestSave()): Promise<OpenedTestGame> {
   const clock = save.hooks.clock ?? fakeClock(save.wallStartMs);
@@ -221,6 +214,7 @@ async function openTestGame(save: TestSave = freshTestSave()): Promise<OpenedTes
   });
   return {
     opened,
+    store,
     clock,
     ads,
     faults,

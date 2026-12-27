@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 
 import { CURRENT_ECONOMY_VERSION, FICTIONAL_NOTICE } from '@/content';
+import { DevMenuSection } from '@/features/devMenu/DevMenuSection';
 import { Card } from '@/ui/Card';
 import { ListRow } from '@/ui/ListRow';
 import { Screen } from '@/ui/Screen';
@@ -32,6 +33,7 @@ export function SettingsScreen() {
           </AppText>
         </Card>
       </Section>
+      <DevMenuSection />
     </Screen>
   );
 }

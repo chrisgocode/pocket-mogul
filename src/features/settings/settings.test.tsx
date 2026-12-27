@@ -95,3 +95,10 @@ describe('rating the game', () => {
     );
   });
 });
+
+it('has no dev menu unless a TestFlight build swaps one in', async () => {
+  await renderRouter('src/app', { initialUrl: '/settings' });
+  expect(screen.getByText('About')).toBeOnTheScreen();
+  expect(screen.queryByText('Developer')).not.toBeOnTheScreen();
+  expect(screen.queryByRole('button', { name: 'Open dev menu' })).not.toBeOnTheScreen();
+});

@@ -20,14 +20,16 @@
     "knip:check": "knip",
     "doctor": "EXPO_DOCTOR_SKIP_DEPENDENCY_VERSION_CHECK=1 expo-doctor",
     "doctor:deps": "expo install --check",
+    "dev-menu:check": "bun scripts/check-dev-menu.ts",
     "balance": "bun scripts/balance-report.ts",
     "balance:taxes": "bun scripts/tax-balance-report.ts",
     "artwork:publish": "bun scripts/artwork/publish.ts",
-    "update:production": "bunx eas-cli@latest update --channel production --environment production",
-    "update:preview": "bunx eas-cli@latest update --channel preview --environment preview"
+    "update:production": "DEV_MENU= bunx eas-cli@latest update --channel production --environment production",
+    "update:preview": "DEV_MENU=testflight bunx eas-cli@latest update --channel preview --environment preview"
   },
   "dependencies": {
     "expo": "~58.1.5",
+    "expo-application": "~58.1.2",
     "expo-constants": "~58.0.16",
     "expo-crypto": "~58.0.9",
     "expo-dev-client": "~58.0.23",
