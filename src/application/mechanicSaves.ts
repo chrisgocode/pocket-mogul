@@ -1,6 +1,7 @@
 import { NO_CAR_WASH, type CarWashOperation } from '@/domain/business/carWashState';
 import { NO_DELIVERY, type DeliveryOperation } from '@/domain/business/deliveryState';
 import { NO_TAKEOVERS, type Takeovers } from '@/domain/business/takeoverState';
+import type { Specialization } from '@/domain/business/specializationRules';
 import { NO_VENDING, type VendingOperation } from '@/domain/business/vendingRules';
 import { NO_BAKERY, type BakeryOperation } from '@/domain/business/bakeryRules';
 import { NO_COFFEE_KIOSK, type CoffeeKioskOperation } from '@/domain/business/coffeeKioskRules';
@@ -36,6 +37,7 @@ export type SavedMechanics = {
   readonly rushDay: ByBusiness<RushDay>;
   readonly aftermath: ByBusiness<Aftermath>;
   readonly climateBps: ByBusiness<number>;
+  readonly specialization: ByBusiness<Specialization>;
   readonly investor: ByBusiness<InvestorStake>;
   readonly takeovers: ByBusiness<Takeovers>;
 };
@@ -65,6 +67,7 @@ export function savedMechanics(businesses: readonly OwnedBusiness[]): SavedMecha
     rushDay: byBusiness(businesses, (business) => business.rushDay),
     aftermath: byBusiness(businesses, (business) => business.aftermath),
     climateBps: byBusiness(businesses, (business) => business.climateBps),
+    specialization: byBusiness(businesses, (business) => business.specialization),
     investor: byBusiness(businesses, (business) => business.investor),
     takeovers: byBusiness(businesses, (business) => business.takeovers),
   };
@@ -93,6 +96,7 @@ export function loadedMechanicFields(
     rushDay: saved(document.rushDay, NO_RUSH_DAY),
     aftermath: saved(document.aftermath, NO_AFTERMATH),
     climateBps: saved(document.climateBps, NORMAL_CLIMATE_BPS),
+    specialization: saved(document.specialization, 'none'),
     investor: saved(document.investor, NO_INVESTOR),
     takeovers: saved(document.takeovers, NO_TAKEOVERS),
   };
@@ -118,6 +122,7 @@ export function withoutMechanicFields<Holder extends Record<MechanicField, unkno
     rushDay: _rushDay,
     aftermath: _aftermath,
     climateBps: _climateBps,
+    specialization: _specialization,
     investor: _investor,
     takeovers: _takeovers,
     ...rest

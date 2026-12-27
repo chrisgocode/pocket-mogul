@@ -4,6 +4,7 @@ import { Section } from '@/ui/Section';
 import { DealsSection } from './DealsSection';
 import { InvestorSection } from './InvestorSection';
 import { LockedDealsCard } from './LockedDealsCard';
+import { SpecializationSection } from './SpecializationSection';
 import { SynergiesSection } from './SynergiesSection';
 import type { BusinessAction } from './businessAction';
 const REGIONAL_STAGE = 3;
@@ -19,9 +20,13 @@ export function BusinessAdvanced({
       <SynergiesSection detail={detail} />
       <InvestorSection business={detail.business} onReview={onReview} />
       {detail.stage >= REGIONAL_STAGE ? (
-        <DealsSection detail={detail} onReview={onReview} />
+        <>
+          <SpecializationSection business={detail.business} onReview={onReview} />
+          <DealsSection detail={detail} onReview={onReview} />
+        </>
       ) : (
         <Disclosure title="Next unlocks">
+          <SpecializationSection business={detail.business} onReview={onReview} />
           <Section title="Deals">
             <LockedDealsCard unlockStage={REGIONAL_STAGE} />
           </Section>

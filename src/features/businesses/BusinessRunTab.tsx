@@ -32,7 +32,7 @@ export function BusinessRunTab({
       {detail.stage > 1 ? <FlagshipSections detail={detail} actions={actions.flagship} /> : null}
       <BusinessOverviewCard detail={detail} />
       <RushDayOffer businessId={detail.business.id} />
-      <DownturnBanner />
+      <DownturnBanner businessId={detail.business.id} />
       <AftermathRow businessId={detail.business.id} />
       <PriceLevelCard detail={detail} onSelect={actions.onPriceLevel} />
       <Section title="Treasury">

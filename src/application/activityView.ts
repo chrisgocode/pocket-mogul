@@ -91,6 +91,7 @@ function fromTreasury(cents: MoneyCents): string {
 
 const DECISION_TITLES: Readonly<Record<Decision, (name: string) => string>> = {
   dilemma: (name) => `You made a call at ${name}`,
+  specialization: (name) => `${name} chose a path`,
   investor_in: (name) => `${name} took on an investor`,
   investor_out: (name) => `Bought out the investor in ${name}`,
   downturn_cut_costs: () => 'Cut costs for the downturn',

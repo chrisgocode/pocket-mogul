@@ -2,6 +2,7 @@ import { profitPerDayCents } from './business/core';
 import { businessDayOf, findBusiness, type BusinessEconomy } from './business/definition';
 import { TOTAL_SHARES } from './business/listingState';
 import { NORMAL_CLIMATE_BPS, type OwnedBusiness } from './business/owned';
+import type { Specialization, SpecializationRules } from './business/specializationRules';
 import { ownerShares } from './business/ownerShares';
 import type { CommandResult } from './commands';
 import {
@@ -19,6 +20,7 @@ const BPS_PER_PERCENT = 100;
 
 export type DownturnEconomy = {
   readonly rules: DownturnRules;
+  readonly specializations?: SpecializationRules | undefined;
   readonly businesses: BusinessEconomy;
 };
 
@@ -82,12 +84,28 @@ function downturnOn(state: GameState, economy: DownturnEconomy, day: number): Do
   return downturn.status === 'slump' ? afterSlump(downturn) : NO_DOWNTURN;
 }
 
-function inClimate(state: GameState, downturn: Downturn, rules: DownturnRules): GameState {
-  const climateBps = NORMAL_CLIMATE_BPS + downturnPercent(downturn, rules) * BPS_PER_PERCENT;
+function pathPercent(path: Specialization, climate: Climate): number {
+  const { specializations, rules } = climate.economy;
+  if (path === 'none' || specializations === undefined) return 0;
+  const { normalPercent, slumpPercent } = specializations.paths[path];
+  return climate.downturn.status === 'slump' ? slumpPercent - rules.slumpPercent : normalPercent;
+}
+
+type Climate = { readonly downturn: Downturn; readonly economy: DownturnEconomy };
+
+export function climateBpsFor(path: Specialization, climate: Climate): number {
+  const percent = downturnPercent(climate.downturn, climate.economy.rules);
+  return NORMAL_CLIMATE_BPS + (percent + pathPercent(path, climate)) * BPS_PER_PERCENT;
+}
+
+function inClimate(state: GameState, climate: Climate): GameState {
   return {
     ...state,
-    downturn,
-    businesses: state.businesses.map((owned) => ({ ...owned, climateBps })),
+    downturn: climate.downturn,
+    businesses: state.businesses.map((owned) => ({
+      ...owned,
+      climateBps: climateBpsFor(owned.specialization, climate),
+    })),
   };
 }
 
@@ -96,7 +114,7 @@ export function withDownturnDay(state: GameState, economy: DownturnEconomy): Gam
   if (state.clock.simulationMs % dayMs !== 0) return state;
   const downturn = downturnOn(state, economy, state.clock.simulationMs / dayMs);
   if (downturn === state.downturn && downturn.status === 'calm') return state;
-  return inClimate(state, downturn, economy.rules);
+  return inClimate(state, { downturn, economy });
 }
 
 function recoveryDaysAfter(
@@ -126,8 +144,7 @@ export function applyAnswerDownturn(
     ok: true,
     state: inClimate(
       { ...state, cashCents: moneyCents(state.cashCents - cost) },
-      { ...downturn, answer, recoveryDays },
-      economy.rules,
+      { downturn: { ...downturn, answer, recoveryDays }, economy },
     ),
     cashChangeCents: moneyCents(0n - cost),
   };

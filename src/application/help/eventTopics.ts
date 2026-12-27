@@ -1,5 +1,6 @@
 import { stageName } from '@/application/stageNames';
 import { INVESTOR_STAGE } from '@/domain/business/investorRules';
+import type { SpecializationPath } from '@/domain/business/specializationRules';
 import { FLOAT_PERCENTS, LISTING_STAGE } from '@/domain/business/listingState';
 
 import { daysText, type HelpWriter } from './helpTopic';
@@ -44,6 +45,28 @@ const downturns: HelpWriter = (content) => ({
         ],
 });
 
+const signed = (percent: number) => `${percent > 0 ? '+' : ''}${percent}%`;
+
+const paths: HelpWriter = ({ specializations }) => {
+  if (specializations === undefined)
+    return { id: 'paths', title: 'Paths', summary: 'How a business meets hard times', points: [] };
+  const { fromStage, changeCostDays, paths: effects } = specializations;
+  const effect = (name: string, path: SpecializationPath) =>
+    `${name}: ${signed(effects[path].normalPercent)} profit in normal times, ${signed(effects[path].slumpPercent)} in a downturn.`;
+  return {
+    id: 'paths',
+    title: 'Paths',
+    summary: 'How a business meets hard times',
+    points: [
+      `From ${stageName(fromStage)} each business can choose one path. The first choice is free.`,
+      effect('Steady', 'steady'),
+      effect('Boom and bust', 'boom_and_bust'),
+      effect('Recession-proof', 'recession_proof'),
+      `Changing path later costs about ${changeCostDays} days of profit from the treasury.`,
+    ],
+  };
+};
+
 const investors: HelpWriter = ({ investors: { buyBackPercent } }) => ({
   id: 'investors',
   title: 'Investors',
@@ -84,6 +107,7 @@ export const EVENT_TOPICS: readonly HelpWriter[] = [
   dilemmas,
   incidents,
   downturns,
+  paths,
   investors,
   takeovers,
   listing,

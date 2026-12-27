@@ -36,6 +36,7 @@ import {
 import { applyDismissCoachMark } from '@/domain/coachMarks';
 import type { CommandResult, GameCommand } from '@/domain/commands';
 import { applyDismissAccountant, applyHireAccountant } from '@/domain/accountant';
+import { applyChooseSpecialization } from '@/domain/specializationCommands';
 import { applyAnswerDownturn } from '@/domain/downturns';
 import type { GameState } from '@/domain/gameState';
 import { applyPinGoal } from '@/domain/goals';
@@ -124,6 +125,8 @@ const COMMAND_HANDLERS: CommandHandlers = {
       economy: businessEconomy(content),
       rules: content.dilemmas,
     }),
+  ChooseSpecialization: (state, command, content) =>
+    applyChooseSpecialization(state, { ...command, economy: downturnEconomy(content) }),
   AcceptInvestor: (state, command, content) =>
     applyAcceptInvestor(state, {
       ...command,
@@ -244,6 +247,7 @@ const INVESTMENTS = new Set<GameCommand['type']>([
   'HireStaff',
   'GoPublic',
   'BuyOutInvestor',
+  'ChooseSpecialization',
   'MakeTakeoverOffer',
   ...FLAGSHIP_INVESTMENTS,
 ]);

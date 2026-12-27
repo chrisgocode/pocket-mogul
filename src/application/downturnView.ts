@@ -7,6 +7,7 @@ import {
   type Recovery,
   type Slump,
 } from '@/domain/downturnRules';
+import { NORMAL_CLIMATE_BPS } from '@/domain/business/owned';
 import { downturnPercent } from '@/domain/downturns';
 import type { GameState } from '@/domain/gameState';
 import { moneyCents, type MoneyCents } from '@/domain/money';
@@ -15,6 +16,8 @@ import { affordability, type Affordability } from './affordability';
 import { selectCashCents, stateWithUnsavedIncome } from './cashView';
 import type { GameSnapshot } from './game';
 import type { ReturnStory } from './returnStories';
+
+const BPS_PER_PERCENT = 100;
 
 type DownturnContent = NonNullable<Content['downturns']>;
 
@@ -106,6 +109,18 @@ export function selectDownturn(snapshot: GameSnapshot, content: Content): Downtu
     answer: downturn.answer,
     options: optionsFor(downturn, running),
   };
+}
+
+export function climatePercentAt(
+  { state }: GameSnapshot,
+  businessId: string | undefined,
+): number | undefined {
+  const owned = state.businesses.find(({ definitionId }) => definitionId === businessId);
+  return owned && (owned.climateBps - NORMAL_CLIMATE_BPS) / BPS_PER_PERCENT;
+}
+
+export function hasChosenPaths({ state }: GameSnapshot): boolean {
+  return state.businesses.some(({ specialization }) => specialization !== 'none');
 }
 
 function storyOf(downturn: Downturn, rules: DownturnRules): ReturnStory {

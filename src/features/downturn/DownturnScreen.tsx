@@ -1,6 +1,6 @@
 import { Stack } from 'expo-router';
 
-import { selectDownturn, type DownturnOption } from '@/application/downturnView';
+import { hasChosenPaths, selectDownturn, type DownturnOption } from '@/application/downturnView';
 import { getContent } from '@/content';
 import type { GameCommand } from '@/domain/commands';
 import { ActionSheet } from '@/features/game/ActionSheet';
@@ -24,7 +24,8 @@ const answerCommand = ({ answer }: DownturnOption): GameCommand => ({
 });
 
 export function DownturnScreen() {
-  const view = selectDownturn(useGameSnapshot(), getContent());
+  const snapshot = useGameSnapshot();
+  const view = selectDownturn(snapshot, getContent());
   const { confirmation, review, close, confirm } = useGameAction(answerCommand);
   return (
     <Screen tone="businesses">
@@ -39,6 +40,11 @@ export function DownturnScreen() {
         <Card>
           <AppText muted>{recoveringText(view)}</AppText>
         </Card>
+      ) : null}
+      {view.status !== 'calm' && hasChosenPaths(snapshot) ? (
+        <AppText variant="caption" muted>
+          A business with a path of its own feels this differently. Its page shows by how much.
+        </AppText>
       ) : null}
       <ActionSheet
         confirmation={confirmation}

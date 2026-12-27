@@ -36,7 +36,10 @@ export function businessEconomy(content: Content): BusinessEconomy {
 
 export function downturnEconomy(content: Content): DownturnEconomy | undefined {
   const rules = content.downturns;
-  return rules === undefined ? undefined : { rules, businesses: businessEconomy(content) };
+  const { specializations } = content;
+  return rules === undefined
+    ? undefined
+    : { rules, specializations, businesses: businessEconomy(content) };
 }
 
 function shareCount(content: Content, stockId: string): QuantityMicrounits | undefined {

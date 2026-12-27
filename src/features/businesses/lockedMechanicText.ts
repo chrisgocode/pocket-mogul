@@ -86,6 +86,12 @@ export const LOCKED_DEALS: LockedText = {
   summary: 'Buy a rival from the treasury and merge its units and quality',
 };
 
+export const LOCKED_PATH: LockedText = {
+  title: 'Path',
+  feature: 'Steady, boom and bust, or recession-proof',
+  summary: 'Choose how this business does in good times and in a downturn',
+};
+
 export function lockedDeliveryText(locked: {
   readonly unlockStage: number;
   readonly vansPerDriver: number;

@@ -16,6 +16,7 @@ import { mechanicSchema } from './mechanicSchema';
 import { dilemmasSchema, NO_DILEMMA_CONTENT } from './dilemmaSchema';
 import { boardSeatsSchema, NO_BOARD_CONTENT } from './boardSeatSchema';
 import { accountantSchema } from './accountantSchema';
+import { specializationSchema } from './specializationSchema';
 import { downturnSchema } from './downturnSchema';
 import { investorsSchema, NO_INVESTOR_CONTENT } from './investorSchema';
 import { NO_SYNERGY_CONTENT, synergiesSchema } from './synergySchema';
@@ -284,6 +285,7 @@ export const contentSchema = z.object({
   synergies: synergiesSchema.default(NO_SYNERGY_CONTENT),
   dilemmas: dilemmasSchema.default(NO_DILEMMA_CONTENT),
   downturns: downturnSchema.optional(),
+  specializations: specializationSchema.optional(),
   accountant: accountantSchema.optional(),
   boardSeats: boardSeatsSchema.default(NO_BOARD_CONTENT),
   investors: investorsSchema.default(NO_INVESTOR_CONTENT),
