@@ -19,6 +19,7 @@ const tier = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]);
 const categorySchema = z.object({
   id: z.enum(COLLECTIBLE_CATEGORIES),
   name: z.string().min(1),
+  room: z.string().min(1),
   valueNote: z.string().min(1),
   swingBps: nonNegativeInt.max(MOST_SWING_BPS),
   swingDays: positiveInt,

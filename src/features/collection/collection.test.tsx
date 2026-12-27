@@ -10,6 +10,8 @@ import { dollars } from '@/domain/money';
 let mockGame: Promise<OpenedGame>;
 jest.mock('@/bootstrap/deviceGame', () => ({ loadDeviceGame: () => mockGame }));
 
+const HARBOR = '/showroom/yachts';
+
 const DINGHY: OwnedCollectible = {
   pieceId: 'puffin_dinghy',
   acquiredDay: 0,
@@ -60,7 +62,7 @@ describe('the Collection screen (COL01)', () => {
     ).toBeDisabled();
   });
 
-  it('buys a lot after a review and lists it under Your pieces', async () => {
+  it('buys a lot after a review and hangs it in its room', async () => {
     const session = await open('3,000');
     await fireEvent.press(screen.getByRole('button', { name: 'Puffin Dinghy, Buy · $941.67' }));
     expect(screen.getByRole('header', { name: 'Buy Puffin Dinghy' })).toBeOnTheScreen();
@@ -70,12 +72,14 @@ describe('the Collection screen (COL01)', () => {
       await screen.findByRole('button', { name: 'Puffin Dinghy, In your collection' }),
     ).toBeDisabled();
     expect(screen.getByText('1 of 60')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: /^The Harbor, 1 of 10/ }));
+    expect(screen).toHavePathname('/showroom/yachts');
     expect(screen.getByText('Bought today · $0.00 since you bought it')).toBeOnTheScreen();
     expect(session.game.getSnapshot().state.collectibles).toEqual([DINGHY]);
   });
 
   it('sells a piece for 90 percent of its appraised value', async () => {
-    const session = await open('100', { collectibles: [DINGHY] });
+    const session = await open('100', { collectibles: [DINGHY], initialUrl: HARBOR });
     await fireEvent.press(
       screen.getByRole('button', { name: 'Sell Puffin Dinghy, Sell · +$847.50' }),
     );
@@ -83,7 +87,7 @@ describe('the Collection screen (COL01)', () => {
     expect(screen.getByText('90% of appraised value')).toBeOnTheScreen();
     expect(screen.getByText('Tax basis consumed')).toBeOnTheScreen();
     await confirm();
-    expect(await screen.findByText(/^Nothing yet\./)).toBeOnTheScreen();
+    expect(await screen.findByText('0 of 10')).toBeOnTheScreen();
     expect(session.game.getSnapshot().state.collectibles).toEqual([]);
   });
 });
@@ -108,7 +112,7 @@ describe('sets and the showpiece (COL07, COL08)', () => {
   });
 
   it('puts a piece on show and takes it down', async () => {
-    const session = await open('100', { collectibles: [DINGHY] });
+    const session = await open('100', { collectibles: [DINGHY], initialUrl: HARBOR });
     await fireEvent.press(screen.getByRole('button', { name: 'Put Puffin Dinghy on show' }));
     const takeDown = await screen.findByRole('button', { name: 'Take Puffin Dinghy off show' });
     expect(session.game.getSnapshot().state.showpiece).toBe('puffin_dinghy');
@@ -133,5 +137,32 @@ describe('sets and the showpiece (COL07, COL08)', () => {
       }),
     );
     expect(await screen.findByText('Auction house')).toBeOnTheScreen();
+  });
+});
+
+describe('the showroom (COL10)', () => {
+  it('has a room per category with what it holds', async () => {
+    await open('100', { collectibles: [DINGHY] });
+    expect(screen.getAllByRole('button', { name: /^The .* of 10 .* pieces, worth/ })).toHaveLength(
+      6,
+    );
+    expect(
+      screen.getByRole('button', { name: 'The Harbor, 1 of 10 yachts pieces, worth $941.67' }),
+    ).toBeOnTheScreen();
+    expect(
+      screen.getByRole('button', { name: 'The Garage, 0 of 10 cars pieces, worth $0.00' }),
+    ).toBeOnTheScreen();
+  });
+
+  it('shows the pieces still to find in a room', async () => {
+    await open('100', { collectibles: [DINGHY], initialUrl: HARBOR });
+    expect(screen.getByRole('button', { name: /^Sell Puffin Dinghy/ })).toBeOnTheScreen();
+    expect(screen.getAllByLabelText(/, not in your collection, /)).toHaveLength(9);
+    expect(screen.getByText('These turn up at the auction house.')).toBeOnTheScreen();
+  });
+
+  it('says so when a room does not exist', async () => {
+    await open('100', { initialUrl: '/showroom/attic' });
+    expect(screen.getByText('No such room')).toBeOnTheScreen();
   });
 });

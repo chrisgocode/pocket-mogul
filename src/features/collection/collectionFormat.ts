@@ -4,7 +4,7 @@ import type { Rarity } from '@/domain/collection/rules';
 import { formatMoneyExact, type MoneyCents } from '@/domain/money';
 import { formatCashChange } from '@/features/game/priceFormat';
 
-const RARITY_NAMES: Readonly<Record<Rarity, string>> = {
+export const RARITY_NAMES: Readonly<Record<Rarity, string>> = {
   common: 'Common',
   uncommon: 'Uncommon',
   rare: 'Rare',
@@ -38,8 +38,10 @@ export function heldNote(owned: OwnedPiece): string {
   return `${held} · ${formatCashChange(owned.gainCents)} since you bought it`;
 }
 
-export function piecesNote(view: CollectionView): string {
-  return `${view.pieces.length} of ${view.pieceCount} pieces · selling pays ${view.saleReturnPercent}% of appraised value`;
+export function showroomNote(view: CollectionView): string {
+  return view.pieces.length === 0
+    ? 'Nothing yet. Buy a lot from the auction house: every piece counts in your net worth.'
+    : 'Open a room to see, show or sell its pieces.';
 }
 
 export function perkLabel(perk: CollectionSetView['perk']): string {

@@ -1,4 +1,5 @@
 import { selectCollection } from '@/application/collectionView';
+import { selectShowroom } from '@/application/showroomView';
 import { getContent } from '@/content';
 import { AdRewardButton } from '@/features/adRewards/AdRewardButton';
 import { ActionSheet } from '@/features/game/ActionSheet';
@@ -11,23 +12,23 @@ import { StatPair } from '@/ui/StatPair';
 
 import { AuctionLotCard } from './AuctionLotCard';
 import { collectionActionCommand, collectionActionSheetText } from './collectionAction';
-import { auctionNote } from './collectionFormat';
-import { PiecesSection } from './PiecesSection';
+import { auctionNote, showroomNote } from './collectionFormat';
 import { SetsSection } from './SetsSection';
-import { useShowpiece } from './useShowpiece';
+import { ShowroomSection } from './ShowroomSection';
 
 export function CollectionScreen() {
-  const view = selectCollection(useGameSnapshot(), getContent());
+  const snapshot = useGameSnapshot();
+  const view = selectCollection(snapshot, getContent());
+  const rooms = selectShowroom(snapshot, getContent());
   const format = useMoneyFormat();
   const { confirmation, review, close, confirm } = useGameAction(collectionActionCommand);
-  const { saleReturnPercent } = view;
-  const show = useShowpiece();
   return (
     <Screen tone="profile">
       <StatPair
         left={{ label: 'Collection value', value: format.short(view.valueCents) }}
         right={{ label: 'Pieces', value: `${view.pieces.length} of ${view.pieceCount}` }}
       />
+      <ShowroomSection rooms={rooms} note={showroomNote(view)} />
       <Section title="Auction house" note={auctionNote(view)}>
         {view.lots.map((lot) => (
           <AuctionLotCard key={lot.piece.id} lot={lot} onBuy={() => review({ kind: 'buy', lot })} />
@@ -38,11 +39,6 @@ export function CollectionScreen() {
           reward="redraw the lots"
         />
       </Section>
-      <PiecesSection
-        view={view}
-        onSell={(owned) => review({ kind: 'sell', owned, saleReturnPercent })}
-        onShow={show}
-      />
       <SetsSection sets={view.sets} />
       <ActionSheet
         confirmation={confirmation}

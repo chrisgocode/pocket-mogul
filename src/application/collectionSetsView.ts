@@ -37,8 +37,12 @@ function countedSets(state: GameState, content: Content): readonly SetContent[] 
   );
 }
 
+export function countedPieceIds(state: GameState, content: Content): string[] {
+  return countedSets(state, content).flatMap((set) => set.pieceIds);
+}
+
 export function countedPieceCount(state: GameState, content: Content): number {
-  return countedSets(state, content).reduce((total, set) => total + set.pieceIds.length, 0);
+  return countedPieceIds(state, content).length;
 }
 
 function statusOf(set: SetContent, state: GameState, missing: number): CollectionSetView['status'] {
