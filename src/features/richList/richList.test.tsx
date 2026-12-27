@@ -51,11 +51,15 @@ describe('Rich List (UX03d)', () => {
     expect(await screen.findByText('#19 of 21')).toBeOnTheScreen();
     expect(screen.getByText('$6.00K behind Chainpeng Zap')).toBeOnTheScreen();
     expect(
-      screen.getByLabelText('Number 1, Elon Tusk, Rockets and electric cars, $5.00B'),
+      screen.getByLabelText(
+        'Number 1, Elon Tusk, Tusk Orbital · Rockets and electric cars, $5.00B',
+      ),
     ).toBeOnTheScreen();
     expect(screen.getByLabelText('Number 19, You, Peak net worth, $6.00K')).toBeOnTheScreen();
     expect(
-      screen.getByLabelText('Number 21, Thomas Peterfee, Discount brokerage, $2.00K'),
+      screen.getByLabelText(
+        'Number 21, Thomas Peterfee, Peterfee Brokerage · Discount brokerage, $2.00K, Buy $400.00',
+      ),
     ).toBeOnTheScreen();
   });
 
@@ -71,5 +75,39 @@ describe('Rich List (UX03d)', () => {
     expect(await screen.findByText(PASSED)).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: `${PASSED}. Dismiss` }));
     expect(screen.queryByText(PASSED)).toBeNull();
+  });
+});
+
+describe('Rich List buyouts (UX03e)', () => {
+  const FOR_SALE = /^Number 21, Thomas Peterfee, .* Buy/;
+
+  it('buys a passed mogul’s company and shows it as a trophy', async () => {
+    await start('/rich-list', RANKED);
+    expect(screen.getByText('Pass a mogul and their company goes up for sale.')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: FOR_SALE }));
+    expect(screen.getByRole('header', { name: 'Buy Peterfee Brokerage' })).toBeOnTheScreen();
+    expect(screen.getByText('Counts at the price you pay')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: /^Confirm purchase/ }));
+    expect(await screen.findByText(/^1 of 20 companies bought/)).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: FOR_SALE })).toBeNull();
+    expect(screen.getByLabelText(/^Number 21, .* Yours · /)).toBeOnTheScreen();
+  });
+
+  it('offers no company the player has not passed', async () => {
+    await start('/rich-list', RANKED);
+    expect(screen.queryByRole('button', { name: /^Number 1, Elon Tusk/ })).toBeNull();
+  });
+
+  it('lists a bought company with the holdings on Profile', async () => {
+    await start('/portfolio', {
+      ...RANKED,
+      acquisitions: [
+        { mogulId: 'mogul_peterfee', priceCents: dollars('400'), boughtDay: 0, remainder: 0 },
+      ],
+    });
+    await fireEvent.press(screen.getByRole('tab', { name: 'Holdings' }));
+    expect(
+      screen.getByLabelText('Peterfee Brokerage, Rich List trophy, $400.00, Kept for good'),
+    ).toBeOnTheScreen();
   });
 });

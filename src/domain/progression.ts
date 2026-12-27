@@ -1,3 +1,4 @@
+import { acquisitionValueCents } from './acquisitions';
 import { taxLiabilityCents } from './tax/assessment';
 import { carryingValueCents } from './business/core';
 import { collectionValueCents } from './collection/appraisal';
@@ -28,7 +29,7 @@ const businessCarryingValue: AssetValuation = (state) =>
   state.businesses.reduce<bigint>(
     (total, business) =>
       total + (business.listing.status === 'private' ? carryingValueCents(business) : 0n),
-    0n,
+    acquisitionValueCents(state.acquisitions),
   );
 
 const propertyEstimatedValue: AssetValuation = (state, rules) =>

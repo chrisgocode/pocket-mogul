@@ -37,6 +37,7 @@ function assetName(content: Content, assetId: string): string {
     ...content.stocks,
     ...content.coins,
     ...content.collection.pieces,
+    ...content.moguls.map(({ id, company }) => ({ id, name: company })),
   ];
   return named.find((listed) => listed.id === assetId)?.name ?? assetId;
 }

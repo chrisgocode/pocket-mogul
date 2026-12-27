@@ -9,7 +9,7 @@ type Figures = { readonly value: string; readonly detail: string };
 
 type HoldingBase = {
   readonly id: string;
-  readonly kind: 'business' | 'property' | 'asset';
+  readonly kind: 'business' | 'property' | 'asset' | 'company';
   readonly title: string;
   readonly subtitle: string;
 };
@@ -61,6 +61,17 @@ function positionRow(held: Holdings['positions'][number], format: MoneyFormat) {
   );
 }
 
+function companyRow(held: Holdings['companies'][number], format: MoneyFormat) {
+  const detail = 'Kept for good';
+  return holdingRow(
+    { id: held.id, kind: 'company', title: held.name, subtitle: 'Rich List trophy' },
+    {
+      shown: { value: format.short(held.valueCents), detail },
+      exact: { value: formatMoneyExact(held.valueCents), detail },
+    },
+  );
+}
+
 export function holdingRows(holdings: Holdings, format: MoneyFormat) {
   return [
     ...holdings.businesses.map((held) =>
@@ -70,6 +81,7 @@ export function holdingRows(holdings: Holdings, format: MoneyFormat) {
         format,
       ),
     ),
+    ...holdings.companies.map((held) => companyRow(held, format)),
     ...holdings.properties.map((held) =>
       soldRow(
         {

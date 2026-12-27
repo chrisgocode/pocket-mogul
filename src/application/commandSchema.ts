@@ -229,6 +229,7 @@ const gameCommandSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('ClaimBriefing') }),
   z.object({ type: z.literal('ClaimAdReward'), presentationId: z.string().min(1), offer: adOffer }),
   z.object({ type: z.literal('DismissRichListNews') }),
+  z.object({ type: z.literal('BuyMogulCompany'), mogulId: assetId, priceCents: amountCents }),
   z.object({ type: z.literal('AdvanceTime') }),
   z.object({ type: z.literal('SettleOffline') }),
   z.object({ type: z.literal('AcknowledgeReturnSummary') }),

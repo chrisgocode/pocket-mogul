@@ -13,6 +13,7 @@ export function HoldingsCard({ holdings }: { holdings: Holdings }) {
       router.push({ pathname: '/businesses/[businessId]', params: { businessId: row.id } });
     else if (row.kind === 'property')
       router.push({ pathname: '/properties/[propertyId]', params: { propertyId: row.id } });
+    else if (row.kind === 'company') router.push('/rich-list');
     else router.push({ pathname: '/markets/[assetId]', params: { assetId: row.id } });
   };
   return (

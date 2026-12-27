@@ -11,7 +11,7 @@ import { adRewardSchema, NO_AD_REWARD_CONTENT } from './adRewardSchema';
 import { NO_PURCHASE_CONTENT, purchaseSchema } from './purchaseSchema';
 import { briefingSchema, NO_BRIEFING_CONTENT } from './briefingSchema';
 import { goalSchema, rankSchema } from './goalSchema';
-import { mogulSchema } from './richListSchema';
+import { acquisitionRulesSchema, DEFAULT_ACQUISITION_RULES, mogulSchema } from './richListSchema';
 import { mechanicSchema } from './mechanicSchema';
 import { dilemmasSchema, NO_DILEMMA_CONTENT } from './dilemmaSchema';
 import { NO_SYNERGY_CONTENT, synergiesSchema } from './synergySchema';
@@ -287,6 +287,7 @@ export const contentSchema = z.object({
   ranks: z.array(rankSchema).default([]),
   reviewPromptClaimedGoals: z.array(positiveInt).default([]),
   moguls: z.array(mogulSchema).default([]),
+  acquisitions: acquisitionRulesSchema.default(DEFAULT_ACQUISITION_RULES),
   briefing: briefingSchema.default(NO_BRIEFING_CONTENT),
   adRewards: adRewardSchema.default(NO_AD_REWARD_CONTENT),
   purchases: purchaseSchema.default(NO_PURCHASE_CONTENT),

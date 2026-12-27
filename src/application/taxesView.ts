@@ -16,10 +16,17 @@ const WHOLE_SOURCES: Readonly<Record<string, string>> = {
   [AD_REWARD_TAX_SOURCE]: 'Ad rewards',
 };
 
+function namedSources(kind: string | undefined, content: Content) {
+  if (kind === 'business') return content.businesses;
+  if (kind === 'rental') return content.properties;
+  if (kind === 'company') return content.moguls.map(({ id, company }) => ({ id, name: company }));
+  return [];
+}
+
 function taxSourceName(source: string, content: Content): string {
   const [kind, id] = source.split(':');
-  if (kind === 'business') return content.businesses.find((b) => b.id === id)?.name ?? source;
-  if (kind === 'rental') return content.properties.find((p) => p.id === id)?.name ?? source;
+  const named = namedSources(kind, content);
+  if (named.length > 0) return named.find((each) => each.id === id)?.name ?? source;
   return WHOLE_SOURCES[source] ?? 'Stock dividends';
 }
 

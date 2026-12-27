@@ -4,6 +4,7 @@ import { fileTaxReturn } from '@/domain/tax/filing';
 import { collectTaxDebt, taxRestricted } from '@/domain/tax/collection';
 import { applyGoPublic } from '@/domain/business/listingCommands';
 import type { Content } from '@/content';
+import { applyBuyMogulCompany } from '@/domain/acquisitions';
 import { applyClaimAdReward } from '@/domain/adRewardEffects';
 import { withOfflineDoubleCleared } from '@/domain/adRewards';
 import { applyActivateBoost, applyRecordAdReward } from '@/domain/boost';
@@ -53,6 +54,7 @@ import { applySkipTutorial } from '@/domain/tutorial';
 import { applyWalletUpgrade } from '@/domain/wallet';
 
 import {
+  acquisitionEconomy,
   adRewardEconomy,
   briefingRules,
   businessEconomy,
@@ -151,6 +153,8 @@ const COMMAND_HANDLERS: CommandHandlers = {
   ClaimBriefing: (state, _command, content) => applyClaimBriefing(state, briefingRules(content)),
   ClaimAdReward: (state, command, content) =>
     applyClaimAdReward(state, { offer: command.offer, economy: adRewardEconomy(content) }),
+  BuyMogulCompany: (state, command, content) =>
+    applyBuyMogulCompany(state, { ...command, economy: acquisitionEconomy(content) }),
   DismissRichListNews: (state) => applyDismissRichListNews(state),
   PinGoal: (state, command, content) =>
     applyPinGoal(state, { goalId: command.goalId, rules: goalRules(content) }),
@@ -198,6 +202,7 @@ const INVESTMENTS = new Set<GameCommand['type']>([
   'BuyBusiness',
   'BuyProperty',
   'BuyCollectible',
+  'BuyMogulCompany',
   'BuyUnit',
   'UpgradeBusiness',
   'UpgradeProperty',

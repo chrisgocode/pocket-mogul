@@ -1,34 +1,57 @@
 import { StyleSheet, View } from 'react-native';
 
 import type { RichListRow } from '@/application/richListView';
-import { formatMoneyCompact } from '@/domain/money';
+import { formatMoneyCompact, formatRatePerMinute } from '@/domain/money';
 import { ListRow } from '@/ui/ListRow';
-import { AppText } from '@/ui/Typography';
 import { colors, radius, spacing } from '@/ui/tokens';
 
-export function RichListRowLine({ row }: { row: RichListRow }) {
+import type { Buyout } from './buyoutAction';
+import { RichListPlace } from './RichListPlace';
+
+function companyText(row: RichListRow): string | undefined {
+  if (row.who === 'player') return undefined;
+  const { company } = row;
+  if (company.status === 'owned')
+    return `Yours · ${formatRatePerMinute(company.incomePerMinuteCents)}`;
+  return company.status === 'forSale' ? `Buy ${formatMoneyCompact(company.priceCents)}` : undefined;
+}
+
+function subtitleOf(row: RichListRow): string {
+  return row.who === 'player' ? row.sector : `${row.company.name} · ${row.sector}`;
+}
+
+export function RichListRowLine({
+  row,
+  onBuy,
+}: {
+  row: RichListRow;
+  onBuy: (buyout: Buyout) => void;
+}) {
   const fortune = formatMoneyCompact(row.fortuneCents);
-  const isPlayer = row.who === 'player';
+  const subtitle = subtitleOf(row);
+  const detail = companyText(row);
+  const label = [`Number ${row.place}`, row.name, subtitle, fortune, detail];
   return (
-    <View style={isPlayer ? styles.player : undefined}>
+    <View style={row.who === 'player' ? styles.player : undefined}>
       <ListRow
-        leading={
-          <AppText variant="number" muted={!isPlayer} style={styles.place}>
-            {String(row.place)}
-          </AppText>
-        }
+        leading={<RichListPlace row={row} />}
         title={row.name}
         titleTone={row.nameTone}
-        subtitle={row.sector}
+        subtitle={subtitle}
         value={fortune}
-        accessibilityLabel={`Number ${row.place}, ${row.name}, ${row.sector}, ${fortune}`}
+        detail={detail}
+        accessibilityLabel={label.filter((part) => part !== undefined).join(', ')}
+        onPress={
+          row.who === 'mogul' && row.company.status === 'forSale'
+            ? () => onBuy({ mogulId: row.id, mogulName: row.name, company: row.company })
+            : undefined
+        }
       />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  place: { width: spacing.xl, textAlign: 'center' },
   player: {
     backgroundColor: colors.surfaceMuted,
     borderRadius: radius.md,

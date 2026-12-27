@@ -29,6 +29,7 @@ const economy: PassiveEconomy = {
   businesses: { catalog: [vendingDefinition, pennyStand, leakyStand], rules: businessRules },
   properties: { catalog: [], rules: propertyRules },
   dividendRates: {},
+  acquisitions: { priceBps: 2000, paybackMinutes: 600 },
 };
 
 function owning(...businesses: OwnedBusiness[]): GameState {

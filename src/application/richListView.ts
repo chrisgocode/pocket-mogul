@@ -5,6 +5,7 @@ import { formatMoneyCompact, moneyCents, type MoneyCents } from '@/domain/money'
 import { mogulFortunes, type RankingMove, type RichListNews } from '@/domain/richList';
 
 import { richListRules } from './economy';
+import { mogulCompany, type MogulCompany } from './mogulCompanyView';
 
 export type RichListRow = {
   readonly id: string;
@@ -12,9 +13,8 @@ export type RichListRow = {
   readonly name: string;
   readonly sector: string;
   readonly fortuneCents: MoneyCents;
-  readonly who: 'player' | 'mogul';
   readonly nameTone: 'plain' | 'gold';
-};
+} & ({ readonly who: 'player' } | { readonly who: 'mogul'; readonly company: MogulCompany });
 
 export type RichListView =
   | { readonly status: 'hidden' }
@@ -26,7 +26,9 @@ export type RichListView =
       readonly ahead: { readonly name: string; readonly gapCents: MoneyCents } | undefined;
     };
 
-type Entry = Omit<RichListRow, 'place'>;
+type Unplaced<Row> = Row extends RichListRow ? Omit<Row, 'place'> : never;
+
+type Entry = Unplaced<RichListRow>;
 
 const PLAYER_ID = 'player';
 
@@ -53,6 +55,7 @@ export function selectRichList(state: GameState, content: Content): RichListView
       fortuneCents,
       who: 'mogul',
       nameTone: 'plain',
+      company: mogulCompany(state, { mogulId: id, fortuneCents, content }),
     }),
   );
   const founder = holdsEntitlement(state, 'founder');

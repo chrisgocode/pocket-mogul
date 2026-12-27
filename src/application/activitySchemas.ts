@@ -20,7 +20,7 @@ const groupedEarnings = {
 };
 
 const assetDeal = {
-  asset: z.enum(['business', 'property', 'collectible']),
+  asset: z.enum(['business', 'property', 'collectible', 'company']),
   assetId,
   cashChangeCents: cents,
 };

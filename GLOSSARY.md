@@ -450,6 +450,14 @@ _Avoid_: Improvement, renovation (for the group)
 What a property counts for in net worth: its catalog price plus 80% of its upgrade spending; a sale pays 95% of it.
 _Avoid_: Market value, appraisal
 
+**Buyout**:
+Buying a passed mogul's company from the Rich List with cash. It pays a fixed income and cannot be sold.
+_Avoid_: Takeover (that is a business buying a rival), acquisition (in player-facing text)
+
+**Trophy**:
+The gold mark on a Rich List row whose company the player has bought.
+_Avoid_: Badge (that is a goal's reward)
+
 **Wallet upgrade**:
 A purchase that permanently raises the cash earned per tap.
 _Avoid_: Card upgrade, tap upgrade
