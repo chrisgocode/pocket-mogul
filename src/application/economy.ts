@@ -4,6 +4,9 @@ import { getPastContent, businessDefinition, type Content, type Stock } from '@/
 import type { BusinessEconomy } from '@/domain/business/definition';
 import type { CollectionEconomy } from '@/domain/collection/rules';
 import type { DividendRates } from '@/domain/dividends';
+import type { BoardRules } from '@/domain/boardSeats';
+import { units, type QuantityMicrounits } from '@/domain/money';
+import { quoteTrade } from '@/domain/tradeQuotes';
 import type { DownturnEconomy } from '@/domain/downturns';
 import type { MarketEconomy, MarketInstrument } from '@/domain/market';
 import type { PassiveEconomy } from '@/domain/passiveIncome';
@@ -36,6 +39,26 @@ export function downturnEconomy(content: Content): DownturnEconomy | undefined {
   return rules === undefined ? undefined : { rules, businesses: businessEconomy(content) };
 }
 
+function shareCount(content: Content, stockId: string): QuantityMicrounits | undefined {
+  const count = content.boardSeats.sharesByStock[stockId];
+  return count === undefined ? undefined : units(String(count));
+}
+
+export function boardRules(content: Content): BoardRules {
+  return {
+    seats: content.boardSeats.seats,
+    companies: content.stocks.flatMap(({ id, initialPrice }) => {
+      const shares = shareCount(content, id);
+      if (shares === undefined) return [];
+      const value = quoteTrade(
+        { side: 'sell', quantity: shares },
+        { price: initialPrice, feeBps: 0 },
+      );
+      return [{ id, shares, valueCents: value.notionalCents }];
+    }),
+  };
+}
+
 export function propertyEconomy(content: Content): PropertyEconomy {
   return { catalog: content.properties, rules: content.economy.propertyRules };
 }
@@ -57,6 +80,7 @@ export function passiveEconomy(content: Content): PassiveEconomy {
     properties: propertyEconomy(content),
     dividendRates: dividendRates(content),
     acquisitions: content.acquisitions,
+    board: boardRules(content),
   };
 }
 
@@ -128,14 +152,20 @@ function stockShockBps(stock: Stock, content: Content): number {
     : market.stocks.assetShockBps;
 }
 
-function instruments(content: Content, state?: GameState): MarketInstrument[] {
-  const stocks = content.stocks.map((stock) => ({
+function stockInstrument(stock: Stock, content: Content): MarketInstrument {
+  const shares = shareCount(content, stock.id);
+  return {
     id: stock.id,
-    market: 'stocks' as const,
+    market: 'stocks',
     sector: stock.sector,
     initialPrice: stock.initialPrice,
     assetShockBps: stockShockBps(stock, content),
-  }));
+    ...(shares === undefined ? {} : { shares }),
+  };
+}
+
+function instruments(content: Content, state?: GameState): MarketInstrument[] {
+  const stocks = content.stocks.map((stock) => stockInstrument(stock, content));
   const coins = content.coins.map((coin) => ({
     id: coin.id,
     market: 'crypto' as const,

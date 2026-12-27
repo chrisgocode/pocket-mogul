@@ -239,6 +239,7 @@ export const saveDocumentSchema = z.looseObject({
   downturn: savedDownturn.default(NO_DOWNTURN),
   priceAlerts: savedPriceAlerts.default(NO_SAVED_ALERTS),
   accountant: savedAccountant,
+  boardRemainders: z.record(z.string(), z.number().int().nonnegative()).default({}),
   investor: z.record(z.string().min(1), savedInvestor).default({}),
   vending: z.record(z.string().min(1), savedVending).default({}),
   carWash: z.record(z.string().min(1), savedCarWash).default({}),

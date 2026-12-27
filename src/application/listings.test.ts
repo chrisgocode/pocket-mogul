@@ -154,7 +154,7 @@ describe('listed order checks', () => {
           quotedTick: 0,
         },
       }),
-    ).toEqual({ ok: false, error: 'INSUFFICIENT_HOLDING' });
+    ).toEqual({ ok: false, error: 'NOT_ENOUGH_SHARES' });
     session.clock.advance(60_000);
     expect(
       await session.game.dispatch({

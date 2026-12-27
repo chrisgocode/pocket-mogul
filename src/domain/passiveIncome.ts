@@ -5,6 +5,7 @@ import {
   type AcquisitionRules,
   type CompanyEarning,
 } from './acquisitions';
+import { boardSalaries, type BoardRules } from './boardSeats';
 import { accumulatedPayouts } from './business/listingPayout';
 import { cashPerMinuteCents } from './business/core';
 import { findBusiness, type BusinessEconomy } from './business/definition';
@@ -27,6 +28,7 @@ export type PassiveEconomy = {
   readonly properties: PropertyEconomy;
   readonly dividendRates: DividendRates;
   readonly acquisitions: AcquisitionRules;
+  readonly board: BoardRules;
 };
 
 type Stream = { readonly id: string; readonly ratePerMinuteCents: MoneyCents };
@@ -63,7 +65,8 @@ export function businessIncomePerMinuteCents(
 ): MoneyCents {
   return moneyCents(
     totalRate(businessStreams(state, economy.businesses)) +
-      acquisitionIncomePerMinuteCents(state.acquisitions, economy.acquisitions),
+      acquisitionIncomePerMinuteCents(state.acquisitions, economy.acquisitions) +
+      totalRate(boardSalaries(state.positions, economy.board)),
   );
 }
 
@@ -100,6 +103,8 @@ function accrue(streams: readonly Stream[], period: { elapsedMs: number; remaind
 
 type Accrued = {
   readonly acquisitions: GameState['acquisitions'];
+  readonly boardRemainders: GameState['boardRemainders'];
+  readonly salariesCents: MoneyCents;
   readonly companyEarnings: readonly CompanyEarning[];
   readonly accounting: readonly BusinessAccounting[];
   readonly shareholderPayouts: GameState['shareholderPayouts'];
@@ -130,6 +135,10 @@ function settledSources(state: GameState, { elapsedMs, economy }: Advance) {
       elapsedMs,
       rules: economy.acquisitions,
     }),
+    salaries: accrue(boardSalaries(state.positions, economy.board), {
+      elapsedMs,
+      remainders: state.boardRemainders,
+    }),
     dividends: advanceDividends(
       { accruals: state.dividendAccruals, positions: state.positions },
       { fromMs, toMs: fromMs + elapsedMs, rates: economy.dividendRates },
@@ -139,10 +148,14 @@ function settledSources(state: GameState, { elapsedMs, economy }: Advance) {
 
 function accruedIncome(state: GameState, advance: Advance): Accrued {
   const { income } = state;
-  const { business, rent, companies, dividends } = settledSources(state, advance);
-  const businessesCents = moneyCents(business.toCashCents + companies.earnedCents);
+  const { business, rent, companies, salaries, dividends } = settledSources(state, advance);
+  const businessesCents = moneyCents(
+    business.toCashCents + companies.earnedCents + salaries.earnedCents,
+  );
   return {
     acquisitions: companies.acquisitions,
+    boardRemainders: salaries.remainders,
+    salariesCents: moneyCents(salaries.earnedCents),
     companyEarnings: companies.earnings,
     accounting: business.accounting,
     shareholderPayouts: accumulatedPayouts(state.shareholderPayouts, business.outsidePayouts),
@@ -168,6 +181,7 @@ export type AdvancedTime = {
   readonly history?: MarketHistory;
   readonly accounting: readonly BusinessAccounting[];
   readonly companyEarnings: readonly CompanyEarning[];
+  readonly salariesCents: MoneyCents;
   readonly state: GameState;
   readonly earnedCents: MoneyCents;
   readonly earnings: IncomeBySource;
@@ -179,38 +193,25 @@ export function advanceTime(
   state: GameState,
   advance: { elapsedMs: number; wallMs: number; economy: PassiveEconomy },
 ): AdvancedTime {
-  const {
-    acquisitions,
-    companyEarnings,
-    accounting,
-    earnings,
-    income,
-    businesses,
-    closures,
-    incidents,
-    dividendAccruals,
-    shareholderPayouts,
-  } = accruedIncome(state, advance);
+  const { companyEarnings, salariesCents, accounting, earnings, closures, incidents, ...changes } =
+    accruedIncome(state, advance);
   const earnedCents = totalIncome(earnings);
   return {
     accounting,
     companyEarnings,
+    salariesCents,
     earnedCents,
     earnings,
     closures,
     incidents,
     state: {
       ...state,
+      ...changes,
       cashCents: moneyCents(state.cashCents + earnedCents),
       clock: {
         simulationMs: state.clock.simulationMs + advance.elapsedMs,
         lastWallCheckpointMs: advance.wallMs,
       },
-      income,
-      acquisitions,
-      businesses,
-      dividendAccruals,
-      shareholderPayouts,
     },
   };
 }

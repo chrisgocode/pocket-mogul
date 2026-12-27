@@ -25,6 +25,21 @@ const dividends: HelpWriter = ({ stocks }) => ({
   ],
 });
 
+const boards: HelpWriter = ({ boardSeats: { seats } }) => ({
+  id: 'board_seats',
+  title: 'Board seats',
+  summary: 'Own enough of a company and it pays you',
+  points:
+    seats.length === 0
+      ? []
+      : [
+          'Every stock has a fixed number of shares, and you can never buy more than there are.',
+          `Own a big enough part and you get a title: ${seats.map(({ percent, title }) => `${title} at ${percent}%`).join(', ')}.`,
+          'Each title pays a fixed salary for as long as you keep the shares. A bigger one pays more.',
+          'The Board seats page in Markets lists yours and the closest ones.',
+        ],
+});
+
 const alerts: HelpWriter = () => ({
   id: 'price_alerts',
   title: 'Price alerts',
@@ -66,6 +81,7 @@ const collection: HelpWriter = (content) => {
 export const ASSET_TOPICS: readonly HelpWriter[] = [
   trading,
   dividends,
+  boards,
   alerts,
   property,
   collection,

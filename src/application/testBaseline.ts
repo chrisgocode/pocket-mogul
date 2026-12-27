@@ -54,6 +54,7 @@ export const BASELINE_STATE = {
   downturn: { status: 'calm', endedDay: null },
   priceAlerts: { waiting: [], reached: [], notifications: 'off' },
   accountant: { status: 'none', filings: [] },
+  boardRemainders: {},
   entitlements: {},
   adRewards: {
     dayKey: '',

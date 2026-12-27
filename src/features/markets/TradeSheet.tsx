@@ -1,4 +1,5 @@
 import { TradeTaxLines } from './TradeTaxLines';
+import { SeatChangeLine } from '@/features/boardSeats/SeatChangeLine';
 import { Button } from '@/ui/Button';
 import { DetailLine } from '@/ui/DetailLine';
 import { KeyboardSheet } from '@/ui/KeyboardSheet';
@@ -32,6 +33,9 @@ export function TradeSheet({ name, sheet }: { name: string; sheet: TradeSheetCon
         : quoteLines(quoted, { tick: ticket.tick, units: sheet.units }).map((line) => (
             <DetailLine key={line.label} {...line} />
           ))}
+      {ticket.status === 'ready' ? (
+        <SeatChangeLine assetId={sheet.assetId} quote={ticket.quote} />
+      ) : null}
       <TradeTaxLines sheet={sheet} />
       <TradeNotices sheet={sheet} />
       <Button

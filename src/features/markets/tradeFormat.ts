@@ -52,6 +52,7 @@ function refusalText(error: GameErrorCode, { minimum, units }: RefusalContext): 
     return `Trades start at ${formatMoneyExact(minimum)}. Selling your whole position is always allowed.`;
   }
   if (error === 'INSUFFICIENT_CASH') return "You don't have enough cash for this, fee included.";
+  if (error === 'NOT_ENOUGH_SHARES') return `There are not that many ${units.plural} left to buy.`;
   if (error === 'INSUFFICIENT_HOLDING') return `You don't own that many ${units.plural}.`;
   return 'Enter a positive amount with up to 6 decimal places.';
 }

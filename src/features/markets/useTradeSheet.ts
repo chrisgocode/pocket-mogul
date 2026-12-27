@@ -99,6 +99,7 @@ export function useTradeSheet({ assetId, units }: { assetId: string; units: Trad
   };
   return {
     ...entry,
+    assetId,
     units,
     stale,
     confirmation,
