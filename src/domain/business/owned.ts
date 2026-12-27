@@ -51,6 +51,8 @@ export type RushDay =
   | { readonly status: 'none' }
   | { readonly status: 'active'; readonly endsDay: number; readonly profitBps: number };
 
+export const NORMAL_CLIMATE_BPS = 10_000;
+
 export type OwnedBusiness = {
   readonly definitionId: string;
   readonly stage: number;
@@ -69,6 +71,7 @@ export type OwnedBusiness = {
   readonly incident: ActiveIncident;
   readonly rushDay: RushDay;
   readonly aftermath: Aftermath;
+  readonly climateBps: number;
   readonly investor: InvestorStake;
   readonly vending: VendingOperation;
   readonly carWash: CarWashOperation;
@@ -89,6 +92,14 @@ export type OwnedBusiness = {
 
 const FIRST_STAGE = 1;
 
+const CALM = {
+  insurance: NO_INSURANCE,
+  incident: NO_INCIDENT,
+  rushDay: { status: 'none' },
+  aftermath: NO_AFTERMATH,
+  climateBps: NORMAL_CLIMATE_BPS,
+} as const satisfies Partial<OwnedBusiness>;
+
 export function newBusiness(
   definition: BusinessDefinition,
   opening: { readonly rules: BusinessRules; readonly atMs: number },
@@ -107,10 +118,7 @@ export function newBusiness(
     status: 'open',
     purchasedDay: businessDayOf(opening.atMs, opening.rules),
     capitalizedSpendCents: definition.price,
-    insurance: NO_INSURANCE,
-    incident: NO_INCIDENT,
-    rushDay: { status: 'none' },
-    aftermath: NO_AFTERMATH,
+    ...CALM,
     investor: NO_INVESTOR,
     vending: NO_VENDING,
     carWash: NO_CAR_WASH,

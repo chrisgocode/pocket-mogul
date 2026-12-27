@@ -17,6 +17,7 @@ import { SEASONS } from '@/domain/business/hotelRules';
 import { STOCK_MIXES, VENDING_LOCATIONS } from '@/domain/business/vendingRules';
 import { COACH_MARKS } from '@/domain/coachMarks';
 import type { GameCommand } from '@/domain/commands';
+import { DOWNTURN_ANSWERS } from '@/domain/downturnRules';
 import { moneyCents, quantityMicrounits } from '@/domain/money';
 import { PROPERTY_TRACKS } from '@/domain/propertyQuotes';
 import { MOTION_PREFERENCES, NUMBER_FORMATS, SWITCH_VALUES } from '@/domain/settings';
@@ -52,6 +53,7 @@ const gameCommandSchema = z.discriminatedUnion('type', [
   }),
   z.object({ type: z.literal('UpgradeWallet'), fromLevel: z.number().int().nonnegative() }),
   z.object({ type: z.literal('BuyBusiness'), businessId }),
+  z.object({ type: z.literal('AnswerDownturn'), answer: z.enum(DOWNTURN_ANSWERS) }),
   z.object({ type: z.literal('AcceptInvestor'), businessId, amountCents }),
   z.object({ type: z.literal('BuyOutInvestor'), businessId, amountCents }),
   z.object({

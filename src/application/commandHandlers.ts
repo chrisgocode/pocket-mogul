@@ -35,6 +35,7 @@ import {
 } from '@/domain/collection/commands';
 import { applyDismissCoachMark } from '@/domain/coachMarks';
 import type { CommandResult, GameCommand } from '@/domain/commands';
+import { applyAnswerDownturn } from '@/domain/downturns';
 import type { GameState } from '@/domain/gameState';
 import { applyPinGoal } from '@/domain/goals';
 import { applyClaimGoals } from '@/domain/goalRewards';
@@ -60,6 +61,7 @@ import {
   briefingRules,
   businessEconomy,
   collectionEconomy,
+  downturnEconomy,
   goalRules,
   propertyEconomy,
   tradeEconomy,
@@ -106,6 +108,8 @@ const COMMAND_HANDLERS: CommandHandlers = {
   UpgradeStage: withEconomy(applyUpgradeStage),
   SetInsurance: withEconomy(applySetInsurance),
   ...FLAGSHIP_HANDLERS,
+  AnswerDownturn: (state, command, content) =>
+    applyAnswerDownturn(state, { ...command, economy: downturnEconomy(content) }),
   AnswerDilemma: (state, command, content) =>
     applyAnswerDilemma(state, {
       ...command,
@@ -230,7 +234,9 @@ const INVESTMENTS = new Set<GameCommand['type']>([
 
 function restrictedInvestment(command: GameCommand): boolean {
   return (
-    INVESTMENTS.has(command.type) || (command.type === 'ExecuteTrade' && command.side === 'buy')
+    INVESTMENTS.has(command.type) ||
+    (command.type === 'ExecuteTrade' && command.side === 'buy') ||
+    (command.type === 'AnswerDownturn' && command.answer === 'invest')
   );
 }
 

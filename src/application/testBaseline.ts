@@ -51,6 +51,7 @@ export const BASELINE_STATE = {
   richList: { status: 'none' },
   acquisitions: [],
   dilemmaAnswer: { status: 'none' },
+  downturn: { status: 'calm', endedDay: null },
   entitlements: {},
   adRewards: {
     dayKey: '',

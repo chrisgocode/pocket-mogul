@@ -94,7 +94,7 @@ Example: level 2 pays $2 per tap; while boosted it pays $10. The boost affects t
 
 ## 5 Businesses
 
-Requirement IDs BUS01 through BUS24. Each business is a small management game that runs on one shared core: units serve customers at a price the player sets, staff and upgrades move demand, capacity and costs, and profit lands in the business's own treasury. Every business adds a mechanic of its own (5.9). Properties keep the simpler model in Section 8.
+Requirement IDs BUS01 through BUS25. Each business is a small management game that runs on one shared core: units serve customers at a price the player sets, staff and upgrades move demand, capacity and costs, and profit lands in the business's own treasury. Every business adds a mechanic of its own (5.9). Properties keep the simpler model in Section 8.
 
 ### 5.1 Catalog and tiers
 
@@ -344,6 +344,18 @@ BUS24: From stage 2 (Local) an open private business has one offer from a fictio
 - A business with an investor can't go public until they are bought out.
 - The cash raised is capital, not income, so it is not taxed; the buy-back price adds to the business's tax basis. Buying back is an investment, so it is blocked while tax debt restricts the player.
 - The save gains an `investor` map by business (no schema bump).
+
+### 5.14 Downturns
+
+BUS25: Now and then a downturn cuts the profit of every business at once (#233). Its figures and headlines live in `src/content/economy-downturns.ts` and start with economy 3.
+
+- One downturn falls in each cycle of 216 business days (36 hours of game time), never in the first. Its start (day 48 to 180 of the cycle) and length (12 to 18 days, two to three hours) are drawn from the save seed. It starts only at that day boundary, only while a business makes a profit, and it applies the same with the app open or closed.
+- While it runs every business earns 25 percent less profit. A loss is never made deeper. Rent, dividends and mogul companies do not change, and neither does what a business is worth.
+- The player may give one answer while it runs. **Ride it out** costs nothing and changes nothing; no answer means the same. **Cut costs** is free: 10 percent less instead of 25 from that moment, then 5 percent less for as many days as the cuts lasted. **Invest** costs cash worth two days of the player's share of normal profit, fixed when the downturn starts; the downturn runs its course and then every business earns 25 percent more for 18 days.
+- Earn and the business page show the downturn with its time left. Until it is answered it comes first under Needs attention. The Downturn page states the cost, the effect while it runs and the effect afterward for each answer. The return screen says when one began, or came and went, while the player was away.
+- Investing is blocked while tax debt restricts the player, and it is not a tax cost.
+- Time owed under economy 2 settles without downturns, so none can reach back before the update.
+- The save gains `downturn` and a `climateBps` map by business (no schema bump).
 
 ## 6 Fictional stocks
 
@@ -1126,3 +1138,4 @@ Owner decisions that changed this specification. Each entry links the planning t
 - 2026-12-27, [Business dilemmas](https://github.com/chrisgocode/pocket-mogul/issues/230), implementation choices: the question is derived from the save seed and the clock instead of being stored, so nothing accrues while the app is closed and only the answer is saved. Answering is a business command, so its treasury change enters the tax ledger like any other. The income a player already earns is unchanged until they pick a choice, so `economyVersion` stays at 2. (Sections 5.12, 14.)
 - 2026-12-27, [Rich List buyouts](https://github.com/chrisgocode/pocket-mogul/issues/231), implementation choices: the income is credited to the existing business source instead of a new one, which keeps the return summary, activity groups and telemetry unchanged; the tax ledger still names each company. The 600-minute payback sits above the slowest property (about 7.4 hours) and business (about 4.2 hours). Nothing changes for a player who buys nothing, so `economyVersion` stays at 2. (Sections 9, 14.)
 - 2026-12-27, [Investor offers](https://github.com/chrisgocode/pocket-mogul/issues/232), implementation choices: the offer is always open instead of timed, because it is a trade-off and not an event. Withdrawals are shared as well as payouts; otherwise setting the payout to 0 and withdrawing by hand would take the investor's money. One function (`ownerShares`) now answers what part of a business is the player's, listed or not. (Sections 5.13, 12.)
+- 2026-12-27, [Downturns](https://github.com/chrisgocode/pocket-mogul/issues/233), implementation choices: this is the first change to money players earn since the public release, so it ships as economy 3, which is economy 2 plus the `downturns` block. The version is what keeps old time safe: an outstanding interval settles under the economy it was earned in. The downturn is stored once for the player, with one profit factor stamped on each business at the day boundary, so every rate, forecast and quote reads the same number without knowing about downturns. The two-hour minimum length gives a player who opens the app a fair chance to answer. Over a whole cycle, riding out costs about 1.7 percent of business profit.

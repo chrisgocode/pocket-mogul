@@ -1,7 +1,8 @@
 import type { Content } from '@/content';
-import type { ReturnSummary } from '@/domain/gameState';
+import type { GameState, ReturnSummary } from '@/domain/gameState';
 import { sortedBy } from '@/domain/sortedBy';
 
+import { downturnStory } from './downturnView';
 import { incidentLines } from './returnSummaryIncidents';
 
 export type ReturnStory = {
@@ -10,7 +11,10 @@ export type ReturnStory = {
   readonly detail: string;
 };
 
-export function returnStories(content: Content, summary: ReturnSummary): ReturnStory[] {
+export function returnStories(
+  content: Content,
+  { summary, state }: { summary: ReturnSummary; state: GameState },
+): ReturnStory[] {
   const closures = summary.closures.map((businessId) => {
     const business = content.businesses.find((each) => each.id === businessId);
     return {
@@ -23,5 +27,9 @@ export function returnStories(content: Content, summary: ReturnSummary): ReturnS
     incidentLines(content, summary.incidents),
     (line, other) => line.lossCents > other.lossCents,
   );
-  return [...closures, ...incidents.map(({ key, title, detail }) => ({ key, title, detail }))];
+  return [
+    ...closures,
+    ...downturnStory(state, { content, creditedMs: summary.creditedMs }),
+    ...incidents.map(({ key, title, detail }) => ({ key, title, detail })),
+  ];
 }

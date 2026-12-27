@@ -1,5 +1,6 @@
 import { economyV2 } from './economy-v2';
 import { economyV1 } from './economy-v1';
+import { economyV3 } from './economy-v3';
 import type { Content } from './schema';
 import { checkContent, ContentValidationError, validateContent } from './validate';
 
@@ -9,8 +10,8 @@ export type { Rival } from './takeoverSchema';
 export { businessDefinition } from './businessCore';
 export { ContentValidationError, findContentIssues, validateContent } from './validate';
 
-const bundledContentByEconomyVersion = { 1: economyV1, 2: economyV2 } as const;
-export const CURRENT_ECONOMY_VERSION = 2;
+const bundledContentByEconomyVersion = { 1: economyV1, 2: economyV2, 3: economyV3 } as const;
+export const CURRENT_ECONOMY_VERSION = 3;
 
 const currentContent = checkContent(bundledContentByEconomyVersion[CURRENT_ECONOMY_VERSION]);
 

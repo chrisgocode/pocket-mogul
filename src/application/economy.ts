@@ -4,6 +4,7 @@ import { getPastContent, businessDefinition, type Content, type Stock } from '@/
 import type { BusinessEconomy } from '@/domain/business/definition';
 import type { CollectionEconomy } from '@/domain/collection/rules';
 import type { DividendRates } from '@/domain/dividends';
+import type { DownturnEconomy } from '@/domain/downturns';
 import type { MarketEconomy, MarketInstrument } from '@/domain/market';
 import type { PassiveEconomy } from '@/domain/passiveIncome';
 import type { AcquisitionEconomy } from '@/domain/acquisitions';
@@ -28,6 +29,11 @@ export function businessEconomy(content: Content): BusinessEconomy {
   };
   businessEconomies.set(content, economy);
   return economy;
+}
+
+export function downturnEconomy(content: Content): DownturnEconomy | undefined {
+  const rules = content.downturns;
+  return rules === undefined ? undefined : { rules, businesses: businessEconomy(content) };
 }
 
 export function propertyEconomy(content: Content): PropertyEconomy {

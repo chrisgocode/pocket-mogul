@@ -378,6 +378,14 @@ _Avoid_: Buff, debuff, boost (that is the Tap Boost)
 A fictional backer who puts cash into one private business for a share of its payouts and withdrawals, until the player buys them out.
 _Avoid_: Shareholder (that is a listed business's), partner (that is a synergy's other business), lender
 
+**Downturn**:
+A stretch of business days, drawn from the save seed, when every business earns less. The player may cut costs, invest or ride it out; no answer means riding it out.
+_Avoid_: Recession, crash (that is the market's), incident (that strikes one business)
+
+**Recovery**:
+The days after a Downturn when the player's answer still changes business profit.
+_Avoid_: Aftermath (that follows a Dilemma)
+
 **Synergy**:
 A small bonus one business gets while the player also owns a named partner business: more customers, more capacity or a lower cost per customer. It starts and ends at the day boundary after the partner is bought or sold. Each pair has a Synergy in both directions.
 _Avoid_: Combo, bonus, link, perk (that is a collection set's)
