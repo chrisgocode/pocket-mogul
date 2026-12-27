@@ -5,8 +5,9 @@ import { moneyCents, type MoneyCents } from '@/domain/money';
 import { totalIncome } from '@/domain/passiveIncome';
 
 import { durationText } from './clockText';
-import { offlineCapMs } from './purchaseEffects';
-import { incidentLines, type IncidentLine } from './returnSummaryIncidents';
+import { returnStories, type ReturnStory } from './returnStories';
+
+const MS_PER_HOUR = 3_600_000n;
 
 const INCOME_SOURCES: readonly { source: keyof IncomeBySource; label: string }[] = [
   { source: 'businesses', label: 'Businesses' },
@@ -20,19 +21,23 @@ export type ReturnSummaryView = {
   readonly taxes: TaxAbsence | undefined;
   readonly awayLabel: string;
   readonly creditedLabel: string;
-  readonly capLabel: string;
   readonly capReached: boolean;
+  readonly hourlyCents: MoneyCents;
   readonly earnings: readonly EarningsLine[];
   readonly totalCents: MoneyCents;
   readonly adBonusCents: MoneyCents | undefined;
-  readonly closedBusinesses: readonly string[];
-  readonly incidents: readonly IncidentLine[];
+  readonly stories: readonly ReturnStory[];
 };
 
 function earningsLines(earnings: IncomeBySource): EarningsLine[] {
   return INCOME_SOURCES.map(({ source, label }) => ({ label, cents: earnings[source] })).filter(
     (line) => line.cents > 0n,
   );
+}
+
+function hourlyCents(totalCents: MoneyCents, creditedMs: number): MoneyCents {
+  if (creditedMs <= 0) return moneyCents(0n);
+  return moneyCents((totalCents * MS_PER_HOUR) / BigInt(Math.trunc(creditedMs)));
 }
 
 function adBonusCents(state: GameState): MoneyCents | undefined {
@@ -46,7 +51,7 @@ export function selectReturnSummary(
 ): ReturnSummaryView | undefined {
   if (state.returnSummary.status === 'none') return undefined;
   const { summary } = state.returnSummary;
-  const earnings = earningsLines(summary.earnings);
+  const totalCents = totalIncome(summary.earnings);
   return {
     taxes:
       state.tax.status !== 'notStarted' && state.tax.absence.status === 'pending'
@@ -54,15 +59,11 @@ export function selectReturnSummary(
         : undefined,
     awayLabel: durationText(summary.awayMs),
     creditedLabel: durationText(summary.creditedMs),
-    capLabel: durationText(offlineCapMs(state, content)),
     capReached: summary.awayMs > summary.creditedMs,
-    earnings,
-    totalCents: moneyCents(earnings.reduce<bigint>((total, line) => total + line.cents, 0n)),
+    hourlyCents: hourlyCents(totalCents, summary.creditedMs),
+    earnings: earningsLines(summary.earnings),
+    totalCents,
     adBonusCents: adBonusCents(state),
-    closedBusinesses: summary.closures.map(
-      (businessId) =>
-        content.businesses.find((business) => business.id === businessId)?.name ?? businessId,
-    ),
-    incidents: incidentLines(content, summary.incidents),
+    stories: returnStories(content, summary),
   };
 }

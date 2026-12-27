@@ -175,7 +175,6 @@ describe('Night manager (#153)', () => {
     expect(await awayFor(session, 30 * HOUR_MS)).toBe(dollars('2400'));
     expect(summary(session)).toMatchObject({
       creditedLabel: '8h',
-      capLabel: '8h',
       capReached: true,
     });
   });
@@ -185,7 +184,6 @@ describe('Night manager (#153)', () => {
     expect(await awayFor(session, 30 * HOUR_MS)).toBe(dollars('7200'));
     expect(summary(session)).toMatchObject({
       creditedLabel: '24h',
-      capLabel: '24h',
       capReached: true,
     });
   });

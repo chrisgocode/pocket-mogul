@@ -1,6 +1,6 @@
 import type { Content } from '@/content';
 import type { AbsenceIncident } from '@/domain/gameState';
-import { moneyCents } from '@/domain/money';
+import { moneyCents, type MoneyCents } from '@/domain/money';
 
 import { incidentStrikeText } from './incidentText';
 
@@ -8,6 +8,7 @@ export type IncidentLine = {
   readonly key: string;
   readonly title: string;
   readonly detail: string;
+  readonly lossCents: MoneyCents;
 };
 
 type IncidentGroup = { readonly first: AbsenceIncident; count: number; lossCents: bigint };
@@ -18,16 +19,18 @@ function groupKey(incident: AbsenceIncident): string {
 
 function groupLine(content: Content, group: IncidentGroup): IncidentLine {
   const { first, count } = group;
+  const lossCents = moneyCents(group.lossCents);
   const text = incidentStrikeText(content, {
     businessId: first.businessId,
     incidentId: first.incidentId,
     insured: first.insured,
-    treasuryLossCents: moneyCents(group.lossCents),
+    treasuryLossCents: lossCents,
   });
   return {
     key: `${first.businessId}:${first.atMs}`,
     title: count === 1 ? text.title : `${text.title} ×${count}`,
     detail: text.detail,
+    lossCents,
   };
 }
 

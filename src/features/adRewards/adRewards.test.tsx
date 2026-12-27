@@ -42,7 +42,7 @@ describe('rewarded ads (#160, #165)', () => {
     const left = await startTestGameFrom(owner(), calm);
     const back = await open(await left.restart({ awayMs: 10 * HOUR_MS }), '/home');
     await fireEvent.press(screen.getByRole('button', { name: DOUBLE }));
-    expect(await screen.findByLabelText('Doubled by ad, +$2,400.00')).toBeOnTheScreen();
+    expect(await screen.findByText('Doubled by ad: +$2,400.00')).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: DOUBLE })).toBeNull();
     expect(back.game.getSnapshot().state.cashCents).toBe(dollars('4800'));
   });
