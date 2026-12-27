@@ -5,6 +5,7 @@ import { formatMoneyExact, formatQuantity, moneyCents, type MoneyCents } from '@
 import { durationText, gameClockText } from './clockText';
 import { incidentStrikeText } from './incidentText';
 import { rankingText } from './richListView';
+import { stageName } from './stageNames';
 
 export type ActivityRow = {
   readonly key: string;
@@ -58,8 +59,6 @@ function upgradeTitle(event: EventOf<'upgrade'>, content: Content): string {
   return `${name} ${TRACK_NAMES[event.track] ?? event.track} to level ${event.level}`;
 }
 
-const STAGE_NAMES = ['Startup', 'Local', 'Regional', 'National', 'Global'];
-
 const STAFF_TITLES: Readonly<Record<string, string>> = {
   operations: 'operations staff',
   sales: 'sales staff',
@@ -77,7 +76,7 @@ function improvementTitle(event: EventOf<'improvement'>, content: Content): stri
   const name = assetName(content, event.assetId);
   if (event.track === 'units') return `${name} grew to ${event.level} units`;
   if (event.track === 'stage') {
-    return `${name} grew to ${STAGE_NAMES[event.level - 1] ?? `stage ${event.level}`}`;
+    return `${name} grew to ${stageName(event.level)}`;
   }
   const staff = staffTitle(name, event);
   if (staff !== undefined) return staff;

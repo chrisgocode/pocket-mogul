@@ -15,6 +15,7 @@ const LINKS: ProfileLink[] = [
   { label: 'Taxes', text: 'Taxes', icon: 'taxes', href: '/taxes' },
   { label: 'Activity log', text: 'Activity', icon: 'activity', href: '/portfolio/activity' },
   { label: 'Settings', text: 'Settings', icon: 'settings', href: '/settings' },
+  { label: 'How to play', text: 'Help', icon: 'help', href: '/help' },
 ];
 
 const STORE_LINK: ProfileLink = { label: 'Store', text: 'Shop', icon: 'store', href: '/store' };
@@ -47,7 +48,7 @@ export function ProfileLinks() {
 const styles = StyleSheet.create({
   links: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   link: {
-    flexBasis: '30%',
+    flexBasis: '22%',
     flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',

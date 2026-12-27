@@ -471,7 +471,7 @@ A Collection opened from Profile holds fictional pieces bought for cash: art, ca
 
 ## 9 Wealth goals and player feedback
 
-Requirement IDs UX01 through UX05.
+Requirement IDs UX01 through UX06.
 
 UX01: Distinguish spendable cash, owned asset value, and total net worth. Show businesses and rent as net income per minute. Show dividend estimates per simulation hour, plus pending accrued dividends. Do not add unrealized market gains to cash.
 
@@ -498,6 +498,8 @@ UX05: On return, automatically credit earned passive income and show one short s
 - details behind a disclosure: time away, credited duration, earnings by source, tax lines, and every other incident and closure; repeats of one incident at one business fold into one line with a count and the total treasury loss ("Vending Machine: Vandalism ×3. Cost $840.00 from its treasury"). Activity folds incidents logged at the same moment the same way.
 
 The Continue button, the next step and the Night manager link dismiss the summary; none grants a second reward.
+
+UX06: How to play is a guide of short topics in five chapters, opened from Settings and Profile (#236). It covers every system in the game. A topic is a title, a one-line summary and a few short points. Every figure in it is read from content, so tuning the economy also updates the guide, and a system the economy lacks has no topic. A change that adds or alters a system updates its topic (`src/application/help`).
 
 ## 10 Time and offline behavior
 
@@ -1143,3 +1145,4 @@ Owner decisions that changed this specification. Each entry links the planning t
 - 2026-12-27, [Downturns](https://github.com/chrisgocode/pocket-mogul/issues/233), implementation choices: this is the first change to money players earn since the public release, so it ships as economy 3, which is economy 2 plus the `downturns` block. The version is what keeps old time safe: an outstanding interval settles under the economy it was earned in. The downturn is stored once for the player, with one profit factor stamped on each business at the day boundary, so every rate, forecast and quote reads the same number without knowing about downturns. The two-hour minimum length gives a player who opens the app a fair chance to answer. Over a whole cycle, riding out costs about 1.7 percent of business profit.
 - 2026-12-27, [Price alerts](https://github.com/chrisgocode/pocket-mogul/issues/234), implementation choices: an alert only informs and never trades, so limit orders stay deferred. The closed-app notification can be exact because prices come from the save seed. Coins share the requirement, page and sheet with stocks. The setting is kept in the save, and a phone that refuses permission leaves it off. `expo-notifications` is a native dependency, so this needs a store build and cannot ship over the air. (Sections 1, 6, 14.)
 - 2026-12-27, [Accountant](https://github.com/chrisgocode/pocket-mogul/issues/235), implementation choices: filing happens only at the Business day boundary, so the cash compared is the same however the time was split between open and closed play. A return is never part paid: starting an installment plan is the player's decision. The fee is an extra cost for convenience, so honest filing by hand stays the cheapest honest route. (Sections 12, 14.)
+- 2026-12-27, [Help guide](https://github.com/chrisgocode/pocket-mogul/issues/236), implementation choices: the topics are code and not a content table, because each sentence is built around typed figures and the compiler then catches a renamed rule. Opening the guide is never forced and it grants nothing. (Section 9.)

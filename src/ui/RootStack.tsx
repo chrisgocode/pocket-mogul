@@ -23,6 +23,8 @@ export function RootStack() {
       <Stack.Screen name="showroom/[categoryId]" options={{ presentation: 'modal' }} />
       <Stack.Screen name="taxes" options={{ title: 'Taxes', presentation: 'modal' }} />
       <Stack.Screen name="store" options={{ title: 'Shop', presentation: 'modal' }} />
+      <Stack.Screen name="help/index" options={{ title: 'How to play', presentation: 'modal' }} />
+      <Stack.Screen name="help/[topicId]" options={{ presentation: 'modal' }} />
       <Stack.Screen name="settings" options={{ title: 'Settings', presentation: 'modal' }} />
     </Stack>
   );

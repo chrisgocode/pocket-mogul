@@ -124,6 +124,10 @@ _Avoid_: Idle limit, AFK cap
 The SettleOffline commit made on launch and on returning to the app: it credits the wall time since the last checkpoint, up to the Offline cap, and moves the checkpoint to now. A backward wall clock credits nothing and records a diagnostic.
 _Avoid_: Catch-up, offline sync
 
+**How to play**:
+The guide of short topics about every system, opened from Settings and Profile.
+_Avoid_: Tutorial (that is the guided first session), FAQ, manual
+
 **Return summary**:
 The sheet that reports an Offline settlement: time away, credited time, earnings by source and whether the Offline cap was reached. It is saved with the settlement, so a crash shows it again without paying again, and Continue (AcknowledgeReturnSummary) only dismisses it. It appears only after at least a minute away that earned something or closed a business.
 _Avoid_: Offline reward, idle bonus
