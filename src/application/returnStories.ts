@@ -2,6 +2,7 @@ import type { Content } from '@/content';
 import type { GameState, ReturnSummary } from '@/domain/gameState';
 import { sortedBy } from '@/domain/sortedBy';
 
+import { accountantStory } from './accountantView';
 import { downturnStory } from './downturnView';
 import { incidentLines } from './returnSummaryIncidents';
 
@@ -30,6 +31,7 @@ export function returnStories(
   return [
     ...closures,
     ...downturnStory(state, { content, creditedMs: summary.creditedMs }),
+    ...accountantStory(state, { content, creditedMs: summary.creditedMs }),
     ...incidents.map(({ key, title, detail }) => ({ key, title, detail })),
   ];
 }

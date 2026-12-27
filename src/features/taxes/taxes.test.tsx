@@ -65,3 +65,17 @@ describe('Taxes', () => {
     expect(screen.getByText(/No interest, repeated fines or forced sales/)).toBeOnTheScreen();
   });
 });
+
+describe('The accountant', () => {
+  it('is hired after a review of the fee, and can be dismissed', async () => {
+    await renderRouter('src/app', { initialUrl: '/taxes' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Hire accountant' }));
+    expect(screen.getByText('Hire Penny Ledgerwell')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Hire' }));
+    expect(await screen.findByText('Files return 1 at the next Business day.')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Dismiss accountant' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Dismiss' }));
+    expect(await screen.findByRole('button', { name: 'Hire accountant' })).toBeOnTheScreen();
+    expect(session.game.getSnapshot().state.accountant.status).toBe('none');
+  });
+});

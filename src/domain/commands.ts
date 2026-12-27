@@ -25,6 +25,7 @@ import type { ClaimGoals } from './goalRewards';
 import type { DismissRichListNews } from './richList';
 import type { GameErrorCode } from './gameErrors';
 import type { MoneyCents, QuantityMicrounits } from './money';
+import type { AccountantCommand } from './accountantRules';
 import type { PriceAlertCommand } from './priceAlertRules';
 import type { PropertyTrack } from './propertyQuotes';
 import type { SettingsChange } from './settings';
@@ -242,6 +243,7 @@ export type GameCommand =
   | AnswerDilemma
   | AnswerDownturn
   | PriceAlertCommand
+  | AccountantCommand
   | AcceptInvestor
   | BuyOutInvestor
   | {

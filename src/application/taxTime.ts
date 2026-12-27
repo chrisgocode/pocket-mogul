@@ -2,6 +2,7 @@ import type { Content } from '@/content';
 import type { GameState } from '@/domain/gameState';
 import { advanceMarket } from '@/domain/market';
 import { trimmedHistory, type MarketHistory } from '@/domain/marketHistory';
+import { withAccountantFilings } from '@/domain/accountant';
 import { withDownturnDay } from '@/domain/downturns';
 import { moneyCents } from '@/domain/money';
 import { withPriceAlerts } from '@/domain/priceAlerts';
@@ -33,6 +34,11 @@ function marketAt(state: GameState, step: { before: GameState; content: Content 
   });
 }
 
+function withFilings(state: GameState, { accountant, economy }: Content): GameState {
+  if (accountant === undefined || economy.taxes === undefined) return state;
+  return withAccountantFilings(state, { accountant, taxes: economy.taxes });
+}
+
 function endTaxDay(state: GameState, content: Content): GameState {
   const { tax } = state;
   const rules = content.economy.taxes;
@@ -44,11 +50,13 @@ function endTaxDay(state: GameState, content: Content): GameState {
     closed.returnEndsMs === state.clock.simulationMs
       ? closeTaxReturn(closed, { dayMs, rules })
       : closed;
-  const wealth = netWorthBreakdown({ ...state, tax: filed }, progressRules(content)).netWorthCents;
+  const settled = withFilings({ ...state, tax: filed }, content);
+  if (settled.tax.status === 'notStarted') return settled;
+  const wealth = netWorthBreakdown(settled, progressRules(content)).netWorthCents;
   return {
-    ...state,
+    ...settled,
     tax: {
-      ...filed,
+      ...settled.tax,
       dayEndsMs: tax.dayEndsMs + dayMs,
       openingWealthCents: wealth,
       rateBps: taxRateBps(wealth, rules),

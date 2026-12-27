@@ -240,6 +240,8 @@ const gameCommandSchema = z.discriminatedUnion('type', [
     type: z.literal('SetAlertNotifications'),
     notifications: z.enum(ALERT_NOTIFICATIONS),
   }),
+  z.object({ type: z.literal('HireAccountant') }),
+  z.object({ type: z.literal('DismissAccountant') }),
   z.object({ type: z.literal('RecordAdReward'), presentationId: z.string().min(1) }),
   z.object({ type: z.literal('ActivateBoost') }),
   z.object({ type: z.literal('PinGoal'), goalId: z.string().min(1).nullable() }),
