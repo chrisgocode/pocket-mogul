@@ -990,7 +990,7 @@ DEV01: TestFlight builds have a dev menu at the bottom of Settings. It adds cash
 - **The build must listen on the `preview` channel.** The channel is part of the native app, so a TestFlight bundle published to production by mistake shows nothing.
 - **The install must come from TestFlight.** Apple's `AppTransaction` must report the sandbox store, so a sandbox build released by mistake shows nothing. An unreadable answer counts as no.
 
-There is no route, link or gesture for it. Each change edits the saved document and restarts the game, so the engine has no developer commands. Importing its code from anywhere else would put it in the store bundle and fail that CI search.
+There is no route, link or gesture for it. Each change closes the open sheets, edits the saved document and restarts the game, so the engine has no developer commands. (iOS refuses to present the return summary while a sheet from before the restart is still up.) Importing its code from anywhere else would put it in the store bundle and fail that CI search.
 
 ## 18 Acceptance criteria and critical tests
 

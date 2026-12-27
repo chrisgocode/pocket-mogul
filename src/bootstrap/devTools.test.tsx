@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react-nativ
 import { reloadAppAsync } from 'expo';
 import { getAppleStoreEnvironmentAsync } from 'expo-application';
 import { renderRouter } from 'expo-router/testing-library';
+import { Alert } from 'react-native';
 
 import type { OpenedGame } from '@/application/game';
 import { currentState, startTestGame, type TestGame } from '@/application/testGame';
@@ -26,6 +27,9 @@ jest.mock('expo-application', () => ({
 jest.mock('expo', () => ({
   ...jest.requireActual<Record<string, unknown>>('expo'),
   reloadAppAsync: jest.fn(() => Promise.resolve()),
+}));
+jest.mock('@/infrastructure/deviceClock', () => ({
+  deviceClock: { schedule: (_delayMs: number, task: () => void) => task() },
 }));
 jest.mock('@/infrastructure/expoSqliteDriver', () => ({
   openExpoSqliteDriver: jest.fn(() => Promise.resolve({})),
@@ -77,19 +81,27 @@ it('opens in a TestFlight install and names the build', async () => {
   expect(screen.getByLabelText('Channel, preview')).toBeOnTheScreen();
 });
 
-it('saves a change and restarts the game', async () => {
+it('closes the sheets, saves a change and restarts the game', async () => {
   await openDevMenu();
   jest.mocked(openSqlSaveStore).mockResolvedValueOnce(session.store);
   await fireEvent.press(screen.getByRole('button', { name: '+$1M' }));
   await waitFor(() => expect(reloadAppAsync).toHaveBeenCalledTimes(1));
+  expect(screen).toHavePathname('/home');
+  expect(screen.queryByText('Dev menu')).not.toBeOnTheScreen();
   expect(currentState(session.saveDocument()).cashCents).toBe(dollars('1,000,000'));
 });
 
 it('explains a change it refuses and keeps the game running', async () => {
+  const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
   await openDevMenu();
-  jest.mocked(openSqlSaveStore).mockResolvedValueOnce(session.store);
   await fireEvent.press(screen.getByRole('button', { name: 'Start a downturn' }));
-  expect(await screen.findByText(/^Own a profitable business/)).toBeOnTheScreen();
+  await waitFor(() =>
+    expect(alert).toHaveBeenCalledWith(
+      'Nothing changed',
+      'Own a profitable business for a Business day first.',
+    ),
+  );
+  expect(screen.getByText('Dev menu')).toBeOnTheScreen();
   expect(reloadAppAsync).not.toHaveBeenCalled();
 });
 
