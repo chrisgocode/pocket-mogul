@@ -1,5 +1,6 @@
 import { emptyStoreText, selectStore, storeNotice } from '@/application/storeView';
 import { useGameSnapshot } from '@/features/game/GameContext';
+import { useOnOpen } from '@/ui/effects/useOnOpen';
 import { EmptyState } from '@/ui/EmptyState';
 import { Screen } from '@/ui/Screen';
 import { AppText } from '@/ui/Typography';
@@ -10,6 +11,7 @@ import { useStorefront } from './useStorefront';
 export function StoreScreen() {
   const { storefront, front } = useStorefront();
   const { state } = useGameSnapshot();
+  useOnOpen(storefront.opened);
   const rows = selectStore(state, { catalogue: storefront.catalogue, front });
   const notice = storeNotice(front, 'checkout');
   return (
