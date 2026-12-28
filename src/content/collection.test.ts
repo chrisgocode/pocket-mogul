@@ -111,7 +111,7 @@ describe('collection sets in content (COL07)', () => {
       { id: 'collectors_vault', category: 'curiosities', perk: { kind: 'tap', percent: 5 } },
     ]);
     expect(pass[0]?.pieceIds).toHaveLength(5);
-    expect(collection.pieces).toHaveLength(65);
+    expect(collection.pieces).toHaveLength(70);
   });
 
   it('adds four collection goals to the thirteen of economy 1', () => {

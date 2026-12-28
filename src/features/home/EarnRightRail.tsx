@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
 import { selectAdOffer } from '@/application/adOfferView';
+import { selectComebackBoost } from '@/application/comebackView';
 import { selectHomeAttention } from '@/application/homeAttention';
 import { selectTapBoost } from '@/application/tapBoostView';
 import { getContent } from '@/content';
@@ -16,7 +17,9 @@ export function EarnRightRail({ onOpen }: { onOpen: (sheet: EarnSheetName) => vo
   const snapshot = useGameSnapshot();
   const content = getContent();
   const alerts = selectHomeAttention(snapshot, content).length;
-  const boosting = selectTapBoost(snapshot, content).status === 'active';
+  const boosting =
+    selectTapBoost(snapshot, content).status === 'active' ||
+    selectComebackBoost(snapshot).status === 'active';
   const briefcase = selectAdOffer(snapshot, { content, offer: { kind: 'briefcase' } });
   return (
     <View style={styles.rail}>

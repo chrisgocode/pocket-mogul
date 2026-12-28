@@ -34,6 +34,7 @@ export function lotActionLabel(
 }
 
 export function heldNote(owned: OwnedPiece): string {
+  if (owned.paidCents === 0n) return `A login calendar gift · held ${dayCount(owned.daysHeld)}`;
   const held = owned.daysHeld === 0 ? 'Bought today' : `Held ${dayCount(owned.daysHeld)}`;
   return `${held} · ${formatCashChange(owned.gainCents)} since you bought it`;
 }
@@ -51,6 +52,7 @@ export function perkLabel(perk: CollectionSetView['perk']): string {
 export function setNote(set: CollectionSetView): string {
   if (set.status === 'complete') return 'Perk active while you hold all five';
   const pieces = set.missing.join(', ');
+  if (set.status === 'calendar') return `From the login calendar: ${pieces}`;
   return set.status === 'locked' ? `Locked · Collector's pass: ${pieces}` : `Missing: ${pieces}`;
 }
 

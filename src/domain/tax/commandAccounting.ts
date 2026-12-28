@@ -151,12 +151,23 @@ function propertyCommand(
   });
 }
 
+function giftBasis(state: GameState, before: GameState): GameState {
+  return state.collectibles
+    .filter(({ pieceId }) => !before.collectibles.some((owned) => owned.pieceId === pieceId))
+    .reduce(
+      (current, { pieceId }) =>
+        setBasis(current, { source: collectibleTaxBasis(pieceId), amount: 0n }),
+      state,
+    );
+}
+
 function collectibleCommand(
   state: GameState,
   step: { before: GameState; command: GameCommand },
 ): GameState {
   const { command, before } = step;
   if (state.tax.status !== 'active') return state;
+  if (command.type === 'ClaimCalendarDay') return giftBasis(state, before);
   if (command.type === 'BuyCollectible')
     return setBasis(state, {
       source: collectibleTaxBasis(command.pieceId),

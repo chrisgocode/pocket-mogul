@@ -9,7 +9,7 @@ import { incidentSchema, riskRulesSchema } from './riskSchema';
 import { collectionSchema, NO_COLLECTION_CONTENT } from './collectionSchema';
 import { adRewardSchema, NO_AD_REWARD_CONTENT } from './adRewardSchema';
 import { NO_PURCHASE_CONTENT, purchaseSchema } from './purchaseSchema';
-import { briefingSchema, NO_BRIEFING_CONTENT } from './briefingSchema';
+import { returningContent } from './returningSchema';
 import { goalSchema, rankSchema } from './goalSchema';
 import { acquisitionRulesSchema, DEFAULT_ACQUISITION_RULES, mogulSchema } from './richListSchema';
 import { mechanicSchema } from './mechanicSchema';
@@ -298,7 +298,7 @@ export const contentSchema = z.object({
   reviewPromptClaimedGoals: z.array(positiveInt).default([]),
   moguls: z.array(mogulSchema).default([]),
   acquisitions: acquisitionRulesSchema.default(DEFAULT_ACQUISITION_RULES),
-  briefing: briefingSchema.default(NO_BRIEFING_CONTENT),
+  ...returningContent,
   adRewards: adRewardSchema.default(NO_AD_REWARD_CONTENT),
   purchases: purchaseSchema.default(NO_PURCHASE_CONTENT),
   events: z.array(eventTemplateSchema).min(1),

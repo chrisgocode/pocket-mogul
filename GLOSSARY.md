@@ -132,6 +132,22 @@ _Avoid_: Tutorial (that is the guided first session), FAQ, manual
 The sheet that reports an Offline settlement: time away, credited time, earnings by source and whether the Offline cap was reached. It is saved with the settlement, so a crash shows it again without paying again, and Continue (AcknowledgeReturnSummary) only dismisses it. It appears only after at least a minute away that earned something or closed a business.
 _Avoid_: Offline reward, idle bonus
 
+**Welcome-back gift**:
+The one-time cash and Welcome-back boost for a player who returns after at least 3 days. It waits until claimed and grows with the time away.
+_Avoid_: Comeback bonus, offline reward (offline earnings are credited anyway)
+
+**Welcome-back boost**:
+More business profit for 48 real hours after a Welcome-back gift is claimed, whether the Game is open or closed.
+_Avoid_: Boost alone (that is the Tap Boost)
+
+**Login calendar**:
+Thirty rewards, one for each calendar day the player claims. A missed day pauses it and never resets it. Every sixth reward is a Piece only the calendar gives.
+_Avoid_: Streak, daily login bonus, daily briefing (that is the three tasks)
+
+**Reminder**:
+A phone notification the player turned on that invites them back: full earnings, a rare lot, the next Login calendar reward or a Welcome-back gift. At most one arrives a day.
+_Avoid_: Push notification (nothing is sent from a server), Price alert (that is separate)
+
 ## Economy
 
 **Tier**:

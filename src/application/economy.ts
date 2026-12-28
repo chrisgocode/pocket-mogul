@@ -2,7 +2,7 @@ import type { GameState } from '@/domain/gameState';
 import { listingInstruments } from '@/domain/business/listings';
 import { getPastContent, businessDefinition, type Content, type Stock } from '@/content';
 import type { BusinessEconomy } from '@/domain/business/definition';
-import type { CollectionEconomy } from '@/domain/collection/rules';
+import type { CollectionEconomy, CollectionRules } from '@/domain/collection/rules';
 import type { DividendRates } from '@/domain/dividends';
 import type { BoardRules } from '@/domain/boardSeats';
 import { units, type QuantityMicrounits } from '@/domain/money';
@@ -13,6 +13,7 @@ import type { PassiveEconomy } from '@/domain/passiveIncome';
 import type { AcquisitionEconomy } from '@/domain/acquisitions';
 import type { AdRewardEconomy } from '@/domain/adRewards';
 import type { BriefingRules } from '@/domain/briefing';
+import type { CalendarRules } from '@/domain/loginCalendarRules';
 import type { GoalRules } from '@/domain/goals';
 import type { RichListRules } from '@/domain/richList';
 import type { ProgressRules } from '@/domain/progression';
@@ -98,6 +99,13 @@ export function progressRules(content: Content): ProgressRules {
 
 export function briefingRules(content: Content): BriefingRules {
   return { ...content.briefing, walletMaxLevel: content.economy.tap.maxLevel };
+}
+
+export function calendarEconomy(content: Content): {
+  readonly rules: CalendarRules;
+  readonly collection: CollectionRules;
+} {
+  return { rules: content.loginCalendar, collection: collectionEconomy(content).rules };
 }
 
 export function adRewardEconomy(content: Content): AdRewardEconomy {

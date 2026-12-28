@@ -32,7 +32,7 @@ Use these defaults unless the owner changes them. Keep balance values in version
 
 Include the complete tap, business, stock, crypto, property, offline, save, tutorial, goal, optional rewarded-ad, and automatic-ad loops. All gameplay uses fictional money. Core play works without a network connection; ads depend on availability.
 
-Defer accounts, cloud synchronization, a backend, shared markets, multiplayer, leaderboards, loans, short selling, leverage, limit orders, prestige resets, subscriptions, paid currency, remote push notifications, daily streaks, and detailed tenant negotiations. Each business is owned once; growth comes from its units, stages and takeovers rather than duplicate purchases. All twelve businesses have their own mechanic: three flagships came first and the other nine followed one at a time (#131).
+Defer accounts, cloud synchronization, a backend, shared markets, multiplayer, leaderboards, loans, short selling, leverage, limit orders, prestige resets, subscriptions, paid currency, remote push notifications, daily streaks that reset after a missed day, and detailed tenant negotiations. Each business is owned once; growth comes from its units, stages and takeovers rather than duplicate purchases. All twelve businesses have their own mechanic: three flagships came first and the other nine followed one at a time (#131).
 
 Saves are local and on-device in version one. Cloud saves through the platform game services (Apple Game Center saved games on iOS and Google Play Games Services Saved Games on Android) are a planned later feature. Section 14 lists the save-model choices that keep that path open.
 
@@ -467,7 +467,7 @@ Estimated value equals the base purchase price plus 80 percent of recorded upgra
 
 A Collection opened from Profile holds fictional pieces bought for cash: art, cars, watches, yachts, wine and spirits, and curiosities. Homes stay in Properties. Figures live in `src/content/economy-collection.ts`.
 
-- COL01: Sixty pieces, ten per category, from $500 to $5B, plus the five Collector's pass pieces (Section 13). Each piece has a tier (1 to 4), a rarity (Common, Uncommon, Rare) and a list price. Names are fictional.
+- COL01: Sixty pieces, ten per category, from $500 to $5B, plus the five Collector's pass pieces (Section 13) and the five login calendar pieces (UX08). Each piece has a tier (1 to 4), a rarity (Common, Uncommon, Rare) and a list price. Names are fictional.
 - COL02: The auction house offers three lots at a time (four with the Collector's pass, Section 13). Lots are drawn from the save seed every 6 business days from the pieces in tiers the player has unlocked, without repeats, weighted 4, 3 and 2 by rarity. A lot the player already owns stays listed as owned until the next draw. Lots need no saved state: the same seed, day and tiers always give the same lots.
 - COL03: A piece's appraised value is its list price times an age factor times a swing. Age is business days since it was bought (0 for a lot). The swing is drawn from the save seed per piece. Appraised value is a function of the seed and the day alone, so it is the same however time away is split up.
 
@@ -487,11 +487,12 @@ A Collection opened from Profile holds fictional pieces bought for cash: art, ca
 - COL08: The player may put one held piece on show. The showpiece appears with its artwork thumbnail on Earn and on a Collection shelf on Profile, which also counts pieces held and sets finished and opens the Collection. Selling the showpiece takes it down. The shelf is hidden until the player holds a piece.
 - COL09: Four goals join the list in economy 2: the first piece, a piece in every category, the first finished set and every set. They award badges and rewards like other goals (UX03) and stay reached if the pieces are later sold.
 - COL10: The Collection opens on a showroom (#229): one tile per category, each a named room (The Gallery, The Garage, The Watch Room, The Harbor, The Cellar, The Cabinet) with artwork, pieces held out of the pieces it can hold, and the room's appraised value. A tile's artwork is the showpiece if it is in that room, else the most valuable piece held, else the first piece still to find, dimmed. Tapping a tile opens the room: its value, the held pieces with their show and sell actions, and every piece still to find with its rarity and list price. Collector's pass pieces count toward a room only once the player can hold them, as in COL07.
+- COL11: The Corner Office is a set of five curiosities (`corner_office`, set access `calendar`) that only the login calendar gives (UX08). Its pieces never come up at auction, and its perk is +5% tap income under the same +30% cap. It counts toward the Collection's totals once the player holds one of its pieces, and never toward the "Every set" goal (COL09). A gifted piece costs nothing, so its tax basis is zero.
 - Per-piece art is described in `docs/collectible-artwork.md` (#168). Sets list their pieces by name only.
 
 ## 9 Wealth goals and player feedback
 
-Requirement IDs UX01 through UX06.
+Requirement IDs UX01 through UX09.
 
 UX01: Distinguish spendable cash, owned asset value, and total net worth. Show businesses and rent as net income per minute. Show dividend estimates per simulation hour, plus pending accrued dividends. Do not add unrealized market gains to cash.
 
@@ -520,6 +521,22 @@ UX05: On return, automatically credit earned passive income and show one short s
 The Continue button, the next step and the Night manager link dismiss the summary; none grants a second reward.
 
 UX06: How to play is a guide of short topics in five chapters, opened from Settings and Profile (#236). It covers every system in the game. A topic is a title, a one-line summary and a few short points. Every figure in it is read from content, so tuning the economy also updates the guide, and a system the economy lacks has no topic. A change that adds or alters a system updates its topic (`src/application/help`).
+
+UX07: A player who comes back after at least 3 days gets a welcome-back gift, shown once the return summary is dismissed. It recaps the empire (net worth, rank, Rich List place and what they own) and pays when claimed:
+
+- cash as a share of peak net worth: 10% after 3 days, 20% after 7, 35% after 14 and 50% after 30, and never less than $50, $100, $250 and $500
+- +50% business profit for 48 hours of real time, open or closed. Time beyond the offline cap uses the boost up too. It ends at the first business day boundary after its time runs out
+
+The gift waits until claimed. A longer absence before that raises it; two gifts never add up. It is a gift, so it is not taxed (TAX01). The Boost sheet on Earn shows the time left. The figures live in `src/content/economy-returning.ts`.
+
+UX08: The login calendar gives 30 rewards, one per calendar day the player opens the game and claims it on the Daily sheet. Missed days don't count: the calendar waits on the next reward and never resets. Every sixth reward is a piece of The Corner Office (COL11); the rest pay 1% to 5% of peak net worth, at least $25. After day 30 it starts again, and a day whose piece is already held pays 10% of peak net worth instead.
+
+UX09: Reminders are notifications the phone schedules when the player leaves. There are four, each with its own switch in Settings: earnings are full (the offline cap is reached and something earns), a rare lot (an unowned rare piece the player can afford will be at auction), the next login calendar reward, and each welcome-back gift.
+
+- All are off until the player turns them on. The return summary asks once, after the first offline payout; "Not now" is final and the switches stay in Settings. Turning them on is never rewarded.
+- At most one arrives per calendar day, between 9 am and 9 pm local time. One that would arrive outside those hours waits for the next morning, and one whose day is taken moves to the next free day. The planned times are saved, so the limit holds however often the player leaves.
+- Coming back cancels every reminder not yet sent. Price alerts (STK08) are separate and don't count toward the limit.
+- No amount in a reminder is higher than the player then finds.
 
 ## 10 Time and offline behavior
 
@@ -984,7 +1001,7 @@ Tax-aware balance measurements for honest, evasive and exempt policies are recor
 
 ### Dev menu
 
-DEV01: TestFlight builds have a dev menu at the bottom of Settings. It adds cash, skips time, starts a downturn, reopens the current dilemma, resets ad limits and first-visit tips, and names the running build. An App Store build has none. Three separate gates keep it that way, and each fails closed:
+DEV01: TestFlight builds have a dev menu at the bottom of Settings. It adds cash, skips time (up to 30 days, for UX07), starts a downturn, reopens the current dilemma, resets ad limits and first-visit tips, and names the running build. An App Store build has none. Three separate gates keep it that way, and each fails closed:
 
 - **The code is not in the store bundle.** `src/features/devMenu/DevMenuSection.tsx` renders nothing. Metro swaps in the real section only when `DEV_MENU=testflight`, which only the `sandbox` build profile and preview updates set. A build with any other profile that sets it stops. CI exports both bundles and searches them for the menu.
 - **The build must listen on the `preview` channel.** The channel is part of the native app, so a TestFlight bundle published to production by mistake shows nothing.
@@ -1179,3 +1196,4 @@ Owner decisions that changed this specification. Each entry links the planning t
 - 2026-12-27, [Board seats](https://github.com/chrisgocode/pocket-mogul/issues/237), implementation choices: a seat is derived from the holding and never stored, so it can't disagree with it. The salary is fixed on the starting price, so it doesn't move with the quote and a rate is constant between trades. It is credited like a mogul company's income (UX03e). Share counts put a first seat between about $9,000 and $170 million. A seat pays back its shares in 33 to 50 market hours, slower than any business, property or mogul company, and the shares can still be sold. It ships in economy 3, so time owed under economy 2 pays no salaries. (Sections 6, 12, 14.)
 - 2026-12-27, [Business paths](https://github.com/chrisgocode/pocket-mogul/issues/238), implementation choices: a path acts through the downturn's own profit factor instead of a new one, so the two can't disagree about when a downturn applies. The three averages are kept within a point of each other by a test, because a best path would be no choice. Switching from boom and bust to recession-proof for a downturn and back costs twelve days of profit and gains between nine and thirteen and a half, so staying on one path is as good. (Sections 5.14, 5.15, 14.)
 - 2026-12-27, TestFlight dev menu (owner request): testers need to reach late-game systems, but no player may. The menu is left out of the store bundle at build time instead of being hidden by a flag, and two checks at run time cover a bundle or build that reaches players by mistake. Skipping time moves the save's last check-in back, so it settles as ordinary time away under the offline limit. No save or economy change. (Section 17.)
+- 2026-12-28, bringing players back (owner approved the list of quick wins): the welcome-back gift (UX07), the login calendar (UX08) and reminders (UX09). Daily streaks stay out: the calendar was approved because a missed day costs nothing. The gift is decided when the absence settles, from the current economy's rules, so a player who left under an older economy still gets it. The boost works through the downturn's profit factor, as business paths do, so every rate and forecast agrees with it; its end is kept in simulation time and brought forward by unpaid absence, which makes it 48 real hours. The rare lot reminder says a lot is up for auction, not that it ends tonight: lots change every hour of game time and stop once offline earnings are capped, so a deadline would be untrue. The amounts are starting points and have not been balanced against real play. All of it adds to economy 3 in place, with nothing taken from any player, so `economyVersion` stays at 3. The save gains the top-level fields `comeback`, `loginCalendar` and `reminders`, with neutral defaults (no schema bump). (Sections 8, 9, 14.)
