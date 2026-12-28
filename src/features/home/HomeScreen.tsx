@@ -2,6 +2,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { TUTORIAL_STEPS } from '@/domain/tutorial';
 import { DownturnBanner } from '@/features/downturn/DownturnBanner';
+import { MilestoneOffer } from '@/features/offers/MilestoneOffer';
 import { TutorialHint } from '@/features/tutorial/TutorialHint';
 import { AccentProvider } from '@/ui/Accent';
 import { useSegment } from '@/ui/state/useSegment';
@@ -27,6 +28,7 @@ export function HomeScreen() {
       >
         <PinnedGoalCard />
         <DownturnBanner />
+        <MilestoneOffer />
         <TutorialHint steps={TUTORIAL_STEPS} />
         <View style={styles.stage}>
           <EarnLeftRail onOpen={sheet.select} />

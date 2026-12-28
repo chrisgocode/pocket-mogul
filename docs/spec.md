@@ -698,7 +698,7 @@ The owner-approved design and worked examples are retained in [tax-proposal.md](
 - TAX09: Profile exposes Taxes alongside Goals & achievements and Settings. Keep five tabs with Earn centered. Taxes shows source/day accounting, blended rate, exemption/loss explanations, returns, filing confirmation, audit exposure/status, debt/recovery and lifetime totals. Quotes distinguish actual cash credits from estimated after-tax profit; business detail places the owner's tax forecast before Payout. Sale sheets show basis, gain/loss, estimated tax and actual cash after debt recovery, using the same command ledger. A financial confirmation carries its reviewed revision and expires at the next market boundary. It executes at that committed simulation boundary, then elapsed time accrues under the resulting ownership; a changed revision requires review. This keeps reviewed basis/tax firm while preventing stale contracts. Wealth/Activity expose tax without double-counting it.
 - TAX10: Preserve the latest 48 resolved returns plus every unresolved return/audit/debt; retain lifetime totals, loss pools, fractions and current basis independently. State/receipts/filings/audit outcomes/collections/statements commit atomically. Failed saves publish no change; duplicate commands return their receipt. A tax-active save requires reader capability 4, while the additive neutral tax record does not bump schema 2. Baseline saves load as not started; missing monetary fields in an active ledger are corruption.
 - TAX11: Economy 2 retains economy 1 for outstanding old intervals. Activate prospectively at the next shared Business-day boundary after old-economy settlement. Initialize held assets' tax basis at their net realizable exit value at activation, leaving historic performance basis unchanged: no fabricated historic income, liabilities, losses or tax on pre-activation appreciation. New acquisitions use actual spending. Older readers must refuse an activated save rather than discard its accounting.
-- TAX12: The permanent tax-exemption product (`pm_tax_exemption`) is a verified, restorable non-consumable entitlement priced at US $1.99 with localized store pricing (owner decision 2026-11-13). It covers all current/future assets and reset saves, waives unpaid tax/fines/returns/audits, gives no cash refund, and removes future filing. It does not remove ads. Retain cached verified ownership offline; unavailable verification is not revocation. Confirmed revocation starts prospective taxation with newly valued basis and no revived waived debt. Preserve history; a first partial day after revocation closes at the next shared boundary and the first return at the sixth-hour shared boundary. It is sold on the Store screen (Section 13, Product catalogue and Store) in builds with a configured catalogue; other builds show no purchase button. Free progression/recovery must remain viable.
+- TAX12: The permanent tax-exemption product (`pm_tax_exemption`) is a verified, restorable non-consumable entitlement priced at US $3.99 with localized store pricing (owner decision 2026-12-28; $1.99 before). It covers all current/future assets and reset saves, waives unpaid tax/fines/returns/audits, gives no cash refund, and removes future filing. It does not remove ads. Retain cached verified ownership offline; unavailable verification is not revocation. Confirmed revocation starts prospective taxation with newly valued basis and no revived waived debt. Preserve history; a first partial day after revocation closes at the next shared boundary and the first return at the sixth-hour shared boundary. It is sold on the Store screen (Section 13, Product catalogue and Store) in builds with a configured catalogue; other builds show no purchase button. Free progression/recovery must remain viable.
 - TAX13: Taxes offers an accountant while tax is active (#235). Hiring and dismissing are free. The accountant's fee is 5% of a return's tax, at least $250, paid from personal cash and not deductible. At each Business day boundary, open or closed, they report the oldest waiting returns in full, one after another, while cash covers the tax, the fee and any older tax debt together. When it does not, they do nothing and the player can still file. They never report nothing. Taxes shows what they are waiting for and their last ten returns, and the Return summary names what they filed. A tax-exempt player is not offered one. The save gains `accountant` (no schema bump).
 
 
@@ -796,20 +796,21 @@ The existing telemetry boundary emits purchase_operation with only bounded opera
 
 ### Product catalogue and Store (#151)
 
-Owner decision 2026-11-13: eight permanent (non-consumable) products are approved, and all eight exist in App Store Connect and RevenueCat.
+Owner decision 2026-11-13: eight permanent (non-consumable) products are approved, and all eight exist in App Store Connect and RevenueCat. Owner decision 2026-12-28: the Starter pack is a ninth, and Remove ads, the VIP pass and the Tax exemption have new prices to test. Prices live only in App Store Connect: the Game shows what the store returns.
 
 | Product ID | Name | US price | Entitlements it grants | Built in |
 |---|---|---|---|---|
-| `pm_tax_exemption` | Tax exemption | $1.99 | taxExemption | #151 |
-| `pm_remove_ads` | Remove ads | $3.99 | removeAds | #152 |
-| `pm_vip_pass` | VIP pass | $5.99 | vipPass, removeAds | #152 |
+| `pm_tax_exemption` | Tax exemption | $3.99 | taxExemption | #151 |
+| `pm_remove_ads` | Remove ads | $5.99 | removeAds | #152 |
+| `pm_vip_pass` | VIP pass | $8.99 | vipPass, removeAds | #152 |
 | `pm_golden_wallet` | Golden wallet | $2.99 | goldenWallet | #153 |
 | `pm_night_manager` | Night manager | $2.99 | nightManager | #153 |
 | `pm_founder` | Founder's badge | $4.99 | founder | #154 |
 | `pm_collectors_pass` | Collector's pass | $2.99 | collectorsPass | #158 |
 | `pm_mogul_bundle` | Mogul bundle | $9.99 | taxExemption, vipPass, removeAds, goldenWallet, nightManager | #154 |
+| `pm_starter_pack` | Starter pack | $2.99 | goldenWallet, nightManager | Starter pack, below |
 
-The catalogue in code (`src/application/purchaseCatalogue.ts`) lists a product only once its entitlements do something in the Game: the tax exemption (#151), Remove ads and the VIP pass (#152), the Golden wallet and the Night manager (#153), the Mogul bundle and the Founder's badge (#154), then the Collector's pass (#158). All eight are now listed. A product can never be listed for sale before its effect exists.
+The catalogue in code (`src/application/purchaseCatalogue.ts`) lists a product only once its entitlements do something in the Game: the tax exemption (#151), Remove ads and the VIP pass (#152), the Golden wallet and the Night manager (#153), the Mogul bundle and the Founder's badge (#154), then the Collector's pass (#158). All eight, and the Starter pack, are now listed. A product can never be listed for sale before its effect exists.
 
 Each catalogue product grants one or more entitlements. The purchase policy is built from the catalogue, and every rule above (verified delivery in one transaction, restore, cached ownership offline, refund removal, pending and interrupted checkout) applies to each product by its own purchase identity. A purchase receipt records the entitlements it delivered; a receipt saved before the catalogue reads as the tax exemption. The tax exemption keeps its sources on the tax ledger. Every other entitlement keeps its sources, by purchase key, in the additive save field `entitlements`, which defaults to empty and survives Reset Save. An entitlement is held while any product that grants it is still owned, so refunding a single product leaves an entitlement that a still-owned bundle also grants. A product counts as owned when every entitlement it grants is held.
 
@@ -830,10 +831,25 @@ Two permanent products change how much money the Game pays. Both are entitlement
 ### Mogul bundle and Founder's badge (#154)
 
 - Mogul bundle (`pm_mogul_bundle`): one purchase that grants what four products grant: the tax exemption, the VIP pass (with Remove ads), the Golden wallet and the Night manager. It does not include the Founder's badge or the Collector's pass. It is listed first in the Store.
-- Saving: the Store compares the bundle's price with the sum of the store prices of the parts the player does not own yet, and shows the saving as a whole percent ("Save 28% against buying each part on its own" at US prices). It uses the numeric prices the store returns, so it holds in every currency; with a price missing it shows no saving.
+- Saving: the Store compares the bundle's price with the sum of the store prices of the parts the player does not own yet, and shows the saving as a whole percent ("Save 47% against buying each part on its own" at US prices). It uses the numeric prices the store returns, so it holds in every currency; with a price missing it shows no saving.
 - Parts already owned: the App Store gives no discount on a bundle for parts bought earlier. The bundle's card names the parts the player owns and says the bundle costs the same, before checkout. When the remaining parts cost less on their own, the card says that instead of a saving.
 - Owned: the bundle shows as owned when every entitlement it grants is held, whether from the bundle or from its parts. A refund of the bundle removes only the entitlements no other owned product still grants.
 - Founder's badge (`pm_founder`): cosmetic only, no money. Profile shows a gold FOUNDER badge beside the rank title, and on the Rich List the player's name is drawn in gold with "Founder" before "Peak net worth".
+
+### Starter pack and milestone offers
+
+- Starter pack (`pm_starter_pack`): one permanent purchase that grants the Golden wallet and the Night manager. It is a first-purchase offer: the Store lists it first while the player holds no entitlement, and drops it once they hold any. After it is bought, its two parts show as owned. It has no time limit, and its saving is measured against the store's current prices for the two parts.
+- A milestone offer is a card on Earn for one existing product, with "No thanks" and a button that opens the Store. It never opens by itself over the game, starts no checkout, and has no countdown.
+
+| Offer | Shown after | Product |
+|---|---|---|
+| `night_manager` | A return from an absence longer than the offline cap | `pm_night_manager` |
+| `tax_exemption` | Three filed tax returns in the kept history | `pm_tax_exemption` |
+| `collectors_pass` | A finished collection set | `pm_collectors_pass` |
+| `starter_pack` | The first business, while nothing is owned | `pm_starter_pack` |
+
+- Rules: one card at a time, in the table's order. Never during the tutorial, for a perk already held, in a build without a Store, or for a product the store did not return. Either button answers the offer for good on that save, and no other offer appears for 24 hours of game time.
+- The figures live in `src/content/economy-purchases.ts`. The save gains a top-level `offers` record (long absence reached, answered offers, quiet until) with neutral defaults and no schema bump.
 
 ### Collector's pass (#158)
 
@@ -1179,3 +1195,4 @@ Owner decisions that changed this specification. Each entry links the planning t
 - 2026-12-27, [Board seats](https://github.com/chrisgocode/pocket-mogul/issues/237), implementation choices: a seat is derived from the holding and never stored, so it can't disagree with it. The salary is fixed on the starting price, so it doesn't move with the quote and a rate is constant between trades. It is credited like a mogul company's income (UX03e). Share counts put a first seat between about $9,000 and $170 million. A seat pays back its shares in 33 to 50 market hours, slower than any business, property or mogul company, and the shares can still be sold. It ships in economy 3, so time owed under economy 2 pays no salaries. (Sections 6, 12, 14.)
 - 2026-12-27, [Business paths](https://github.com/chrisgocode/pocket-mogul/issues/238), implementation choices: a path acts through the downturn's own profit factor instead of a new one, so the two can't disagree about when a downturn applies. The three averages are kept within a point of each other by a test, because a best path would be no choice. Switching from boom and bust to recession-proof for a downturn and back costs twelve days of profit and gains between nine and thirteen and a half, so staying on one path is as good. (Sections 5.14, 5.15, 14.)
 - 2026-12-27, TestFlight dev menu (owner request): testers need to reach late-game systems, but no player may. The menu is left out of the store bundle at build time instead of being hidden by a flag, and two checks at run time cover a bundle or build that reaches players by mistake. Skipping time moves the save's last check-in back, so it settles as ordinary time away under the offline limit. No save or economy change. (Section 17.)
+- 2026-12-28, store offers, owner decision: test Remove ads at $5.99, the VIP pass at $8.99 and the Tax exemption at $3.99, add a one-time $2.99 Starter pack, and show dismissible milestone offers. Implementation choices: the Starter pack grants two existing entitlements, so delivery, restore and refunds need no new code; opening the Store from an offer answers it, so no card returns after it was looked at. (Section 13.)

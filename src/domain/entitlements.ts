@@ -26,6 +26,10 @@ export function holdsEntitlement(state: GameState, entitlement: Entitlement): bo
   return (state.entitlements[entitlement] ?? []).length > 0;
 }
 
+export function holdsAnyEntitlement(state: GameState): boolean {
+  return ENTITLEMENTS.some((entitlement) => holdsEntitlement(state, entitlement));
+}
+
 export function withEntitlementSource(state: GameState, source: Source): GameState {
   const sources = state.entitlements[source.entitlement] ?? [];
   if (sources.includes(source.sourceId)) return state;

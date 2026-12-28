@@ -34,7 +34,7 @@ const restored = {
 } as const;
 
 const products = [
-  { productId: 'pm_tax_exemption', displayName: 'Tax Exemption', displayPrice: '$1.99' },
+  { productId: 'pm_tax_exemption', displayName: 'Tax Exemption', displayPrice: '$3.99' },
 ];
 
 async function openWithStore(
@@ -48,7 +48,7 @@ async function openWithStore(
   return session;
 }
 
-const buyButton = () => screen.findByRole('button', { name: 'Buy Tax Exemption for $1.99' });
+const buyButton = () => screen.findByRole('button', { name: 'Buy Tax Exemption for $3.99' });
 
 describe('Store (#151)', () => {
   it('opens from Profile and sells the tax exemption at the store price', async () => {
@@ -60,7 +60,7 @@ describe('Store (#151)', () => {
     await fireEvent.press(await buyButton());
     expect(await screen.findByLabelText('Tax Exemption owned')).toBeOnTheScreen();
     expect(screen.getByText('Purchased. Thank you!')).toBeOnTheScreen();
-    expect(screen.queryByRole('button', { name: 'Buy Tax Exemption for $1.99' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Buy Tax Exemption for $3.99' })).toBeNull();
     expect(session.game.getSnapshot().state.tax.status).toBe('exempt');
   });
 

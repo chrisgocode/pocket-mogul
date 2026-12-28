@@ -22,6 +22,7 @@ import type { ClaimAdReward } from './adRewards';
 import type { ActivateBoost, RecordAdReward } from './boost';
 import type { ClaimBriefing } from './briefing';
 import type { ClaimGoals } from './goalRewards';
+import type { AnswerOffer } from './offers';
 import type { DismissRichListNews } from './richList';
 import type { GameErrorCode } from './gameErrors';
 import type { MoneyCents, QuantityMicrounits } from './money';
@@ -306,6 +307,7 @@ export type GameCommand =
   | ClaimBriefing
   | ClaimAdReward
   | DismissRichListNews
+  | AnswerOffer
   | BuyMogulCompany
   | AdvanceTime
   | SettleOffline

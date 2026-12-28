@@ -18,6 +18,7 @@ import { savedAftermath, savedDilemmaAnswer } from './dilemmaSaveSchema';
 import { NO_SAVED_ALERTS, savedPriceAlerts } from './priceAlertSaveSchema';
 import { savedAccountant } from './accountantSaveSchema';
 import { SPECIALIZATION_PATHS } from '@/domain/business/specializationRules';
+import { savedOffers } from './offerSaveSchema';
 import { savedDownturn } from './downturnSaveSchema';
 import { NO_DOWNTURN } from '@/domain/downturnRules';
 import { savedAcquisitions } from './acquisitionSaveSchema';
@@ -233,6 +234,7 @@ export const saveDocumentSchema = z.looseObject({
   acquisitions: savedAcquisitions.default([]),
   adRewards: savedAdRewards.default(NO_SAVED_AD_REWARDS),
   entitlements: z.partialRecord(z.enum(HELD_ENTITLEMENTS), z.array(z.string().min(1))).default({}),
+  offers: savedOffers,
   rushDay: z.record(z.string().min(1), savedRushDay).default({}),
   dilemmaAnswer: savedDilemmaAnswer.default({ status: 'none' }),
   aftermath: z.record(z.string().min(1), savedAftermath).default({}),

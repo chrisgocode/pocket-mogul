@@ -54,6 +54,7 @@ import {
   applySetRentalStatus,
   applyUpgradeProperty,
 } from '@/domain/properties';
+import { applyAnswerOffer, withLongAbsenceNoted } from '@/domain/offers';
 import { applyDismissRichListNews } from '@/domain/richList';
 import { applyTapBatch } from '@/domain/tapping';
 
@@ -192,6 +193,8 @@ const COMMAND_HANDLERS: CommandHandlers = {
   BuyMogulCompany: (state, command, content) =>
     applyBuyMogulCompany(state, { ...command, economy: acquisitionEconomy(content) }),
   DismissRichListNews: (state) => applyDismissRichListNews(state),
+  AnswerOffer: (state, command, content) =>
+    applyAnswerOffer(state, { offer: command.offer, quietMs: content.purchases.offerQuietMs }),
   PinGoal: (state, command, content) =>
     applyPinGoal(state, { goalId: command.goalId, rules: goalRules(content) }),
   AdvanceTime: (state) => ({ ok: true, state, cashChangeCents: moneyCents(0) }),
@@ -199,7 +202,7 @@ const COMMAND_HANDLERS: CommandHandlers = {
   AcknowledgeReturnSummary: (state) => ({
     ok: true,
     state: {
-      ...withOfflineDoubleCleared(state),
+      ...withOfflineDoubleCleared(withLongAbsenceNoted(state)),
       returnSummary: { status: 'none' },
       tax:
         state.tax.status === 'notStarted'

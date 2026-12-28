@@ -1,6 +1,7 @@
 import type { CatalogueProduct } from './purchaseLedger';
 
 export const PURCHASE_CATALOGUE: readonly CatalogueProduct[] = [
+  { productId: 'pm_starter_pack', entitlements: ['goldenWallet', 'nightManager'] },
   {
     productId: 'pm_mogul_bundle',
     entitlements: ['taxExemption', 'vipPass', 'removeAds', 'goldenWallet', 'nightManager'],

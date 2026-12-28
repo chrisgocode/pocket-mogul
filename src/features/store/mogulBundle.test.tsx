@@ -32,10 +32,10 @@ const products = [
   {
     productId: 'pm_tax_exemption',
     displayName: 'Tax Exemption',
-    displayPrice: '$1.99',
-    price: 1.99,
+    displayPrice: '$3.99',
+    price: 3.99,
   },
-  { productId: 'pm_vip_pass', displayName: 'VIP Pass', displayPrice: '$5.99', price: 5.99 },
+  { productId: 'pm_vip_pass', displayName: 'VIP Pass', displayPrice: '$8.99', price: 8.99 },
   {
     productId: 'pm_golden_wallet',
     displayName: 'Golden Wallet',
@@ -64,7 +64,7 @@ describe('Mogul bundle in the Store (#154)', () => {
   it('shows the saving and sells the bundle at the store price', async () => {
     await open('/store');
     expect(await screen.findByRole('button', { name: 'Buy Mogul Bundle for $9.99' })).toBeEnabled();
-    expect(screen.getByText('Save 28% against buying each part on its own.')).toBeOnTheScreen();
+    expect(screen.getByText('Save 47% against buying each part on its own.')).toBeOnTheScreen();
   });
 
   it('warns a player who owns a part that the bundle price does not drop', async () => {
