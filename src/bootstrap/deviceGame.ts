@@ -5,7 +5,7 @@ import { nativeStoreKit } from '@/infrastructure/nativeStoreKit';
 import { installBillingValidationDriver } from './billingValidation';
 import { randomUUID } from 'expo-crypto';
 
-import { createGame, type OpenedGame } from '@/application/game';
+import { createGame, type GamePorts, type OpenedGame } from '@/application/game';
 import { getContent } from '@/content';
 import { deviceClock } from '@/infrastructure/deviceClock';
 import { expoNotifications } from '@/infrastructure/expoNotifications';
@@ -14,14 +14,17 @@ import { googleMobileAds } from '@/infrastructure/googleMobileAds';
 import { localTelemetrySink } from '@/infrastructure/localTelemetrySink';
 import { openSqlSaveStore } from '@/infrastructure/sqlSaveStore';
 
+import { deviceUsage } from './deviceUsage';
 import { reachStartupStep } from './startupProgress';
 
 export const SAVE_DATABASE_NAME = 'pocket-mogul.db';
 const DEVELOPMENT_TELEMETRY_EVENTS_KEPT = 500;
 
-const developmentTelemetry = __DEV__
-  ? localTelemetrySink(DEVELOPMENT_TELEMETRY_EVENTS_KEPT)
-  : undefined;
+function deviceTelemetry(): Pick<GamePorts, 'telemetry' | 'usageSharing'> {
+  if (__DEV__) return { telemetry: localTelemetrySink(DEVELOPMENT_TELEMETRY_EVENTS_KEPT) };
+  const usage = deviceUsage();
+  return usage === undefined ? {} : { telemetry: usage, usageSharing: usage.sharing };
+}
 
 let deviceGame: Promise<OpenedGame> | undefined;
 
@@ -38,7 +41,7 @@ async function startDeviceGame(): Promise<OpenedGame> {
     ...billing,
     createId: randomUUID,
     onStartupStep: reachStartupStep,
-    ...(developmentTelemetry === undefined ? {} : { telemetry: developmentTelemetry }),
+    ...deviceTelemetry(),
   });
   if (opened.status === 'ready' && validation !== undefined)
     installBillingValidationDriver({

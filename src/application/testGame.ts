@@ -138,6 +138,7 @@ type TestHooks = Partial<
     | 'beforeWarmReturnSummary'
     | 'pastContent'
     | 'telemetry'
+    | 'usageSharing'
     | 'saveFormat'
     | 'taxEntitlement'
     | 'billing'

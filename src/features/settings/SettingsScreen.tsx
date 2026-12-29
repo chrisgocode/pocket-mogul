@@ -15,6 +15,7 @@ import { PurchasesSection } from './PurchasesSection';
 import { RateAppSection } from './RateAppSection';
 import { ReportAdSection } from './ReportAdSection';
 import { ResetSaveSection } from './ResetSaveSection';
+import { UsageDataSection } from './UsageDataSection';
 
 export function SettingsScreen() {
   return (
@@ -23,6 +24,7 @@ export function SettingsScreen() {
       <RemindersSection />
       <HelpSection />
       <PurchasesSection />
+      <UsageDataSection />
       <ResetSaveSection />
       <RateAppSection />
       <ReportAdSection />
