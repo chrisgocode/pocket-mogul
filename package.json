@@ -78,7 +78,8 @@
     "oxlint-tsgolint": "7.0.2005",
     "sharp": "^0.35.5",
     "typescript": "~6.0.3",
-    "typescript-native": "npm:typescript@~7.0.2"
+    "typescript-native": "npm:typescript@~7.0.2",
+    "uploadthing": "^7.7.4"
   },
   "engines": {
     "node": ">=22.18"

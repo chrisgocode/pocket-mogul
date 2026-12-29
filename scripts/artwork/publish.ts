@@ -15,12 +15,12 @@ async function publish() {
   if (pieceId === undefined || source === undefined || !ids.includes(pieceId)) {
     throw new Error('Usage: bun run artwork:publish <existing-piece-id> <square-master.png>');
   }
-  const token = process.env['GITHUB_TOKEN'];
-  if (token === undefined || token === '') throw new Error('Set GITHUB_TOKEN in the shell');
+  if (process.env['UPLOADTHING_TOKEN'] === undefined || process.env['UPLOADTHING_TOKEN'] === '')
+    throw new Error('Set UPLOADTHING_TOKEN in the shell');
   const manifestPath = 'src/content/collectible-artwork.json';
   const manifest = parseArtwork(JSON.parse(await readFile(manifestPath, 'utf8')), ids);
   const prepared = await prepareArtwork(pieceId, source);
-  const variants = await uploadArtwork(prepared, token);
+  const variants = await uploadArtwork(prepared);
   const updated = parseArtwork({ ...manifest, [pieceId]: variants }, ids);
   const temporary = `${manifestPath}.pending`;
   await writeFile(temporary, `${JSON.stringify(updated, null, JSON_INDENT)}\n`);

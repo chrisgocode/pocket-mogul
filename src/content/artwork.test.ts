@@ -53,14 +53,4 @@ describe('collectible artwork', () => {
       ),
     ).toThrow(/Invalid|Too big/);
   });
-
-  it('accepts artwork from this repository’s artwork release and no other GitHub address', () => {
-    const variants = manifest.corner_office_chair;
-    const elsewhere = variants.map((variant) => ({
-      ...variant,
-      uri: variant.uri.replace('chrisgocode', 'someone-else'),
-    }));
-    expect(parseArtwork({ corner_office_chair: variants }, ids)).toBeDefined();
-    expect(() => parseArtwork({ corner_office_chair: elsewhere }, ids)).toThrow(/Invalid/);
-  });
 });

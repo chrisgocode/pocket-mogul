@@ -1,12 +1,9 @@
 import { z } from 'zod';
 
-const ARTWORK_URL =
-  /^https:\/\/(?:[a-z0-9]+\.ufs\.sh\/f\/[A-Za-z0-9_-]+|github\.com\/chrisgocode\/pocket-mogul\/releases\/download\/collectible-artwork\/[a-z0-9_-]+\.webp)$/;
-
 const variant = (pixels: number) =>
   z
     .object({
-      uri: z.url().regex(ARTWORK_URL),
+      uri: z.url().regex(/^https:\/\/[a-z0-9]+\.ufs\.sh\/f\/[A-Za-z0-9_-]+$/),
       width: z.literal(pixels),
       height: z.literal(pixels),
       bytes: z.number().int().positive().max(100_000),
