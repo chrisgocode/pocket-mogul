@@ -21,6 +21,9 @@ import type { GameState } from './gameState';
 import type { ClaimAdReward } from './adRewards';
 import type { ActivateBoost, RecordAdReward } from './boost';
 import type { ClaimBriefing } from './briefing';
+import type { ClaimComeback } from './comebackRules';
+import type { ClaimCalendarDay } from './loginCalendarRules';
+import type { ReminderCommand } from './reminders';
 import type { ClaimGoals } from './goalRewards';
 import type { AnswerOffer } from './offers';
 import type { DismissRichListNews } from './richList';
@@ -305,6 +308,9 @@ export type GameCommand =
   | PinGoal
   | ClaimGoals
   | ClaimBriefing
+  | ClaimComeback
+  | ClaimCalendarDay
+  | ReminderCommand
   | ClaimAdReward
   | DismissRichListNews
   | AnswerOffer

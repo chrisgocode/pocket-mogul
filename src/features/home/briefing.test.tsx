@@ -77,7 +77,10 @@ describe('Daily briefing sheet on Earn (UX03c)', () => {
 
   it('flags a ready reward on the Daily button until it is claimed', async () => {
     const trade = task({ templateId: 'brief_trades_1', measure: 'trades', target: 1, progress: 0 });
-    await start(briefingOf([task({}), trade]));
+    await start({
+      ...briefingOf([task({}), trade]),
+      loginCalendar: { claims: 1, lastClaimDayKey: 'day-0' },
+    });
     expect(screen.getByRole('button', { name: 'Open Daily, reward ready' })).toBeOnTheScreen();
     await fireEvent.press(
       screen.getByRole('button', { name: 'Claim $10.00 from the daily briefing' }),

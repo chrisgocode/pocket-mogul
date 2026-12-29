@@ -1,6 +1,7 @@
 import { lookUpOwned, spendTreasury } from './business/commands';
 import { specializationCostCents } from './business/specialization';
 import type { ChooseSpecialization } from './business/specializationRules';
+import { comebackBoostPercent } from './comebackRules';
 import type { CommandResult } from './commands';
 import { climateBpsFor, type DownturnEconomy } from './downturns';
 import type { GameState } from './gameState';
@@ -20,7 +21,11 @@ export function applyChooseSpecialization(
   const priceCents = specializationCostCents(owned, { pricing, rules });
   if (owned.specialization === path || priceCents !== costCents)
     return { ok: false, error: 'STALE_QUOTE' };
-  const climateBps = climateBpsFor(path, { downturn: state.downturn, economy });
+  const climateBps = climateBpsFor(path, {
+    downturn: state.downturn,
+    economy,
+    boostPercent: comebackBoostPercent(state.comeback),
+  });
   return spendTreasury(state, {
     owned,
     priceCents,

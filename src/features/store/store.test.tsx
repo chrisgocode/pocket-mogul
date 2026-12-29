@@ -64,6 +64,19 @@ describe('Store (#151)', () => {
     expect(session.game.getSnapshot().state.tax.status).toBe('exempt');
   });
 
+  it('reports one visit each time it opens', async () => {
+    const visits: string[] = [];
+    const session = await startObservedTestGame({
+      billing: scriptedBilling({ completionOwner: 'application', products }),
+      purchasePolicy,
+      telemetry: { record: ({ name }) => void visits.push(name) },
+    });
+    mockGame = Promise.resolve({ status: 'ready', game: session.game });
+    await renderRouter('src/app', { initialUrl: '/store' });
+    await buyButton();
+    expect(visits.filter((name) => name === 'store_opened')).toHaveLength(1);
+  });
+
   it('keeps the product for sale and says why when the payment is declined', async () => {
     await openWithStore('/store', { purchases: [{ status: 'declined' }] });
     await fireEvent.press(await buyButton());

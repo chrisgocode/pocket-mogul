@@ -11,13 +11,16 @@ import type { OwnedBusiness } from './business/owned';
 import type { OwnedCollectible } from './collection/rules';
 import { NO_DILEMMA_ANSWER, type DilemmaAnswer } from './business/dilemmaRules';
 import { NO_DOWNTURN, type Downturn } from './downturnRules';
+import { NO_COMEBACK, type Comeback } from './comebackRules';
 import type { DividendAccrual } from './dividends';
 import { NO_GOAL_PROGRESS, type GoalProgress } from './goals';
+import { NO_CALENDAR_CLAIMS, type LoginCalendar } from './loginCalendarRules';
 import { freshMarket, type MarketState } from './market';
 import { moneyCents, type MoneyCents } from './money';
 import { NO_OFFER_PROGRESS, type OfferProgress } from './offers';
 import { NO_ACCOUNTANT, type Accountant } from './accountantRules';
 import { NO_PRICE_ALERTS, type PriceAlerts } from './priceAlertRules';
+import { NO_REMINDERS, type Reminders } from './reminders';
 import { NO_RICH_LIST, type RichList } from './richList';
 import type { Position } from './tradeQuotes';
 import { defaultSettings, type Settings } from './settings';
@@ -120,6 +123,9 @@ export type GameState = {
   readonly settings: Settings;
   readonly adSchedule: AdScheduleState;
   readonly seenCoachMarks: readonly string[];
+  readonly comeback: Comeback;
+  readonly loginCalendar: LoginCalendar;
+  readonly reminders: Reminders;
 };
 
 const INITIAL_ADDITIONS = {
@@ -135,6 +141,9 @@ const INITIAL_ADDITIONS = {
   priceAlerts: NO_PRICE_ALERTS,
   accountant: NO_ACCOUNTANT,
   boardRemainders: {},
+  comeback: NO_COMEBACK,
+  loginCalendar: NO_CALENDAR_CLAIMS,
+  reminders: NO_REMINDERS,
 };
 
 export function freshGameState(start: {

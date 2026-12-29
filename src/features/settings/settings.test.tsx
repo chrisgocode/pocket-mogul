@@ -85,6 +85,43 @@ describe('Settings', () => {
   });
 });
 
+function mockSharing() {
+  const listeners = new Set<() => void>();
+  const kept: { status: 'on' | 'off' } = { status: 'on' };
+  return {
+    getSnapshot: () => kept.status,
+    subscribe: (listener: () => void) => {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+    choose: (choice: 'on' | 'off') => {
+      kept.status = choice;
+      for (const listener of listeners) listener();
+      return Promise.resolve();
+    },
+  };
+}
+
+const toggle = () => screen.getByRole('switch', { name: 'Share usage data' });
+
+describe('sharing usage data', () => {
+  it('can be turned off', async () => {
+    const usageSharing = mockSharing();
+    session = await startTestGameFrom(saved, { usageSharing });
+    mockGame = Promise.resolve({ status: 'ready', game: session.game });
+    await renderRouter('src/app', { initialUrl: '/settings' });
+    expect(toggle()).toHaveProp('value', true);
+    await fireEvent(toggle(), 'valueChange', false);
+    expect(toggle()).toHaveProp('value', false);
+    expect(usageSharing.getSnapshot()).toBe('off');
+  });
+
+  it('is not offered in a build that sends nothing', async () => {
+    await renderRouter('src/app', { initialUrl: '/settings' });
+    expect(screen.queryByRole('switch', { name: 'Share usage data' })).toBeNull();
+  });
+});
+
 describe('rating the game', () => {
   it('opens the App Store review page from Settings', async () => {
     const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);

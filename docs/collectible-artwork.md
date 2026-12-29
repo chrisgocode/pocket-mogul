@@ -2,9 +2,11 @@
 
 Artwork is cosmetic. Its manifest is separate from the economy, save state and appraisals. The app registers all 65 approved pieces: ten each for cars, watches, yachts, art, and wine and spirits, plus fifteen curiosities including the five Collector’s pass pieces in The Strongroom (195 mobile variants). The same shared `Artwork` component can support another catalogue later; property and business-stage manifests are not registered here.
 
+The five login calendar pieces in The Corner Office (`engraved_desk_nameplate`, `walnut_abacus`, `brass_desk_globe`, `framed_first_dollar`, `corner_office_chair`) have no artwork yet and show the category fallback. Publish each with the steps below, then remove its ID from `AWAITING_ARTWORK` in `src/content/artwork.test.ts`.
+
 ## Rendering
 
-`src/content/collectible-artwork.json` maps existing piece IDs to three square WebP variants, ordered 256, 512 and 1024 pixels. Each entry records its public immutable UploadThing URL, dimensions and byte count. The schema rejects unknown piece IDs, incorrect dimensions, non-public UploadThing URLs and files above 100,000 bytes. Every current collectible has an entry; missing future entries can still use a local fallback.
+`src/content/collectible-artwork.json` maps existing piece IDs to three square WebP variants, ordered 256, 512 and 1024 pixels. Each entry records its public immutable UploadThing URL, dimensions and byte count. The schema rejects unknown piece IDs, incorrect dimensions, non-public UploadThing URLs and files above 100,000 bytes. Every collectible except the five above has an entry; a piece without one uses a local fallback.
 
 Auction lots show full artwork; owned pieces keep compact 72-point thumbnails for scanning a large collection. The showpiece uses the same thumbnail on Earn and on the Profile shelf (#156). All use `CollectibleArtwork`, backed by the shared `Artwork` component. Expo Image picks the source for the container size and screen density, keeps the whole composition visible, and caches loaded images in memory and on disk. A category fallback reserves the same square while loading or after failure. Changing the source resets loading/error state, preventing a previously displayed piece from leaking into the new one. Artwork is decorative for screen readers; the adjacent row provides the piece name, category, rarity and value.
 

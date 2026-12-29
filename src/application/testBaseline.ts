@@ -118,4 +118,11 @@ export const BASELINE_STATE = {
   settings: { sound: 'on', haptics: 'on', reducedMotion: 'system', numberFormatting: 'compact' },
   adSchedule: freshAdSchedule(),
   seenCoachMarks: [],
+  comeback: { gift: { status: 'none' }, boost: { status: 'none' } },
+  loginCalendar: { claims: 0, lastClaimDayKey: '' },
+  reminders: {
+    ask: 'waiting',
+    switches: { earnings: 'off', lots: 'off', calendar: 'off', comeback: 'off' },
+    plannedWallMs: [],
+  },
 };

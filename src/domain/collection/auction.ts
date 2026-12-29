@@ -6,7 +6,7 @@ import type {
   CollectionEconomy,
   OwnedCollectible,
 } from './rules';
-import { passPieceIds } from './sets';
+import { passPieceIds, reservedPieceIds } from './sets';
 
 type Drawing = CollectionDay & {
   readonly economy: CollectionEconomy;
@@ -75,7 +75,8 @@ export function auctionLots(drawing: Drawing): CollectibleDefinition[] {
     period: auctionPeriod(drawing.day, drawing.economy),
     weightOf: (piece: CollectibleDefinition) => rules.rarityWeights[piece.rarity],
   };
-  const open = eligible.filter((piece) => !passIds.includes(piece.id));
+  const reservedIds = reservedPieceIds(drawing.economy);
+  const open = eligible.filter((piece) => !reservedIds.includes(piece.id));
   const lots = pickLots(open, { ...draw, lot: 0, count: rules.lotCount });
   if (drawing.pass === undefined) return lots;
   const reserved = passPool(

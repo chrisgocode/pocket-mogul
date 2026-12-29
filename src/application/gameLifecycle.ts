@@ -3,6 +3,7 @@ import type { CommandOutcome } from '@/domain/commands';
 import type { AutomaticAds } from './automaticAds';
 import type { Committer } from './game';
 import type { ForegroundLoops } from './foregroundLoops';
+import type { PlaySession } from './playSession';
 import type { SettlementGate } from './settlementGate';
 import type { TapBoost } from './tapBoost';
 
@@ -13,7 +14,8 @@ type Lifecycle = {
   loops: ForegroundLoops;
   gate: SettlementGate;
   ads: AutomaticAds;
-  alerts: { left: () => Promise<void>; returned: () => Promise<void> };
+  session: PlaySession;
+  away: { left: () => Promise<void>; returned: () => Promise<void> };
   onWarmResume: (awayMs: number) => Promise<unknown>;
 };
 
@@ -25,11 +27,12 @@ export function lifecycle(game: Lifecycle) {
       leftDuringAd = game.boost.isPresenting() || game.ads.isPresenting();
       if (leftDuringAd) return;
       game.ads.left();
+      game.session.left();
       loops.stop();
       core.time.pause();
       core.boostTime.cover('background');
       await game.checkpoint();
-      await game.alerts.left();
+      await game.away.left();
     },
     async resume() {
       if (leftDuringAd) {
@@ -37,8 +40,9 @@ export function lifecycle(game: Lifecycle) {
         return;
       }
       const release = game.gate.hold();
-      void game.alerts.returned();
+      void game.away.returned();
       const awayMs = game.ads.returned();
+      game.session.returned(awayMs);
       core.time.resume();
       core.boostTime.uncover('background');
       loops.start();

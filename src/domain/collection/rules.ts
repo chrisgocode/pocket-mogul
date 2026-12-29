@@ -37,7 +37,7 @@ export type CollectibleDefinition = {
 export const PERK_KINDS = ['tap', 'resale'] as const;
 export type PerkKind = (typeof PERK_KINDS)[number];
 
-export const SET_ACCESS = ['open', 'pass'] as const;
+export const SET_ACCESS = ['open', 'pass', 'calendar'] as const;
 export type SetAccess = (typeof SET_ACCESS)[number];
 
 export type CollectionSet = {

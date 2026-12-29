@@ -4,6 +4,7 @@ import { TOTAL_SHARES } from './business/listingState';
 import { NORMAL_CLIMATE_BPS, type OwnedBusiness } from './business/owned';
 import type { Specialization, SpecializationRules } from './business/specializationRules';
 import { ownerShares } from './business/ownerShares';
+import { comebackBoostPercent, NO_COMEBACK_BOOST } from './comebackRules';
 import type { CommandResult } from './commands';
 import {
   NO_DOWNTURN,
@@ -91,14 +92,20 @@ function pathPercent(path: Specialization, climate: Climate): number {
   return climate.downturn.status === 'slump' ? slumpPercent - rules.slumpPercent : normalPercent;
 }
 
-type Climate = { readonly downturn: Downturn; readonly economy: DownturnEconomy };
+type Climate = {
+  readonly downturn: Downturn;
+  readonly economy: DownturnEconomy;
+  readonly boostPercent?: number;
+};
 
 export function climateBpsFor(path: Specialization, climate: Climate): number {
-  const percent = downturnPercent(climate.downturn, climate.economy.rules);
+  const percent =
+    downturnPercent(climate.downturn, climate.economy.rules) + (climate.boostPercent ?? 0);
   return NORMAL_CLIMATE_BPS + (percent + pathPercent(path, climate)) * BPS_PER_PERCENT;
 }
 
-function inClimate(state: GameState, climate: Climate): GameState {
+function inClimate(state: GameState, now: Omit<Climate, 'boostPercent'>): GameState {
+  const climate = { ...now, boostPercent: comebackBoostPercent(state.comeback) };
   return {
     ...state,
     downturn: climate.downturn,
@@ -109,12 +116,23 @@ function inClimate(state: GameState, climate: Climate): GameState {
   };
 }
 
+export function withCurrentClimate(state: GameState, economy: DownturnEconomy): GameState {
+  return inClimate(state, { downturn: state.downturn, economy });
+}
+
+function withoutEndedBoost(state: GameState): GameState {
+  const { boost } = state.comeback;
+  if (boost.status === 'none' || boost.endsAtMs > state.clock.simulationMs) return state;
+  return { ...state, comeback: { ...state.comeback, boost: NO_COMEBACK_BOOST } };
+}
+
 export function withDownturnDay(state: GameState, economy: DownturnEconomy): GameState {
   const { dayMs } = economy.businesses.rules;
   if (state.clock.simulationMs % dayMs !== 0) return state;
   const downturn = downturnOn(state, economy, state.clock.simulationMs / dayMs);
-  if (downturn === state.downturn && downturn.status === 'calm') return state;
-  return inClimate(state, { downturn, economy });
+  const calm = downturn === state.downturn && downturn.status === 'calm';
+  if (calm && state.comeback.boost.status === 'none') return state;
+  return inClimate(withoutEndedBoost(state), { downturn, economy });
 }
 
 function recoveryDaysAfter(

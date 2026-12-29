@@ -8,6 +8,9 @@ import { applyBuyMogulCompany } from '@/domain/acquisitions';
 import { applyClaimAdReward } from '@/domain/adRewardEffects';
 import { withOfflineDoubleCleared } from '@/domain/adRewards';
 import { applyActivateBoost, applyRecordAdReward } from '@/domain/boost';
+import { applyClaimComeback } from '@/domain/comeback';
+import { applyClaimCalendarDay } from '@/domain/loginCalendar';
+import { applyPlanReminders, applySetReminders } from '@/domain/reminders';
 import { applyClaimBriefing } from '@/domain/briefing';
 import {
   applyBuyBusiness,
@@ -68,6 +71,7 @@ import {
   acquisitionEconomy,
   adRewardEconomy,
   briefingRules,
+  calendarEconomy,
   businessEconomy,
   collectionEconomy,
   downturnEconomy,
@@ -188,6 +192,12 @@ const COMMAND_HANDLERS: CommandHandlers = {
   ClaimGoals: (state, command, content) =>
     applyClaimGoals(state, { goalIds: command.goalIds, rules: goalRules(content) }),
   ClaimBriefing: (state, _command, content) => applyClaimBriefing(state, briefingRules(content)),
+  ClaimComeback: (state, _command, content) =>
+    applyClaimComeback(state, { rules: content.comeback, economy: downturnEconomy(content) }),
+  ClaimCalendarDay: (state, _command, content) =>
+    applyClaimCalendarDay(state, calendarEconomy(content)),
+  SetReminders: (state, command) => applySetReminders(state, command.change),
+  PlanReminders: (state, command) => applyPlanReminders(state, command.plannedWallMs),
   ClaimAdReward: (state, command, content) =>
     applyClaimAdReward(state, { offer: command.offer, economy: adRewardEconomy(content) }),
   BuyMogulCompany: (state, command, content) =>

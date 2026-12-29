@@ -13,7 +13,7 @@ export type CollectionSetView = {
   readonly name: string;
   readonly categoryName: string;
   readonly perk: { readonly kind: PerkKind; readonly percent: number };
-  readonly status: 'complete' | 'open' | 'locked';
+  readonly status: 'complete' | 'open' | 'locked' | 'calendar';
   readonly heldCount: number;
   readonly pieceCount: number;
   readonly missing: readonly string[];
@@ -33,7 +33,10 @@ const holdsPieceOf = (set: SetContent, held: readonly OwnedCollectible[]) =>
 function countedSets(state: GameState, content: Content): readonly SetContent[] {
   const pass = holdsEntitlement(state, 'collectorsPass');
   return content.collection.sets.filter(
-    (set) => set.access === 'open' || pass || holdsPieceOf(set, state.collectibles),
+    (set) =>
+      set.access === 'open' ||
+      (set.access === 'pass' && pass) ||
+      holdsPieceOf(set, state.collectibles),
   );
 }
 
@@ -47,6 +50,7 @@ export function countedPieceCount(state: GameState, content: Content): number {
 
 function statusOf(set: SetContent, state: GameState, missing: number): CollectionSetView['status'] {
   if (missing === 0) return 'complete';
+  if (set.access === 'calendar') return 'calendar';
   return set.access === 'pass' && !holdsEntitlement(state, 'collectorsPass') ? 'locked' : 'open';
 }
 

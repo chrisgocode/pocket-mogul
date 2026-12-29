@@ -23,6 +23,7 @@ import { moneyCents, priceMicros, quantityMicrounits } from '@/domain/money';
 import { ALERT_DIRECTIONS, ALERT_NOTIFICATIONS } from '@/domain/priceAlertRules';
 import { OFFERS } from '@/domain/offers';
 import { PROPERTY_TRACKS } from '@/domain/propertyQuotes';
+import { REMINDER_KINDS } from '@/domain/reminders';
 import { MOTION_PREFERENCES, NUMBER_FORMATS, SWITCH_VALUES } from '@/domain/settings';
 
 const businessId = z.string().min(1);
@@ -255,6 +256,13 @@ const gameCommandSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('PinGoal'), goalId: z.string().min(1).nullable() }),
   z.object({ type: z.literal('ClaimGoals'), goalIds: z.array(z.string().min(1)).min(1) }),
   z.object({ type: z.literal('ClaimBriefing') }),
+  z.object({ type: z.literal('ClaimComeback') }),
+  z.object({ type: z.literal('ClaimCalendarDay') }),
+  z.object({
+    type: z.literal('SetReminders'),
+    change: z.partialRecord(z.enum(REMINDER_KINDS), z.enum(SWITCH_VALUES)),
+  }),
+  z.object({ type: z.literal('PlanReminders'), plannedWallMs: z.array(z.number().int()) }),
   z.object({ type: z.literal('ClaimAdReward'), presentationId: z.string().min(1), offer: adOffer }),
   z.object({ type: z.literal('DismissRichListNews') }),
   z.object({ type: z.literal('AnswerOffer'), offer: z.enum(OFFERS) }),

@@ -2,6 +2,7 @@ import type { CommandResult } from './commands';
 import type { GameState } from './gameState';
 import { hashKey } from './marketRandom';
 import { moneyCents, type MoneyCents } from './money';
+import { shareOfPeak } from './peakShare';
 
 export const BRIEFING_MEASURES = [
   'taps',
@@ -68,7 +69,6 @@ type ActiveBriefing = Extract<Briefing, { status: 'active' }>;
 export const NO_BRIEFING: Briefing = { status: 'none' };
 
 const MS_PER_MINUTE = 60_000;
-const BPS = 10_000n;
 
 function filedReturns(state: GameState): number {
   if (state.tax.status === 'notStarted') return 0;
@@ -95,11 +95,6 @@ const NEEDS: Readonly<Record<BriefingNeed, (state: GameState, rules: BriefingRul
 };
 
 export const isTaskDone = (task: BriefingTask) => task.progress >= task.target;
-
-function shareOfPeak(state: GameState, share: { bps: number; minCents: MoneyCents }): MoneyCents {
-  const scaled = (state.peakNetWorthCents * BigInt(share.bps)) / BPS;
-  return moneyCents(scaled > share.minCents ? scaled : share.minCents);
-}
 
 function drawnTemplates(state: GameState, day: Day): readonly BriefingTemplate[] {
   const order = (template: BriefingTemplate) =>
