@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.4.0](https://github.com/chrisgocode/pocket-mogul/compare/v1.3.0...v1.4.0) (2026-12-29)
+
+
+### Features
+
+* artwork for The Corner Office ([#258](https://github.com/chrisgocode/pocket-mogul/issues/258)) ([42cd013](https://github.com/chrisgocode/pocket-mogul/commit/42cd0138c67708cf8a897adf12793b31ba46cf20))
+* starter pack, milestone offers and new store prices ([#254](https://github.com/chrisgocode/pocket-mogul/issues/254)) ([22a8681](https://github.com/chrisgocode/pocket-mogul/commit/22a868169c82726c7f9024cd58580ba4fc138ad3))
+* usage analytics for where players stop and which offers sell ([#255](https://github.com/chrisgocode/pocket-mogul/issues/255)) ([6503a90](https://github.com/chrisgocode/pocket-mogul/commit/6503a903904f507ffddf88c72eb5bba3a89dc825))
+* welcome-back gift, login calendar and reminders ([#256](https://github.com/chrisgocode/pocket-mogul/issues/256)) ([3b97377](https://github.com/chrisgocode/pocket-mogul/commit/3b97377fc0190d809b70a092abd043c4385a1d54))
+
 ## [1.3.0](https://github.com/chrisgocode/pocket-mogul/compare/v1.2.0...v1.3.0) (2026-12-27)
 
 
