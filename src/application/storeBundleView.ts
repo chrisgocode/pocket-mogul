@@ -5,6 +5,7 @@ import type { CatalogueProduct } from './purchaseLedger';
 import { ownsProduct } from './storefront';
 
 export const BUNDLE_PARTS: Readonly<Record<string, readonly string[]>> = {
+  pm_starter_pack: ['pm_golden_wallet', 'pm_night_manager'],
   pm_mogul_bundle: ['pm_tax_exemption', 'pm_vip_pass', 'pm_golden_wallet', 'pm_night_manager'],
 };
 

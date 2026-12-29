@@ -28,10 +28,10 @@ const products = [
   {
     productId: 'pm_tax_exemption',
     displayName: 'Tax Exemption',
-    displayPrice: '$1.99',
-    price: 1.99,
+    displayPrice: '$3.99',
+    price: 3.99,
   },
-  { productId: 'pm_vip_pass', displayName: 'VIP Pass', displayPrice: '$5.99', price: 5.99 },
+  { productId: 'pm_vip_pass', displayName: 'VIP Pass', displayPrice: '$8.99', price: 8.99 },
   {
     productId: 'pm_golden_wallet',
     displayName: 'Golden Wallet',
@@ -114,7 +114,7 @@ describe('Mogul bundle (#154)', () => {
   it('shows the saving against the four separate prices', () => {
     expect(bundleRow(FRESH)).toMatchObject({
       name: 'Mogul Bundle',
-      saving: 'Save 28% against buying each part on its own.',
+      saving: 'Save 47% against buying each part on its own.',
       finePrint: "Founder's badge and Collector's pass are not included.",
       offer: { status: 'forSale', price: '$9.99' },
     });
@@ -122,7 +122,7 @@ describe('Mogul bundle (#154)', () => {
 
   it('says before checkout that parts already owned earn no discount', () => {
     expect(bundleRow(owning({ goldenWallet: ['purchase-1'] }))).toMatchObject({
-      saving: "Save 9% against buying the parts you don't own yet.",
+      saving: "Save 37% against buying the parts you don't own yet.",
       finePrint:
         'You already own Golden Wallet. The bundle costs the same: the store gives no discount for parts you own.',
     });

@@ -21,6 +21,7 @@ import type { GameCommand } from '@/domain/commands';
 import { DOWNTURN_ANSWERS } from '@/domain/downturnRules';
 import { moneyCents, priceMicros, quantityMicrounits } from '@/domain/money';
 import { ALERT_DIRECTIONS, ALERT_NOTIFICATIONS } from '@/domain/priceAlertRules';
+import { OFFERS } from '@/domain/offers';
 import { PROPERTY_TRACKS } from '@/domain/propertyQuotes';
 import { REMINDER_KINDS } from '@/domain/reminders';
 import { MOTION_PREFERENCES, NUMBER_FORMATS, SWITCH_VALUES } from '@/domain/settings';
@@ -264,6 +265,7 @@ const gameCommandSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('PlanReminders'), plannedWallMs: z.array(z.number().int()) }),
   z.object({ type: z.literal('ClaimAdReward'), presentationId: z.string().min(1), offer: adOffer }),
   z.object({ type: z.literal('DismissRichListNews') }),
+  z.object({ type: z.literal('AnswerOffer'), offer: z.enum(OFFERS) }),
   z.object({ type: z.literal('BuyMogulCompany'), mogulId: assetId, priceCents: amountCents }),
   z.object({ type: z.literal('AdvanceTime') }),
   z.object({ type: z.literal('SettleOffline') }),

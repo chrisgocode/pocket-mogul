@@ -17,6 +17,7 @@ import { NO_GOAL_PROGRESS, type GoalProgress } from './goals';
 import { NO_CALENDAR_CLAIMS, type LoginCalendar } from './loginCalendarRules';
 import { freshMarket, type MarketState } from './market';
 import { moneyCents, type MoneyCents } from './money';
+import { NO_OFFER_PROGRESS, type OfferProgress } from './offers';
 import { NO_ACCOUNTANT, type Accountant } from './accountantRules';
 import { NO_PRICE_ALERTS, type PriceAlerts } from './priceAlertRules';
 import { NO_REMINDERS, type Reminders } from './reminders';
@@ -116,6 +117,7 @@ export type GameState = {
   readonly boardRemainders: Readonly<Record<string, number>>;
   readonly adRewards: AdRewards;
   readonly entitlements: Entitlements;
+  readonly offers: OfferProgress;
   readonly activity: ActivityLog;
   readonly tutorial: TutorialProgress;
   readonly settings: Settings;
@@ -129,6 +131,7 @@ export type GameState = {
 const INITIAL_ADDITIONS = {
   adRewards: NO_AD_REWARDS,
   entitlements: NO_ENTITLEMENTS,
+  offers: NO_OFFER_PROGRESS,
   shareholderPayouts: [],
   briefing: NO_BRIEFING,
   richList: NO_RICH_LIST,

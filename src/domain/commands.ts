@@ -25,6 +25,7 @@ import type { ClaimComeback } from './comebackRules';
 import type { ClaimCalendarDay } from './loginCalendarRules';
 import type { ReminderCommand } from './reminders';
 import type { ClaimGoals } from './goalRewards';
+import type { AnswerOffer } from './offers';
 import type { DismissRichListNews } from './richList';
 import type { GameErrorCode } from './gameErrors';
 import type { MoneyCents, QuantityMicrounits } from './money';
@@ -312,6 +313,7 @@ export type GameCommand =
   | ReminderCommand
   | ClaimAdReward
   | DismissRichListNews
+  | AnswerOffer
   | BuyMogulCompany
   | AdvanceTime
   | SettleOffline

@@ -1,3 +1,4 @@
+import { holdsAnyEntitlement } from '@/domain/entitlements';
 import type { GameState } from '@/domain/gameState';
 
 import type { ProductMetadata } from './billingPort';
@@ -23,6 +24,11 @@ export type StoreRow = {
 type Copy = { readonly name: string; readonly pitch: string; readonly finePrint?: string };
 
 const COPY: Readonly<Record<string, Copy>> = {
+  pm_starter_pack: {
+    name: 'Starter pack',
+    pitch: 'Two in one: Golden wallet and Night manager. Double taps, and up to 24 hours away.',
+    finePrint: 'Only as your first purchase: it leaves the Store once you own anything here.',
+  },
   pm_mogul_bundle: {
     name: 'Mogul bundle',
     pitch:
@@ -67,6 +73,8 @@ const COPY: Readonly<Record<string, Copy>> = {
     finePrint: 'The Strongroom adds +5% tap income, inside the +30% cap on set perks.',
   },
 };
+
+const FIRST_PURCHASE_PRODUCT = 'pm_starter_pack';
 
 type Shelf = Pick<Storefront, 'catalogue'> & { readonly front: StorefrontState };
 
@@ -116,6 +124,7 @@ export function selectStore(state: GameState, shelf: Shelf): readonly StoreRow[]
   const { front, catalogue } = shelf;
   const listed = front.shelf.status === 'listed' ? front.shelf.products : [];
   return catalogue.flatMap((product): StoreRow[] => {
+    if (product.productId === FIRST_PURCHASE_PRODUCT && holdsAnyEntitlement(state)) return [];
     if (ownsProduct(state, product)) return [owned(product.productId, listed)];
     const metadata = listed.find((candidate) => candidate.productId === product.productId);
     return metadata === undefined ? [] : [forSale(state, { metadata, shelf })];
