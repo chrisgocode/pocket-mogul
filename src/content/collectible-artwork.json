@@ -1298,5 +1298,105 @@
       "height": 1024,
       "bytes": 71338
     }
+  ],
+  "engraved_desk_nameplate": [
+    {
+      "uri": "https://github.com/chrisgocode/pocket-mogul/releases/download/collectible-artwork/engraved_desk_nameplate-256-66f8af558fd1.webp",
+      "width": 256,
+      "height": 256,
+      "bytes": 6696
+    },
+    {
+      "uri": "https://github.com/chrisgocode/pocket-mogul/releases/download/collectible-artwork/engraved_desk_nameplate-512-dde07883d2f0.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 20956
+    },
+    {
+      "uri": "https://github.com/chrisgocode/pocket-mogul/releases/download/collectible-artwork/engraved_desk_nameplate-1024-9969c0d10dee.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 82006
+    }
+  ],
+  "walnut_abacus": [
+    {
+      "uri": "https://github.com/chrisgocode/pocket-mogul/releases/download/collectible-artwork/walnut_abacus-256-0af13c83c29d.webp",
+      "width": 256,
+      "height": 256,
+      "bytes": 9474
+    },
+    {
+      "uri": "https://github.com/chrisgocode/pocket-mogul/releases/download/collectible-artwork/walnut_abacus-512-794bdfd140db.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 29236
+    },
+    {
+      "uri": "https://github.com/chrisgocode/pocket-mogul/releases/download/collectible-artwork/walnut_abacus-1024-86e7fd223bae.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 83466
+    }
+  ],
+  "brass_desk_globe": [
+    {
+      "uri": "https://github.com/chrisgocode/pocket-mogul/releases/download/collectible-artwork/brass_desk_globe-256-4885c33a51cb.webp",
+      "width": 256,
+      "height": 256,
+      "bytes": 5688
+    },
+    {
+      "uri": "https://github.com/chrisgocode/pocket-mogul/releases/download/collectible-artwork/brass_desk_globe-512-e6af81098b60.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 18434
+    },
+    {
+      "uri": "https://github.com/chrisgocode/pocket-mogul/releases/download/collectible-artwork/brass_desk_globe-1024-20db266a91d0.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 66748
+    }
+  ],
+  "framed_first_dollar": [
+    {
+      "uri": "https://github.com/chrisgocode/pocket-mogul/releases/download/collectible-artwork/framed_first_dollar-256-321d26ec1343.webp",
+      "width": 256,
+      "height": 256,
+      "bytes": 6448
+    },
+    {
+      "uri": "https://github.com/chrisgocode/pocket-mogul/releases/download/collectible-artwork/framed_first_dollar-512-0142ed19de10.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 28870
+    },
+    {
+      "uri": "https://github.com/chrisgocode/pocket-mogul/releases/download/collectible-artwork/framed_first_dollar-1024-6ed17d38f73a.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 99600
+    }
+  ],
+  "corner_office_chair": [
+    {
+      "uri": "https://github.com/chrisgocode/pocket-mogul/releases/download/collectible-artwork/corner_office_chair-256-a28a61e2f837.webp",
+      "width": 256,
+      "height": 256,
+      "bytes": 8006
+    },
+    {
+      "uri": "https://github.com/chrisgocode/pocket-mogul/releases/download/collectible-artwork/corner_office_chair-512-8cb0c8e45c0d.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 25388
+    },
+    {
+      "uri": "https://github.com/chrisgocode/pocket-mogul/releases/download/collectible-artwork/corner_office_chair-1024-7776987dbaa7.webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 83786
+    }
   ]
 }

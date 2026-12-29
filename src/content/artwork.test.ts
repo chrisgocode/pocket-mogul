@@ -5,17 +5,10 @@ import { getContent } from './index';
 
 const { collection } = getContent();
 const ids = collection.pieces.map((piece) => piece.id);
-const AWAITING_ARTWORK = new Set([
-  'engraved_desk_nameplate',
-  'walnut_abacus',
-  'brass_desk_globe',
-  'framed_first_dollar',
-  'corner_office_chair',
-]);
 
 describe('collectible artwork', () => {
-  it('has three mobile variants for every illustrated collectible across all six categories', () => {
-    const pieces = collection.pieces.filter(({ id }) => !AWAITING_ARTWORK.has(id));
+  it('has three mobile variants for every collectible across all six categories', () => {
+    const { pieces } = collection;
     expect(new Set(Object.keys(manifest))).toEqual(new Set(pieces.map((piece) => piece.id)));
     expect(new Set(pieces.map((piece) => piece.category)).size).toBe(6);
     expect(pieces.map((piece) => collectibleArtwork(piece.id)?.map((v) => v.width))).toEqual(
@@ -59,5 +52,15 @@ describe('collectible artwork', () => {
         ids,
       ),
     ).toThrow(/Invalid|Too big/);
+  });
+
+  it('accepts artwork from this repository’s artwork release and no other GitHub address', () => {
+    const variants = manifest.corner_office_chair;
+    const elsewhere = variants.map((variant) => ({
+      ...variant,
+      uri: variant.uri.replace('chrisgocode', 'someone-else'),
+    }));
+    expect(parseArtwork({ corner_office_chair: variants }, ids)).toBeDefined();
+    expect(() => parseArtwork({ corner_office_chair: elsewhere }, ids)).toThrow(/Invalid/);
   });
 });

@@ -877,7 +877,6 @@ Two permanent products change how much money the Game pays. Both are entitlement
 - Without the pass, The Strongroom is listed in Sets as locked, naming its five pieces, with a button to the Store (no button in a build without a Store). Its pieces and the set are not counted in "x of y" totals until the player holds the pass or one of its pieces.
 - The "Every set" goal (COL09) counts the twelve open sets only, so it stays reachable without the pass.
 - Revocation closes the fourth lot from the next read. Pieces already bought stay in the Collection at appraised value, can be sold, and a finished Strongroom keeps its perk while all five are held (COL07 reads perks from the pieces held). The set shows as locked again with the count held.
-- The five Strongroom pieces have no artwork yet and use the fallback drawing.
 
 ## 14 Save model and transaction flow
 
