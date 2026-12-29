@@ -1,12 +1,10 @@
 # Collectible artwork
 
-Artwork is cosmetic. Its manifest is separate from the economy, save state and appraisals. The app registers all 65 approved pieces: ten each for cars, watches, yachts, art, and wine and spirits, plus fifteen curiosities including the five Collector’s pass pieces in The Strongroom (195 mobile variants). The same shared `Artwork` component can support another catalogue later; property and business-stage manifests are not registered here.
-
-The five login calendar pieces in The Corner Office (`engraved_desk_nameplate`, `walnut_abacus`, `brass_desk_globe`, `framed_first_dollar`, `corner_office_chair`) have no artwork yet and show the category fallback. Publish each with the steps below, then remove its ID from `AWAITING_ARTWORK` in `src/content/artwork.test.ts`.
+Artwork is cosmetic. Its manifest is separate from the economy, save state and appraisals. The app registers all 70 approved pieces: ten each for cars, watches, yachts, art, and wine and spirits, plus twenty curiosities including the five Collector’s pass pieces in The Strongroom and the five login calendar pieces in The Corner Office (210 mobile variants). The same shared `Artwork` component can support another catalogue later; property and business-stage manifests are not registered here.
 
 ## Rendering
 
-`src/content/collectible-artwork.json` maps existing piece IDs to three square WebP variants, ordered 256, 512 and 1024 pixels. Each entry records its public immutable UploadThing URL, dimensions and byte count. The schema rejects unknown piece IDs, incorrect dimensions, non-public UploadThing URLs and files above 100,000 bytes. Every collectible except the five above has an entry; a piece without one uses a local fallback.
+`src/content/collectible-artwork.json` maps existing piece IDs to three square WebP variants, ordered 256, 512 and 1024 pixels. Each entry records its public immutable UploadThing URL, dimensions and byte count. The schema rejects unknown piece IDs, incorrect dimensions, non-public UploadThing URLs and files above 100,000 bytes. Every collectible has an entry; a piece without one would use a local fallback.
 
 Auction lots show full artwork; owned pieces keep compact 72-point thumbnails for scanning a large collection. The showpiece uses the same thumbnail on Earn and on the Profile shelf (#156). All use `CollectibleArtwork`, backed by the shared `Artwork` component. Expo Image picks the source for the container size and screen density, keeps the whole composition visible, and caches loaded images in memory and on disk. A category fallback reserves the same square while loading or after failure. Changing the source resets loading/error state, preventing a previously displayed piece from leaking into the new one. Artwork is decorative for screen readers; the adjacent row provides the piece name, category, rarity and value.
 
@@ -29,6 +27,16 @@ The five approved master PNGs and their [exact generation prompts](https://vn983
 - [Bank Vault Door](https://vn983smg1q.ufs.sh/f/LJGxwDt70D1es1NbMSxyq20ZONXME4gVAyoPB5vYk1RcQeJb)
 - [Exchange Opening Bell](https://vn983smg1q.ufs.sh/f/LJGxwDt70D1eUAMarlmh5KEAXbkzdYMLc2R8jFN19PyJ47Bx)
 - [Solid Gold Briefcase](https://vn983smg1q.ufs.sh/f/LJGxwDt70D1eldSgwfkR9GmDQhjFd7l1yrT04MLHZVIY2pSE)
+
+## Corner Office source archive
+
+The five login calendar pieces use the same dark studio catalogue style. The banknote is an invented design, never a real one. Their master PNGs and [exact generation prompts](https://vn983smg1q.ufs.sh/f/LJGxwDt70D1exsIdABt5I6HgNFUhs1oZa0dfVm9xiE87LyCl) are archived in the Pocket Fortune UploadThing project.
+
+- [Engraved Desk Nameplate](https://vn983smg1q.ufs.sh/f/LJGxwDt70D1eY72hFxTgYHC8ZQBXzr6FlNRI54kJxD2nAjT1)
+- [Walnut Abacus](https://vn983smg1q.ufs.sh/f/LJGxwDt70D1e4053RGzmRcnf7EJOZtW89bwxjgQAasDM1Yhd)
+- [Brass Desk Globe](https://vn983smg1q.ufs.sh/f/LJGxwDt70D1evyZNjipmABi4LXHVP8JNrpf7T1bYCdeuSZ0g)
+- [Framed First Dollar](https://vn983smg1q.ufs.sh/f/LJGxwDt70D1eAzLez6gy2EdaCsWTP1lIi0qtSm4xDkYFj6Nf)
+- [Corner Office Chair](https://vn983smg1q.ufs.sh/f/LJGxwDt70D1eZiebHLNluM9FLc4Pv7kYWOxifjBhU8yqeH0A)
 
 ## Add or replace a piece
 
