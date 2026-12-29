@@ -16,6 +16,10 @@ import { savedDelivery } from './deliverySaveSchema';
 import { savedCoffeeKiosk } from './coffeeKioskSaveSchema';
 import { savedAftermath, savedDilemmaAnswer } from './dilemmaSaveSchema';
 import { NO_SAVED_ALERTS, savedPriceAlerts } from './priceAlertSaveSchema';
+import { NO_CALENDAR_CLAIMS } from '@/domain/loginCalendarRules';
+import { NO_COMEBACK } from '@/domain/comebackRules';
+import { NO_REMINDERS } from '@/domain/reminders';
+import { savedComeback, savedLoginCalendar, savedReminders } from './returningSaveSchema';
 import { savedAccountant } from './accountantSaveSchema';
 import { SPECIALIZATION_PATHS } from '@/domain/business/specializationRules';
 import { savedDownturn } from './downturnSaveSchema';
@@ -242,6 +246,9 @@ export const saveDocumentSchema = z.looseObject({
     .default({}),
   downturn: savedDownturn.default(NO_DOWNTURN),
   priceAlerts: savedPriceAlerts.default(NO_SAVED_ALERTS),
+  comeback: savedComeback.default(NO_COMEBACK),
+  loginCalendar: savedLoginCalendar.default(NO_CALENDAR_CLAIMS),
+  reminders: savedReminders.default({ ...NO_REMINDERS, plannedWallMs: [] }),
   accountant: savedAccountant,
   boardRemainders: z.record(z.string(), z.number().int().nonnegative()).default({}),
   investor: z.record(z.string().min(1), savedInvestor).default({}),

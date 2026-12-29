@@ -36,6 +36,8 @@ const MESSAGES: Record<GameErrorCode, string> = {
   UNKNOWN_GOAL: "That goal isn't available.",
   GOAL_NOT_CLAIMABLE: 'That reward is not ready to claim, or you already claimed it.',
   BRIEFING_NOT_CLAIMABLE: 'No briefing reward is ready to claim.',
+  COMEBACK_NOT_WAITING: 'That welcome-back gift has already been claimed.',
+  CALENDAR_DAY_CLAIMED: "You already claimed today's reward. The next one opens tomorrow.",
   GOAL_COMPLETED: 'You already reached this goal. Pin one you are still working toward.',
   SAVE_FAILED: "Your game couldn't be saved, so nothing changed. Try again.",
 };

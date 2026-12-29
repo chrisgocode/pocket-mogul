@@ -6,6 +6,8 @@ const HOUR_MS = 3_600_000;
 const BUSINESS_DAY_MINUTES = 10;
 const FULL_ABSENCE_HOURS = 8;
 const DAY_HOURS = 24;
+const SHORT_LAPSE_DAYS = 3;
+const LONG_LAPSE_DAYS = 30;
 
 export type DevAction = { readonly label: string; readonly edit: SaveEdit };
 
@@ -41,6 +43,8 @@ export const DEV_ACTION_GROUPS: readonly DevActionGroup[] = [
       skip('1 hour', HOUR_MS),
       skip('8 hours', FULL_ABSENCE_HOURS * HOUR_MS),
       skip('1 day', DAY_HOURS * HOUR_MS),
+      skip('3 days', SHORT_LAPSE_DAYS * DAY_HOURS * HOUR_MS),
+      skip('30 days', LONG_LAPSE_DAYS * DAY_HOURS * HOUR_MS),
     ],
   },
   {

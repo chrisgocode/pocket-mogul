@@ -22,6 +22,10 @@ export function passPieceIds(economy: CollectionEconomy): readonly string[] {
   return economy.sets.filter((set) => set.access === 'pass').flatMap((set) => set.pieceIds);
 }
 
+export function reservedPieceIds(economy: CollectionEconomy): readonly string[] {
+  return economy.sets.filter((set) => set.access !== 'open').flatMap((set) => set.pieceIds);
+}
+
 export function perkPercent(
   held: Held,
   perk: { readonly economy: CollectionEconomy; readonly kind: PerkKind },

@@ -11,6 +11,7 @@ export type Clock = {
   monotonicMs: () => number;
   wallMs: () => number;
   localDayKey: (wallMs: number) => string;
+  localMinuteOfDay: (wallMs: number) => number;
   schedule: (delayMs: number, task: () => void) => CancelTimer;
 };
 
@@ -64,7 +65,10 @@ export type SaveTransaction = {
   appendMarketHistory: (history: MarketHistory) => Promise<void>;
 };
 
+export type NotificationChannel = 'price-alerts' | 'reminders';
+
 export type ScheduledNotification = {
+  readonly channel: NotificationChannel;
   readonly title: string;
   readonly body: string;
   readonly inMs: number;

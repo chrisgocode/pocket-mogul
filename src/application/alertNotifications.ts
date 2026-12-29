@@ -15,35 +15,31 @@ export type AlertNotificationControls = {
 
 type AlertContext = {
   readonly notifications: NotificationPort | undefined;
-  readonly content: Content;
   readonly createId: () => string;
-  readonly stateNow: () => GameState;
   readonly dispatch: (envelope: CommandEnvelope) => Promise<CommandOutcome>;
 };
 
-function alertsWhileAway(state: GameState, content: Content): ScheduledNotification[] {
+export function alertsWhileAway(state: GameState, content: Content): ScheduledNotification[] {
   if (state.priceAlerts.notifications === 'off') return [];
   return upcomingAlerts(state, {
     withinMs: offlineCapMs(state, content),
     economy: marketEconomy(content, state),
   }).map((alert) => ({
+    channel: 'price-alerts',
     title: reachedText(alert, content),
     body: 'Your price alert was reached.',
     inMs: alert.inMs,
   }));
 }
 
-export function alertNotifications(context: AlertContext) {
-  const { notifications, content, createId, stateNow, dispatch } = context;
-  const replace = async (upcoming: readonly ScheduledNotification[]) => {
-    await notifications?.replaceScheduled(upcoming).catch(() => undefined);
-  };
+export function alertNotifications(context: AlertContext): AlertNotificationControls {
+  const { notifications, createId, dispatch } = context;
   const setTo = (value: 'on' | 'off') =>
     dispatch({
       id: createId(),
       command: { type: 'SetAlertNotifications', notifications: value },
     });
-  const controls: AlertNotificationControls = {
+  return {
     async turnOn() {
       const permission = await notifications?.requestPermission().catch(() => 'denied' as const);
       if (permission !== 'granted') return 'denied';
@@ -53,10 +49,5 @@ export function alertNotifications(context: AlertContext) {
     async turnOff() {
       await setTo('off');
     },
-  };
-  return {
-    controls,
-    left: () => replace(alertsWhileAway(stateNow(), content)),
-    returned: () => replace([]),
   };
 }

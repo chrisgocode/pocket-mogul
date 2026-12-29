@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { selectBriefing } from '@/application/briefingView';
+import { selectLoginCalendar } from '@/application/loginCalendarView';
 import { selectShelf } from '@/application/collectionSetsView';
 import { getContent } from '@/content';
 import { useGameSnapshot } from '@/features/game/GameContext';
@@ -18,7 +19,9 @@ export function EarnLeftRail({ onOpen }: { onOpen: (sheet: EarnSheetName) => voi
   const { state } = useGameSnapshot();
   const briefing = selectBriefing(state, getContent());
   const { showpiece } = selectShelf(state, getContent());
-  const rewardReady = briefing.status === 'shown' && briefing.claimableCents > 0n;
+  const calendar = selectLoginCalendar(state, getContent());
+  const rewardReady =
+    calendar.status === 'ready' || (briefing.status === 'shown' && briefing.claimableCents > 0n);
   const onShow = showpiece === undefined ? '' : `, on show: ${showpiece.name}`;
   return (
     <View style={styles.rail}>
@@ -27,7 +30,7 @@ export function EarnLeftRail({ onOpen }: { onOpen: (sheet: EarnSheetName) => voi
         label="Daily"
         accessibilityLabel={rewardReady ? 'Open Daily, reward ready' : 'Open Daily'}
         badge={rewardReady ? REWARD_READY : undefined}
-        dimmed={briefing.status === 'hidden'}
+        dimmed={briefing.status === 'hidden' && calendar.status === 'hidden'}
         onPress={() => onOpen('daily')}
       />
       <RoundButton

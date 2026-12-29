@@ -39,6 +39,39 @@ const briefing: HelpWriter = ({ briefing: rules }) => ({
   ],
 });
 
+const calendar: HelpWriter = ({ loginCalendar: { days } }) => ({
+  id: 'login_calendar',
+  title: 'Login calendar',
+  summary: 'A reward for each day you play',
+  points: [
+    `Claim one reward a day under Daily on Earn, for ${days.length} days. Then it starts again.`,
+    'If you miss a day the calendar waits for you. You never lose your place.',
+    `${days.filter(({ kind }) => kind === 'piece').length} days give a collection piece you can't buy at auction. If you already have it, you get cash instead.`,
+  ],
+});
+
+const comeback: HelpWriter = ({ comeback: { tiers, boostPercent, boostMs } }) => ({
+  id: 'comeback',
+  title: 'Welcome-back gift',
+  summary: 'What waits for you after a long break',
+  points: [
+    `Come back after ${tiers.map(({ awayDays }) => awayDays).join(', ')} days or more and a gift is waiting. A longer break pays more.`,
+    `It pays cash that grows with your net worth, and +${boostPercent}% business profit for the next ${durationText(boostMs)}.`,
+    'The boost runs in real time, whether the game is open or closed.',
+  ],
+});
+
+const reminders: HelpWriter = () => ({
+  id: 'reminders',
+  title: 'Reminders',
+  summary: 'Notifications you choose',
+  points: [
+    'Reminders are off until you turn them on in Settings, where each kind has its own switch.',
+    'You get one a day at most, between 9 am and 9 pm.',
+    'Price alerts are separate. Turn those on from the Price alerts page.',
+  ],
+});
+
 const worth: HelpWriter = ({ economy: { tierUnlocks } }) => ({
   id: 'worth',
   title: 'Net worth and tiers',
@@ -77,6 +110,9 @@ export const START_TOPICS: readonly HelpWriter[] = [
   tapping,
   away,
   briefing,
+  calendar,
+  comeback,
+  reminders,
   worth,
   goals,
   richList,

@@ -157,7 +157,7 @@ describe('sets, perks and the showpiece (COL07, COL08)', () => {
       tapBonusPercent: 0,
       resaleBonusPercent: 0,
     });
-    expect(sets.sets.filter((set) => set.status !== 'locked')).toHaveLength(12);
+    expect(sets.sets.filter((set) => set.status === 'open')).toHaveLength(12);
     expect(sets.sets.find((set) => set.id === 'harbour_fleet')).toMatchObject({
       name: 'The Harbour Fleet',
       categoryName: 'Yachts',

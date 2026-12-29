@@ -5,6 +5,7 @@ import { activateTaxes } from './taxActivation';
 import { listingValuesAt } from './listingMarket';
 import type { Content } from '@/content';
 import { withAdRewardDay } from '@/domain/adRewards';
+import { withComeback } from '@/domain/comeback';
 import { withBriefing } from '@/domain/briefing';
 import { consumeBoostTime, isBoostActive, rewardChange, type RewardChange } from '@/domain/boost';
 import type {
@@ -125,6 +126,11 @@ function passTime(
   return { ...advanced, state: boosted, wallClock: { direction: 'forward' }, passed };
 }
 
+function welcomedBack(state: GameState, { absence }: PassedTime, content: Content): GameState {
+  if (absence === undefined) return state;
+  return withComeback(state, { ...absence, rules: content.comeback });
+}
+
 function boostedOnlyIfActive(command: GameCommand, before: GameState): GameCommand {
   if (command.type !== 'TapBatch' || isBoostActive(before)) return command;
   return { ...command, boosted: false };
@@ -191,7 +197,7 @@ export function applyEnvelope(
     content,
   );
   const progressed = withAdRewardDay(
-    withProgress(adopted, progressRules(content)),
+    withProgress(welcomedBack(adopted, advanced.passed, content), progressRules(content)),
     change.time.dayKey,
   );
   const result = applyCommand(progressed, { type: command.type, payload: command }, content);

@@ -11,7 +11,8 @@ import type { CommandEnvelope, CommandOutcome } from '@/domain/commands';
 import type { GameState } from '@/domain/gameState';
 
 import type { ActivityFeed } from './activityFeed';
-import { alertNotifications, type AlertNotificationControls } from './alertNotifications';
+import type { AlertNotificationControls } from './alertNotifications';
+import { awayNotifications, type ReminderControls } from './awayNotifications';
 import { automaticAds, type AutomaticAdStage } from './automaticAds';
 import { supportsEconomy } from './economy';
 import { committer, type Committer } from './gameCommitter';
@@ -77,6 +78,7 @@ export type Game = {
   flushTaps: () => Promise<void>;
   pressTapBoost: () => Promise<void>;
   alertNotifications: AlertNotificationControls;
+  reminders: ReminderControls;
   watchAd: (offer: AdOffer) => Promise<void>;
   naturalBreak: (trigger: NaturalBreak) => Promise<void>;
   checkpoint: () => Promise<CommandOutcome>;
@@ -206,15 +208,18 @@ async function recoveredPurchases(ports: GamePorts, core: Committer): Promise<Ga
   return purchases;
 }
 
-async function awayAlerts(ports: GamePorts, game: { core: Committer; dispatch: Game['dispatch'] }) {
-  const alerts = alertNotifications({
+async function notificationsWhileAway(
+  ports: GamePorts,
+  game: { core: Committer; dispatch: Game['dispatch'] },
+) {
+  const away = awayNotifications({
     ...ports,
     notifications: ports.notifications,
     stateNow: () => game.core.snapshots.get().state,
     dispatch: game.dispatch,
   });
-  await alerts.returned();
-  return alerts;
+  await away.returned();
+  return away;
 }
 
 function storeAndSession(ports: GamePorts, game: { core: Committer; purchases: GamePurchases }) {
@@ -239,9 +244,9 @@ async function startGame(ports: GamePorts, opened: Opened): Promise<Game> {
   const checkpoint = () =>
     dispatch({ id: `checkpoint-${ports.createId()}`, command: { type: 'AdvanceTime' } });
   const { session, storefront: store } = storeAndSession(ports, { core, purchases });
-  const alerts = await awayAlerts(ports, { core, dispatch });
+  const away = await notificationsWhileAway(ports, { core, dispatch });
   return {
-    alertNotifications: alerts.controls,
+    ...away.controls,
     purchases,
     storefront: store,
     usageSharing: ports.usageSharing,
@@ -260,7 +265,7 @@ async function startGame(ports: GamePorts, opened: Opened): Promise<Game> {
       boost,
       ads,
       checkpoint,
-      alerts,
+      away,
       gate,
       session,
       onWarmResume,

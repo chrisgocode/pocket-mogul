@@ -15,7 +15,7 @@ type Lifecycle = {
   gate: SettlementGate;
   ads: AutomaticAds;
   session: PlaySession;
-  alerts: { left: () => Promise<void>; returned: () => Promise<void> };
+  away: { left: () => Promise<void>; returned: () => Promise<void> };
   onWarmResume: (awayMs: number) => Promise<unknown>;
 };
 
@@ -32,7 +32,7 @@ export function lifecycle(game: Lifecycle) {
       core.time.pause();
       core.boostTime.cover('background');
       await game.checkpoint();
-      await game.alerts.left();
+      await game.away.left();
     },
     async resume() {
       if (leftDuringAd) {
@@ -40,7 +40,7 @@ export function lifecycle(game: Lifecycle) {
         return;
       }
       const release = game.gate.hold();
-      void game.alerts.returned();
+      void game.away.returned();
       const awayMs = game.ads.returned();
       game.session.returned(awayMs);
       core.time.resume();
