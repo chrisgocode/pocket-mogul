@@ -16,10 +16,12 @@ import { startObservedTestGame, startTestGameFrom, startTestGameFromDocument } f
 const TEN_MINUTES_MS = 600_000;
 const HOUR_MS = 3_600_000;
 
+const COVERED_ELSEWHERE = new Set(['ad_requested', 'goal_completed', 'session_started']);
+
 function recorder() {
   const events: TelemetryEvent[] = [];
   const recordGameplay = (event: TelemetryEvent) => {
-    if (event.name !== 'ad_requested') events.push(event);
+    if (!COVERED_ELSEWHERE.has(event.name)) events.push(event);
   };
   return { events, telemetry: { record: recordGameplay } };
 }
@@ -81,6 +83,8 @@ describe('telemetry', () => {
         positionsHeld: 0,
         highestUnlockedTier: 1,
         peakNetWorthCents: '100000',
+        tutorialStepsCompleted: 2,
+        goalsCompleted: 3,
       },
     });
   });

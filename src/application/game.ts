@@ -25,10 +25,12 @@ import type { AdPort, AssetHistory, Clock, NotificationPort, SaveStore } from '.
 import { commitReset } from './resetSave';
 import { rewardedBoost } from './rewardedBoost';
 import type { TapBoost } from './tapBoost';
+import { playSession } from './playSession';
 import { SAVE_FORMAT, type SaveFormat } from './saveFormat';
 import { settlementGate } from './settlementGate';
 import { isTapBoosted, type TapBoostAd } from './tapBoostView';
-import { gameTelemetry, type TelemetryPort } from './telemetry';
+import { gameTelemetry, type PlayerTelemetry, type TelemetryPort } from './telemetry';
+import type { UsageSharing } from './usageSharing';
 
 export type GamePorts = {
   clock: Clock;
@@ -42,6 +44,7 @@ export type GamePorts = {
   createId: () => string;
   beforeWarmReturnSummary?: () => Promise<void>;
   telemetry?: TelemetryPort;
+  usageSharing?: UsageSharing;
   saveFormat?: SaveFormat;
   taxEntitlement?: TaxEntitlementPort;
   onStartupStep?: (step: StartupStep) => void;
@@ -65,6 +68,7 @@ export type GameEvent = { readonly type: 'goalsCompleted'; readonly goalIds: rea
 export type Game = {
   purchases: GamePurchases;
   storefront: Storefront;
+  usageSharing: UsageSharing | undefined;
   getSnapshot: () => GameSnapshot;
   subscribe: (listener: () => void) => () => void;
   subscribeEvents: (listener: (event: GameEvent) => void) => () => void;
@@ -153,14 +157,21 @@ function refreshWhileEarning(core: Committer) {
 
 function adsAroundPlay(
   ports: GamePorts,
-  game: { core: Committer; boost: TapBoost; offline: ReturnType<typeof offlineSettlement> },
+  game: {
+    core: Committer;
+    boost: TapBoost;
+    offline: ReturnType<typeof offlineSettlement>;
+    purchases: GamePurchases;
+  },
 ) {
   const ads = automaticAds(ports, { core: game.core, rewardedPresenting: game.boost.isPresenting });
-  const onWarmResume = (awayMs: number) =>
-    game.offline.onWarmResume(async () => {
+  const onWarmResume = async (awayMs: number) => {
+    await game.purchases.recover();
+    await game.offline.onWarmResume(async () => {
       await ads.beforeReturnSummary(awayMs);
       await ports.beforeWarmReturnSummary?.();
     });
+  };
   return { ads, onWarmResume };
 }
 
@@ -206,6 +217,16 @@ async function awayAlerts(ports: GamePorts, game: { core: Committer; dispatch: G
   return alerts;
 }
 
+function storeAndSession(ports: GamePorts, game: { core: Committer; purchases: GamePurchases }) {
+  const { core, purchases } = game;
+  const send = (event: PlayerTelemetry) => core.telemetry.player(event, core.snapshots.get().state);
+  const policy = ports.purchasePolicy;
+  return {
+    session: playSession(ports.clock, send),
+    storefront: storefront({ policy, purchases, snapshots: core.snapshots, send }),
+  };
+}
+
 async function startGame(ports: GamePorts, opened: Opened): Promise<Game> {
   const core = committer(ports, opened);
   await core.backUp({ revision: opened.state.revision, wallMs: ports.clock.wallMs() });
@@ -214,14 +235,16 @@ async function startGame(ports: GamePorts, opened: Opened): Promise<Game> {
   const { dispatch, tap, flushTaps, gate } = bufferedTaps(ports, core);
   const { boost, activatePendingGrant } = rewardedBoost(ports, { core, flushTaps });
   await activatePendingGrant();
-  const { ads, onWarmResume } = adsAroundPlay(ports, { core, boost, offline });
+  const { ads, onWarmResume } = adsAroundPlay(ports, { core, boost, offline, purchases });
   const checkpoint = () =>
     dispatch({ id: `checkpoint-${ports.createId()}`, command: { type: 'AdvanceTime' } });
+  const { session, storefront: store } = storeAndSession(ports, { core, purchases });
   const alerts = await awayAlerts(ports, { core, dispatch });
   return {
     alertNotifications: alerts.controls,
     purchases,
-    storefront: storefront({ policy: ports.purchasePolicy, purchases, snapshots: core.snapshots }),
+    storefront: store,
+    usageSharing: ports.usageSharing,
     restoreTaxExemption,
     dispatch,
     checkpoint,
@@ -239,10 +262,8 @@ async function startGame(ports: GamePorts, opened: Opened): Promise<Game> {
       checkpoint,
       alerts,
       gate,
-      onWarmResume: async (awayMs) => {
-        await purchases.recover();
-        await onWarmResume(awayMs);
-      },
+      session,
+      onWarmResume,
     }),
   };
 }

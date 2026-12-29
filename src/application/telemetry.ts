@@ -7,6 +7,12 @@ import { serializeUnits } from '@/domain/money';
 import { TUTORIAL_STEPS, type TutorialStep } from '@/domain/tutorial';
 
 export type TelemetryEventName =
+  | 'session_started'
+  | 'session_ended'
+  | 'store_opened'
+  | 'checkout_started'
+  | 'checkout_finished'
+  | 'goal_completed'
   | 'tutorial_step'
   | 'first_business'
   | 'wallet_upgrade'
@@ -39,6 +45,8 @@ export type TelemetryState = {
   readonly positionsHeld: number;
   readonly highestUnlockedTier: number;
   readonly peakNetWorthCents: string;
+  readonly tutorialStepsCompleted: number;
+  readonly goalsCompleted: number;
 };
 
 export type TelemetryEvent = {
@@ -72,6 +80,14 @@ export type AdEventName = Extract<
 >;
 
 export type AdTelemetry = { readonly name: AdEventName; readonly details: TelemetryDetails };
+
+export type PlayerTelemetry = {
+  readonly name: Extract<
+    TelemetryEventName,
+    'session_started' | 'session_ended' | 'store_opened' | 'checkout_started' | 'checkout_finished'
+  >;
+  readonly details: TelemetryDetails;
+};
 
 const TAP_BOOST_PLACEMENT = 'tap_boost';
 
@@ -149,6 +165,8 @@ function telemetryState(state: GameState): TelemetryState {
     positionsHeld: state.positions.filter((position) => position.quantity > 0n).length,
     highestUnlockedTier: Math.max(...state.unlockedTiers),
     peakNetWorthCents: serializeUnits(state.peakNetWorthCents),
+    tutorialStepsCompleted: state.tutorial.completedSteps.length,
+    goalsCompleted: state.goals.completed.length,
   };
 }
 
@@ -196,6 +214,7 @@ function committedEvents(observed: ObservedCommit, view: CommitView): Named[] {
   return [
     ...tutorialEvents(observed.completedTutorialSteps),
     ...fromActivity,
+    ...completed.map((goalId): Named => ({ name: 'goal_completed', details: { goalId } })),
     ...rewardEvents(observed.rewardChange, view),
   ];
 }
@@ -225,6 +244,7 @@ export function gameTelemetry(ports: { telemetry?: TelemetryPort; content: Conte
       send([{ name: 'ad_requested', details: { placement: TAP_BOOST_PLACEMENT, request } }], state),
     purchase: (details: TelemetryDetails, state: GameState) =>
       send([{ name: 'purchase_operation', details }], state),
+    player: (event: PlayerTelemetry, state: GameState) => send([event], state),
     ad: (event: AdTelemetry, state: GameState) => send([event], state),
     opened: (opened: { state: GameState; migratedFromSchema?: number }) => {
       if (opened.migratedFromSchema === undefined) return;

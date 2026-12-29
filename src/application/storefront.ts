@@ -3,6 +3,7 @@ import type { GameState } from '@/domain/gameState';
 
 import type { ProductMetadata } from './billingPort';
 import type { CatalogueProduct, PurchasePolicy } from './purchaseLedger';
+import type { PlayerTelemetry } from './telemetry';
 import type { CheckoutResult, GamePurchases, RestoreResult } from './purchaseOperationTypes';
 
 export type StorefrontState = {
@@ -22,6 +23,7 @@ export type Storefront = {
   readonly catalogue: readonly CatalogueProduct[];
   readonly subscribe: (listener: () => void) => () => void;
   readonly getSnapshot: () => StorefrontState;
+  readonly opened: () => void;
   readonly buy: (productId: string) => Promise<void>;
   readonly restore: () => Promise<void>;
 };
@@ -29,6 +31,7 @@ export type Storefront = {
 type Source = {
   readonly policy: PurchasePolicy | undefined;
   readonly purchases: GamePurchases;
+  readonly send: (event: PlayerTelemetry) => void;
   readonly snapshots: { readonly get: () => { readonly state: GameState } };
 };
 
@@ -88,6 +91,24 @@ async function stocked(purchases: GamePurchases): Promise<StorefrontState['shelf
     : { status: 'unavailable' };
 }
 
+function pricedProduct(shelf: StorefrontState['shelf'], productId: string) {
+  const products = shelf.status === 'listed' ? shelf.products : [];
+  const product = products.find((listed) => listed.productId === productId);
+  if (product === undefined) return { productId };
+  const { displayPrice, price } = product;
+  return { productId, displayPrice, ...(price === undefined ? {} : { price }) };
+}
+
+async function checkout(
+  { send, purchases }: Source,
+  product: ReturnType<typeof pricedProduct>,
+): Promise<CheckoutResult['status']> {
+  send({ name: 'checkout_started', details: product });
+  const { status: outcome } = await purchases.purchase(product.productId);
+  send({ name: 'checkout_finished', details: { ...product, outcome } });
+  return outcome;
+}
+
 export function storefront(source: Source): Storefront {
   const { purchases } = source;
   const { listeners, get, change } = observed({
@@ -105,10 +126,11 @@ export function storefront(source: Source): Storefront {
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
+    opened: () => source.send({ name: 'store_opened', details: {} }),
     buy: async (productId) => {
       if (busy()) return;
       change({ activity: { status: 'buying', productId }, notice: NO_NOTICE });
-      const text = CHECKOUT_MESSAGES[(await purchases.purchase(productId)).status];
+      const text = CHECKOUT_MESSAGES[await checkout(source, pricedProduct(get().shelf, productId))];
       change({
         activity: { status: 'idle' },
         notice: text === undefined ? NO_NOTICE : { about: 'checkout', text },

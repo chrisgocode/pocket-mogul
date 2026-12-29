@@ -221,6 +221,8 @@ Updates follow App Review Guideline 2.5.2: fixes and tuning, not new features or
 
 `EXPO_PUBLIC_BILLING_VALIDATION` is inlined into the bundle, so every update must be published with its environment. The workflows and the `update:*` scripts set it.
 
+`EXPO_PUBLIC_ANALYTICS` is inlined the same way. It turns on usage analytics, which stay off without it: see [analytics setup](docs/analytics-setup.md).
+
 ## Releases
 
 Releases are automated with [release-please](https://github.com/googleapis/release-please) and Expo Workflows (`.eas/workflows/`), for iOS. The options considered are in [the release pipeline research](docs/release-pipeline-research.md).
