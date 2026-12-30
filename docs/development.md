@@ -42,9 +42,16 @@ Screen tests have a 15-second timeout in `jest.config.js`. The first router rend
 
 ## Git hooks and CI
 
-`bun install` sets up a Husky pre-commit hook. It formats and lints the staged files (lint-staged, `.lintstagedrc.json`), then runs the typecheck, knip and every test, so a commit only lands when they pass. It takes about 7 seconds.
+`bun install` sets up two Husky hooks. Until it has run in a checkout or worktree, Git skips them silently.
 
-`git commit --no-verify` skips the hook, so CI is the real gate. `.github/workflows/ci.yml` runs on every pull request and every push to `main`:
+| Hook | What it runs |
+|---|---|
+| `.husky/pre-commit` | Formats and lints the staged files (lint-staged, `.lintstagedrc.json`), then the typecheck |
+| `.husky/pre-push` | knip and the logic tests |
+
+Screen tests run only in CI, because they time out on a busy machine. Run `bun run test:screens` yourself after changing a screen.
+
+`--no-verify` skips either hook, so CI is the real gate. `.github/workflows/ci.yml` runs on every pull request and every push to `main`:
 
 | Job | What it checks |
 |---|---|
