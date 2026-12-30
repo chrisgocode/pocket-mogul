@@ -15,12 +15,12 @@ Free, with ads and optional one-time purchases · iOS 16.4 or later
 </div>
 
 <p align="center">
-  <img src="docs/images/earn.jpg" width="32%" alt="Earn screen: a wallet that pays $5.50 per tap, with a wallet upgrade below it">
-  <img src="docs/images/businesses.jpg" width="32%" alt="Businesses screen: seven owned businesses, from a Vending Machine to a Delivery Company, with their daily profit">
-  <img src="docs/images/business-detail.jpg" width="32%" alt="Food Cart details: its stage, units, Quality and Efficiency upgrades">
-  <img src="docs/images/stock.jpg" width="32%" alt="Stock details for the fictional Voltara Motors: a price chart and the player's position">
-  <img src="docs/images/properties.jpg" width="32%" alt="Properties screen: homes and buildings with the rent each one earns">
-  <img src="docs/images/collection.jpg" width="32%" alt="Collection screen: a yacht on offer at the auction house">
+  <img src="docs/images/earn.webp" width="32%" alt="Earn screen: a wallet that pays $5.50 per tap, with a wallet upgrade below it">
+  <img src="docs/images/businesses.webp" width="32%" alt="Businesses screen: seven owned businesses, from a Vending Machine to a Delivery Company, with their daily profit">
+  <img src="docs/images/business-detail.webp" width="32%" alt="Food Cart details: its stage, units, Quality and Efficiency upgrades">
+  <img src="docs/images/stock.webp" width="32%" alt="Stock details for the fictional Voltara Motors: a price chart and the player's position">
+  <img src="docs/images/properties.webp" width="32%" alt="Properties screen: homes and buildings with the rent each one earns">
+  <img src="docs/images/collection.webp" width="32%" alt="Collection screen: a yacht on offer at the auction house">
 </p>
 
 ## What you can do
