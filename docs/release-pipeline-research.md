@@ -1,6 +1,6 @@
 # Release pipeline research: CI/CD builds and over-the-air updates
 
-Research date: 2026-11-24. Updated 2026-11-30, when Option A was built: facts about this project were rechecked with EAS CLI 27.11.0 and App Store Connect, and the Option A sketches were replaced by the real files in `.eas/workflows/`. How to use them is in the README, "Releases". Every claim cites the source it was checked against on the research date. Expo pages were read as Markdown (`<page>.md`) and many carry a `modificationDate` in November 2026. Anything not confirmed against a source is marked **Unverified**.
+Research date: 2026-11-24. Updated 2026-11-30, when Option A was built: facts about this project were rechecked with EAS CLI 27.11.0 and App Store Connect, and the Option A sketches were replaced by the real files in `.eas/workflows/`. How to use them is in the [development guide](development.md), "Releases". Every claim cites the source it was checked against on the research date. Expo pages were read as Markdown (`<page>.md`) and many carry a `modificationDate` in November 2026. Anything not confirmed against a source is marked **Unverified**.
 
 Expo has renamed its services: "EAS" Build, Update, Submit and Workflows are now Expo Build, Expo Update, Expo Submit and Expo Workflows. The `eas` commands, `eas.json` and `.eas/workflows/` keep their old names ([llms.txt](https://docs.expo.dev/llms.txt)). This note uses the new names, except for commands and files.
 
@@ -20,7 +20,7 @@ This keeps the two decisions the owner cares about (what reaches players, and wh
 
 - `eas.json` has three profiles. `development` is an internal dev client. `sandbox` extends `production` and uses `environment: preview` and `channel: preview`. `production` uses `environment: production`, `channel: production` and `autoIncrement: true`, with `cli.appVersionSource: remote`. Submit profiles for both store profiles set `ascAppId: 6832775876`. There is no `.eas/workflows/` directory.
 - `app.json` points `updates.url` at `u.expo.dev/99d0efbe-…`, uses `runtimeVersion: { policy: "fingerprint" }` and has `version: "1.0.0"`. `ios/` and `android/` are gitignored (Continuous Native Generation), which the Workflows `fingerprint` job requires: "If you commit your android or ios directories, the fingerprint job won't work" ([fingerprint job](https://docs.expo.dev/eas/workflows/pre-packaged-jobs.md)).
-- `package.json` has `update:production` and `update:preview` (`bunx eas-cli@latest update --channel … --environment …`). The README explains why `--environment` matters: `EXPO_PUBLIC_BILLING_VALIDATION` is inlined into the bundle. It also limits updates to Guideline 2.5.2 fixes and tuning, and says an update must not raise the save's minimum reader version (README, "Over-the-air updates").
+- `package.json` has `update:production` and `update:preview` (`bunx eas-cli@latest update --channel … --environment …`). The [development guide](development.md) explains why `--environment` matters: `EXPO_PUBLIC_BILLING_VALIDATION` is inlined into the bundle. It also limits updates to Guideline 2.5.2 fixes and tuning, and says an update must not raise the save's minimum reader version (development guide, "Over-the-air updates").
 - `.github/workflows/ci.yml` runs checks on pull requests and on pushes to `main`. Its `Check` job is the required status. Nothing in CI builds, submits or publishes.
 - App Store Connect, read 2026-11-30: version 1.0.0 is `WAITING_FOR_REVIEW`, with builds 1, 2 and 3 uploaded. The owner reports attaching build 3; the API tools used here don't show the attached build. `eas build:list` shows builds 1 and 2 have no runtime version. Build 3 (commit `c744cb4`, channel `production`) has runtime `70e41792…` and can receive updates. One production update, "One-tap upgrades (#191)" from `933cbf4`, already targets that runtime.
 - Expo Build made all three store builds and Expo Submit uploaded them (`eas status`), so signing and submit credentials already work and `get-build` can see them. `eas integrations:asc:status` reports no App Store Connect connection; that is a separate feature, used for App Store Connect event triggers, and these workflows don't use it. **Unverified:** whether `eas build --local` builds are registered where `get-build` can find them.
@@ -73,7 +73,7 @@ Docs conflict: Expo's [deployment guide](https://docs.expo.dev/eas-update/deploy
   - `eas.json` tool-version fields are ignored
   - **"Secret" Expo environment variables are not supported**
   - you install fastlane and CocoaPods yourself
-- Xcode 27, which this repo needs (README), is on the `xcode-27` and `xcode-27-xlarge` labels. That image is still a **public preview** ([runner-images#14404](https://github.com/actions/runner-images/issues/14404)). The `xcode-27` image ships Xcode 27.0, 27.1 (default) and 27.2 ([image README](https://github.com/actions/runner-images/blob/main/images/macos/xcode-27-arm64-Readme.md)). `macos-26` ships Xcode 26.x only ([macOS 26 arm64 README](https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md)).
+- Xcode 27, which this repo needs ([development guide](development.md)), is on the `xcode-27` and `xcode-27-xlarge` labels. That image is still a **public preview** ([runner-images#14404](https://github.com/actions/runner-images/issues/14404)). The `xcode-27` image ships Xcode 27.0, 27.1 (default) and 27.2 ([image README](https://github.com/actions/runner-images/blob/main/images/macos/xcode-27-arm64-Readme.md)). `macos-26` ships Xcode 26.x only ([macOS 26 arm64 README](https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md)).
 - Fastlane is the other route and needs no Expo account (Artsy, Standard Notes; see the examples table).
 - Submission still works from Linux: Expo Submit runs on macOS, Linux and Windows ([submit iOS](https://docs.expo.dev/submit/ios.md)).
 
@@ -187,7 +187,7 @@ Differences from the original sketches:
 
 1. Install the Expo GitHub app and connect `chrisgocode/pocket-mogul` to the Expo project ([automating EAS CLI](https://docs.expo.dev/eas/workflows/automating-eas-cli.md)).
 2. Choose an Expo plan.
-3. Add the `RELEASE_PLEASE_TOKEN` and `EXPO_TOKEN` GitHub secrets (README, "Releases").
+3. Add the `RELEASE_PLEASE_TOKEN` and `EXPO_TOKEN` GitHub secrets (development guide, "Releases").
 
 Already in place on 2026-11-30: signing and submit credentials, the billing variable in both environments, and the `Team (Expo)` internal TestFlight group.
 

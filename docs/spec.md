@@ -1102,7 +1102,7 @@ Additional tax acceptance: cents reconcile per source/day/return; same-day cost 
 | 6 Ads and native validation | Mock and native test ads, boost lifecycle, automatic-ad scheduling, accessibility, performance | AC19 through AC22, AC26, AC28, AC31 through AC35 pass; remaining criteria verified |
 | 7 Deep businesses | Shared business core, treasury, staff and stages, risks and insurance, the Vending, Car Wash and Delivery mechanics, takeovers, going public, version 2 saves, balance pass, then the UI overhaul on top | AC06, AC07, AC09 and AC36 through AC44 pass; balance report rerun. Phase 6's native validation (#37) runs after this phase |
 
-Each phase leaves a runnable app and updates the README. The final handoff includes source, setup instructions, exact dependency versions, seed content, migration policy, tests, a balance report with reproducible seeds, and a list of owner-supplied release configuration. Provide evidence for each completion gate and identify any platform checks the available environment could not execute.
+Each phase leaves a runnable app and updates the [development guide](development.md). The final handoff includes source, setup instructions, exact dependency versions, seed content, migration policy, tests, a balance report with reproducible seeds, and a list of owner-supplied release configuration. Provide evidence for each completion gate and identify any platform checks the available environment could not execute.
 
 Before public distribution, the owner supplies the final app identity, signing and store accounts, production ad IDs, and store-facing assets and disclosures. Owner release checklist:
 
