@@ -46,4 +46,4 @@ Expo SDK 58. Expo changes between SDKs, so check the versioned docs at `https://
   - Tests: no conditionals, snapshots, focused or skipped tests.
   - knip rejects unused files, exports and dependencies.
 - Lint is strict and type-aware (`.oxlintrc.json`): no raw text outside `<AppText>`, no inline styles or color literals (use `src/ui/tokens.ts`), no unhandled promises, no `any`, explicit checks instead of truthy strings in JSX conditions. Branded money types may only be cast in `src/domain/money.ts` and `src/content/schema.ts`. Fix the code rather than disabling a rule.
-- A pre-commit hook runs lint-staged, the typecheck and all tests. Don't bypass it with `--no-verify`. CI (`.github/workflows/ci.yml`) runs the same checks, and its `Check` job is the required status. When adding a CI job, add it to `Check`'s `needs`.
+- A pre-commit hook runs lint-staged and the typecheck, and a pre-push hook runs knip and the logic tests. Don't bypass either with `--no-verify`. CI (`.github/workflows/ci.yml`) runs the same checks plus the screen tests, and its `Check` job is the required status. When adding a CI job, add it to `Check`'s `needs`.

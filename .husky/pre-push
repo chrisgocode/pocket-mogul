@@ -1,0 +1,2 @@
+bun run knip:check
+bun run test:logic

@@ -1,4 +1,2 @@
 bunx lint-staged
 bun run typecheck
-bun run knip:check
-bun run test
